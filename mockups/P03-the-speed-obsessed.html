@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing By Agent — Hire in 60s</title>
+<style>
+  :root{
+    --bg: oklch(0.16 0.02 265);
+    --panel: oklch(0.22 0.03 265);
+    --line: oklch(0.34 0.03 265);
+    --ink: oklch(0.97 0.01 265);
+    --mut: oklch(0.72 0.02 265);
+    --accent: oklch(0.78 0.18 150);
+    --hot: oklch(0.72 0.21 25);
+    --warn: oklch(0.85 0.17 85);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;line-height:1.45}
+  .wrap{width:100%;max-width:720px}
+  .badge{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+  h1{font-size:30px;line-height:1.15;margin-bottom:8px;font-weight:800}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sub{color:var(--mut);font-size:15px;margin-bottom:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+  label{display:block;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  input[type=url]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    color:var(--ink);padding:12px 14px;font-size:15px;font-family:inherit}
+  input[type=url]:focus{outline:2px solid var(--accent);border-color:transparent}
+  .row{display:flex;gap:14px;margin-top:16px;align-items:flex-end;flex-wrap:wrap}
+  .row .col{flex:1;min-width:200px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .bigval{font-size:22px;font-weight:800}
+  .bigval span{color:var(--mut);font-size:13px;font-weight:500}
+  .cta{margin-top:18px;width:100%;background:var(--accent);color:oklch(0.16 0.02 150);border:none;
+    border-radius:12px;padding:16px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;
+    transition:transform .08s ease, filter .15s ease}
+  .cta:hover{filter:brightness(1.06)}
+  .cta:active{transform:translateY(1px)}
+  .fineprint{font-size:11px;color:var(--mut);margin-top:10px;text-align:center}
+  .hidden{display:none}
+  /* boot log */
+  .boot{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  .boot .ln{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:baseline;opacity:0;animation:fadein .35s forwards}
+  .boot .ln:nth-child(1){animation-delay:.1s}.boot .ln:nth-child(2){animation-delay:.6s}
+  .boot .ln:nth-child(3){animation-delay:1.1s}.boot .ln:nth-child(4){animation-delay:1.6s}
+  .boot .ln:nth-child(5){animation-delay:2.1s}.boot .ln:nth-child(6){animation-delay:2.6s}
+  .ok{color:var(--accent)}.tag{color:var(--warn)}
+  @keyframes fadein{to{opacity:1}}
+  .timer{font-size:13px;color:var(--mut);margin-top:14px;text-align:center}
+  /* console */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .k{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+  .stat .v{font-size:24px;font-weight:800;margin-top:4px}
+  .stat .v.hot{color:var(--hot)}.stat .v.acc{color:var(--accent)}
+  .bar{height:10px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
+  .bar > i{display:block;height:100%;width:38%;background:linear-gradient(90deg,var(--accent),var(--warn))}
+  .meter{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .meter .line{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--mut)}
+  .meter .line b{color:var(--ink)}
+  .controls{display:flex;gap:10px;margin-top:14px}
+  .controls button{flex:1;background:transparent;border:1px solid var(--line);color:var(--ink);
+    border-radius:10px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  .controls button.primary{border-color:var(--accent);color:var(--accent)}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--accent)}
+  .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .compliance{font-size:11px;color:var(--mut);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- STEP 1: HIRE -->
+  <section id="s1">
+    <span class="badge">SocialSeed.ing By Agent</span>
+    <h1>Paste a product link. <em>Hire your TikTok seeding agent in 60 seconds.</em></h1>
+    <p class="sub">No onboarding. No vendor call. The agent does strategy → creator sourcing → AI briefs → publishing → measurement → reallocation. You pay <b>$0.01 per verified view</b> — nothing else.</p>
+    <div class="card">
+      <label for="url">TikTok Shop product URL</label>
+      <input id="url" type="url" placeholder="https://shop.tiktok.com/your-product" value="https://shop.tiktok.com/glow-serum-30ml">
+      <div class="row">
+        <div class="col">
+          <label for="bud">Budget cap — agent auto-stops here</label>
+          <input id="bud" type="range" min="100" max="5000" step="50" value="1500" oninput="document.getElementById('budv').textContent='$'+(+this.value).toLocaleString();document.getElementById('vv').textContent=(this.value*100).toLocaleString()">
+        </div>
+        <div class="col" style="flex:0;min-width:auto;text-align:right">
+          <div class="bigval" id="budv">$1,500</div>
+          <div><span>≈ <b id="vv">150,000</b> verified views</span></div>
+        </div>
+      </div>
+      <button class="cta" onclick="hire()">⚡ Hire the Agent — go live now</button>
+      <p class="fineprint">Every creator brief auto-stamps <b>#ad</b> branded-content disclosure · fraud filter (dedup + watch-time + source-anomaly + attribution) · hard budget cap enforced · not paid-ads legal advice.</p>
+    </div>
+  </section>
+
+  <!-- STEP 2: 60s BOOT -->
+  <section id="s2" class="hidden">
+    <span class="badge">Agent booting</span>
+    <h1>Spinning up your <em>multi-agent crew</em>…</h1>
+    <p class="sub">ADK orchestrator online · sub-agents coordinating over A2A · Gemini on Vertex AI · MCP tool links to mock TikTok + metrics simulator.</p>
+    <div class="card boot">
+      <div class="ln"><span class="ok">▸</span> <span>StrategyAgent — analyzed product, drafted seeding plan & target creator profile</span></div>
+      <div class="ln"><span class="ok">▸</span> <span>CreatorSourcingAgent — 42 micro-creators matched, 18 reached out via mock API</span></div>
+      <div class="ln"><span class="ok">▸</span> <span>BriefWriterAgent — generated captions + storyboards <span class="tag">[#ad disclosure stamped]</span></span></div>
+      <div class="ln"><span class="ok">▸</span> <span>PublisherAgent — scheduled 11 posts to TikTok / TikTok Shop (mock)</span></div>
+      <div class="ln"><span class="ok">▸</span> <span>MeasurementAgent — metrics simulator streaming verified views w/ fraud filter</span></div>
+      <div class="ln"><span class="ok">▸</span> <span>BudgetAgent — hard cap armed: stop at <b id="capln">$1,500</b></span></div>
+    </div>
+    <p class="timer" id="timer">Live in <b>58</b>s…</p>
+  </section>
+
+  <!-- STEP 3: CONSOLE + BILLING -->
+  <section id="s3" class="hidden">
+    <span class="badge">Campaign live</span>
+    <h1>Your agent is <em>running the campaign</em>. <span class="live">live</span></h1>
+    <p class="sub">One screen. The agent reallocates spend toward winning creators automatically. You only pay for verified views.</p>
+    <div class="card">
+      <div class="grid">
+        <div class="stat"><div class="k">Verified views</div><div class="v acc" id="cVV">128,400</div></div>
+        <div class="stat"><div class="k">Spend (verified × $0.01)</div><div class="v" id="cSpend">$1,284.00</div></div>
+        <div class="stat"><div class="k">Creators in flight</div><div class="v">14</div></div>
+        <div class="stat"><div class="k">TikTok Shop GMV attributed</div><div class="v acc">$9,210</div></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="k" style="font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em">Budget cap usage</div>
+        <div class="bar"><i id="capBar" style="width:38%"></i></div>
+        <div style="font-size:12px;color:var(--mut);margin-top:6px"><span id="capPct">86%</span> of $1,500 — agent auto-stops at 100%</div>
+      </div>
+      <div class="meter">
+        <div class="line"><span>Raw views streamed</span><b id="raw">149,902</b></div>
+        <div class="line"><span>Fraud-filtered out (dedup / &lt;watch-time / anomaly)</span><b id="filt">21,502</b></div>
+        <div class="line"><span>Verified & billable</span><b id="bill">128,400</b></div>
+        <div class="line"><span>Effective CPV</span><b>$0.0100</b></div>
+      </div>
+      <div class="controls">
+        <button class="primary" onclick="document.getElementById('bud2').classList.toggle('hidden')">+ Top up budget</button>
+        <button onclick="alert('Agent paused — no further spend. Resume any time.')">Pause agent</button>
+      </div>
+      <div id="bud2" class="hidden" style="margin-top:12px">
+        <input type="range" min="100" max="5000" step="50" value="1000">
+        <p class="fineprint">Adds to the cap instantly — agent resumes reallocation toward top creators.</p>
+      </div>
+      <p class="compliance">Every published brief carries mandatory <b>#ad</b> / branded-content disclosure per TikTok Community Guidelines. Billing is fraud-filtered (dedup, watch-time threshold, source-anomaly, attribution). Hard cap stops all spend automatically. This is campaign execution, not paid-ads strategy or legal advice. Hackathon build: mock TikTok endpoints + synthetic metrics simulator.</p>
+    </div>
+  </section>
+
+</div>
+<script>
+  function hire(){
+    document.getElementById('capln').textContent=document.getElementById('budv').textContent;
+    document.getElementById('s1').classList.add('hidden');
+    document.getElementById('s2').classList.remove('hidden');
+    var t=58,el=document.getElementById('timer');
+    var iv=setInterval(function(){t-=7;if(t<=0){t=0;clearInterval(iv);
+      document.getElementById('s2').classList.add('hidden');
+      document.getElementById('s3').classList.remove('hidden');animate();}
+      el.innerHTML='Live in <b>'+t+'</b>s…';},500);
+  }
+  function animate(){
+    var vv=128400, gmv=9210, raw=149902;
+    var iv=setInterval(function(){
+      vv+=Math.floor(Math.random()*180+40);
+      gmv+=Math.floor(Math.random()*30+5);
+      raw=Math.floor(vv*1.168);
+      var filt=raw-vv, spend=vv*0.01, pct=Math.min(100,(spend/1500*100));
+      document.getElementById('cVV').textContent=vv.toLocaleString();
+      document.getElementById('cSpend').textContent='$'+spend.toFixed(2);
+      document.getElementById('raw').textContent=raw.toLocaleString();
+      document.getElementById('filt').textContent=filt.toLocaleString();
+      document.getElementById('bill').textContent=vv.toLocaleString();
+      document.querySelector('.stat .v.acc#cVV');
+      document.querySelectorAll('.stat .v.acc')[1].textContent='$'+gmv.toLocaleString();
+      document.getElementById('capBar').style.width=pct+'%';
+      document.getElementById('capPct').textContent=Math.round(pct)+'%';
+      if(pct>=100){clearInterval(iv);document.getElementById('capPct').textContent='100% — agent auto-stopped ✓';}
+    },900);
+  }
+</script>
+</body>
+</html>

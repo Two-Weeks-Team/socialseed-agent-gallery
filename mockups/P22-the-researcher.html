@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing — Experiment Console</title>
+<style>
+  :root{
+    --paper: oklch(0.99 0.005 95);
+    --ink: oklch(0.22 0.02 270);
+    --muted: oklch(0.48 0.02 270);
+    --rule: oklch(0.86 0.01 270);
+    --accent: oklch(0.52 0.16 250);
+    --good: oklch(0.58 0.14 150);
+    --warn: oklch(0.62 0.16 65);
+    --bad: oklch(0.56 0.18 25);
+    --tint: oklch(0.96 0.02 250);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:oklch(0.94 0.01 95);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.5;}
+  .sheet{max-width:880px;margin:24px auto;background:var(--paper);
+    border:1px solid var(--rule);padding:40px 52px 56px;
+    box-shadow:0 1px 0 oklch(0.8 0.01 95),0 8px 28px oklch(0.5 0.02 95/0.18);}
+  .eyebrow{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  h1{font-size:27px;margin:6px 0 2px;line-height:1.2;}
+  .sub{font-style:italic;color:var(--muted);margin:0 0 4px;}
+  .authors{font-size:13px;color:var(--muted);margin-bottom:18px;}
+  .authors b{color:var(--ink);font-style:normal}
+  h2{font-size:13px;font-family:ui-monospace,monospace;letter-spacing:.1em;
+    text-transform:uppercase;border-bottom:1.5px solid var(--ink);
+    padding-bottom:3px;margin:30px 0 12px;}
+  h3{font-size:14px;margin:18px 0 6px;}
+  p{margin:8px 0;font-size:14.5px;}
+  .abstract{background:var(--tint);border-left:3px solid var(--accent);
+    padding:12px 16px;font-size:13.5px;margin:14px 0;}
+  .abstract b{font-variant:small-caps;letter-spacing:.04em;}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  code,.mono{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12.5px;}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0;}
+  th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top;}
+  th{background:var(--tint);font-family:ui-monospace,monospace;font-size:10.5px;
+    letter-spacing:.06em;text-transform:uppercase;}
+  .num{text-align:right;font-family:ui-monospace,monospace;}
+  .fig{border:1px solid var(--rule);background:oklch(0.985 0.005 95);
+    padding:14px 14px 8px;margin:14px 0;}
+  .figcap{font-size:12px;color:var(--muted);margin-top:6px;}
+  .figcap b{color:var(--ink);font-variant:small-caps;letter-spacing:.03em;}
+  /* forest plot bars */
+  .arm{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;align-items:center;
+    font-size:12.5px;margin:9px 0;}
+  .arm .lab{font-family:ui-monospace,monospace;}
+  .ci{position:relative;height:18px;background:repeating-linear-gradient(
+      90deg,transparent 0 23px,oklch(0.9 0.01 270) 23px 24px);border-radius:2px;}
+  .ci .target{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--bad);left:50%;}
+  .bar{position:absolute;top:5px;height:8px;border-radius:4px;background:oklch(0.78 0.05 250);}
+  .pt{position:absolute;top:0px;width:2px;height:18px;background:var(--accent);}
+  .w{ text-align:right;font-family:ui-monospace,monospace;color:var(--muted);}
+  .win .bar{background:oklch(0.78 0.09 150);} .win .pt{background:var(--good);}
+  .kill{opacity:.5;} .kill .bar{background:oklch(0.8 0.07 25);} .kill .pt{background:var(--bad);}
+  .pill{display:inline-block;font-family:ui-monospace,monospace;font-size:10px;
+    padding:1px 6px;border-radius:9px;border:1px solid currentColor;letter-spacing:.05em;}
+  .p-good{color:var(--good)} .p-warn{color:var(--warn)} .p-bad{color:var(--bad)} .p-run{color:var(--accent)}
+  .log{font-family:ui-monospace,monospace;font-size:11.5px;background:oklch(0.16 0.02 270);
+    color:oklch(0.9 0.02 150);padding:12px 14px;border-radius:3px;overflow-x:auto;line-height:1.7;}
+  .log .t{color:oklch(0.6 0.02 270)} .log .a{color:oklch(0.78 0.1 250)}
+  .log .k{color:oklch(0.72 0.14 25)} .log .s{color:oklch(0.8 0.12 150)}
+  .meth{font-size:12.5px;}
+  .meth li{margin:7px 0;}
+  .meth b{font-variant:small-caps;letter-spacing:.03em;}
+  .chk{color:var(--good);font-family:ui-monospace,monospace;font-size:11px;}
+  .bibtex{background:oklch(0.16 0.02 270);color:oklch(0.88 0.02 95);
+    font-family:ui-monospace,monospace;font-size:11.5px;padding:14px 16px;border-radius:3px;
+    white-space:pre;overflow-x:auto;line-height:1.65;}
+  .footer{margin-top:34px;border-top:1px solid var(--rule);padding-top:10px;
+    font-size:11px;color:var(--muted);display:flex;justify-content:space-between;}
+  .kv{font-size:12.5px;}.kv td{border:none;padding:2px 10px 2px 0}
+  .kv td:first-child{color:var(--muted);font-family:ui-monospace,monospace;font-size:11px}
+  .warnbox{font-size:11.5px;color:var(--warn);border:1px dashed var(--warn);
+    padding:6px 10px;border-radius:3px;margin:10px 0;}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="eyebrow">SocialSeed.ing By Agent · Experiment Console · pre-registration #SS-2231</div>
+  <h1>A Randomized Hook-Arm Trial of Autonomous TikTok Shop Seeding for <span style="font-style:italic">LumaSkin Barrier Serum</span></h1>
+  <p class="sub">Causal estimate of cost-per-verified-view under agent-managed creator allocation</p>
+  <p class="authors">Run agent: <b>seed-orchestrator/ADK</b> · sub-agents: <b>strategist · sourcer · brief-writer · publisher · measurer · allocator</b> · billing: <b>$0.01 / verified view · cap $4,000.00</b> · data: <b>synthetic (metrics-simulator v0.4, seed 8831)</b></p>
+
+  <div class="abstract">
+    <b>Abstract.</b> We pre-register a four-arm randomized trial (n = 48 micro-creators, balanced assignment) testing whether hook framing causally lowers cost-per-verified-view (CPV) on TikTok Shop seeding. The agent sources creators, generates #ad-compliant briefs per arm, schedules publishing, and applies a four-stage fraud-verification protocol before any view is billed. A sequential stopping rule (posterior P[arm = best] &gt; 0.95 or budget horizon) governs reallocation. <b>Interim result @ 62% budget:</b> arm B (<i>problem-first</i>) CPV = $0.0083 [90% CrI 0.0071–0.0098], dominating arm A (<i>demo-first</i>, $0.0142) which was stopped for futility; pooled CPV $0.0094 vs target $0.0100. GMV attributed: $11,240 (412 orders, 7-day window).
+  </div>
+
+  <h2>1 · Experiment design (pre-registered)</h2>
+  <div class="cols">
+    <div>
+      <table class="kv">
+        <tr><td>hypothesis</td><td>H₁: hook framing affects CPV (vs H₀: no effect)</td></tr>
+        <tr><td>primary outcome</td><td>verified-view CPV (USD)</td></tr>
+        <tr><td>secondary</td><td>CTR→Shop, GMV/creator, watch-through</td></tr>
+        <tr><td>design</td><td>4 arms × 12 creators, block-randomized on follower decile</td></tr>
+        <tr><td>power</td><td>0.80 to detect Δ$0.003 CPV, α=0.05</td></tr>
+        <tr><td>stopping rule</td><td>P[best]&gt;0.95 ∨ futility P[best]&lt;0.05 ∨ Σ verified×$0.01 ≥ $4,000</td></tr>
+        <tr><td>reallocation</td><td>weekly Thompson sampling over surviving arms</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Arms</h3>
+      <table>
+        <tr><th>Arm</th><th>Hook framing</th><th>Brief template</th></tr>
+        <tr><td>A</td><td>demo-first (texture/swatch)</td><td>T-DEMO-01 +#ad</td></tr>
+        <tr><td>B</td><td>problem-first (skin-barrier pain)</td><td>T-PROB-02 +#ad</td></tr>
+        <tr><td>C</td><td>routine-integration (GRWM)</td><td>T-RWM-01 +#ad</td></tr>
+        <tr><td>D</td><td>social-proof (dupe / comparison)</td><td>T-PROOF-03 +#ad</td></tr>
+      </table>
+      <div class="warnbox">Disclosure invariant: every generated brief carries mandatory <code>#ad</code> + branded-content toggle; briefs are not paid-ads/legal advice. Synthetic data only — no live TikTok API.</div>
+    </div>
+  </div>
+
+  <h2>2 · Live trial board — Figure 1</h2>
+  <div class="fig">
+    <div class="arm win"><span class="lab">B · problem-first <span class="pill p-good">RUNNING · P[best]=.91</span></span>
+      <div class="ci"><div class="target"></div><div class="bar" style="left:18%;width:14%"></div><div class="pt" style="left:24%"></div></div>
+      <span class="w">$0.0083<br><span style="font-size:10px">[.0071–.0098]</span></span></div>
+    <div class="arm"><span class="lab">C · GRWM routine <span class="pill p-run">RUNNING</span></span>
+      <div class="ci"><div class="target"></div><div class="bar" style="left:34%;width:22%"></div><div class="pt" style="left:44%"></div></div>
+      <span class="w">$0.0101<br><span style="font-size:10px">[.0082–.0125]</span></span></div>
+    <div class="arm"><span class="lab">D · social-proof <span class="pill p-warn">RUNNING · wide</span></span>
+      <div class="ci"><div class="target"></div><div class="bar" style="left:31%;width:34%"></div><div class="pt" style="left:46%"></div></div>
+      <span class="w">$0.0107<br><span style="font-size:10px">[.0079–.0151]</span></span></div>
+    <div class="arm kill"><span class="lab">A · demo-first <span class="pill p-bad">STOPPED · futility</span></span>
+      <div class="ci"><div class="target"></div><div class="bar" style="left:52%;width:30%"></div><div class="pt" style="left:64%"></div></div>
+      <span class="w">$0.0142<br><span style="font-size:10px">[.0118–.0179]</span></span></div>
+    <div class="figcap"><b>Figure 1.</b> Forest plot of per-arm CPV with 90% credible intervals; dotted gridlines = $0.002 increments; red line = $0.0100 billing target. Arm A crossed the futility boundary on 2026-05-08 (week 2); allocator shifted its remaining $612 budget to arms B/C via Thompson draw. Lower is better.</div>
+  </div>
+
+  <h2>3 · Methodology — fraud-verification protocol</h2>
+  <ol class="meth">
+    <li><b>Deduplication.</b> Views collapsed to unique (device-hash, post-id, ±30 min) tuples; repeat plays within session not billable. <span class="chk">✓ validated on simulator inject (12% dup rate → 0% post-filter)</span></li>
+    <li><b>Watch-time threshold.</b> A view counts only if dwell ≥ 2.0 s OR ≥ 50% of clip, whichever is shorter. <span class="chk">✓ ROC tuned, FPR 1.8%</span></li>
+    <li><b>Source-anomaly screen.</b> Per-post view-velocity z-scored against creator's 90-day baseline; |z| &gt; 4 quarantines the burst pending manual review. <span class="chk">✓ caught 3/3 seeded bot spikes</span></li>
+    <li><b>Attribution.</b> Shop clicks matched to seeded posts via signed deep-link param; GMV credited on 7-day last-touch window. <span class="chk">✓ reconciliation drift &lt; 0.5%</span></li>
+  </ol>
+  <p style="font-size:12.5px">Billable verified views this run: <code>389,142</code> of <code>447,008</code> raw (87.1% pass rate). Spend to date: <code>$3,891.42 / $4,000.00</code> cap. Agent will halt sourcing at the cap; no overage possible by construction.</p>
+
+  <h2>4 · Reproducible run log (append-only) — Figure 2</h2>
+  <div class="fig">
+    <div class="log"><span class="t">2026-05-01T09:02Z</span> <span class="a">strategist</span>  pre-registration #SS-2231 frozen · hash 4f1c9a · arms=4 cap=$4000
+<span class="t">2026-05-01T09:14Z</span> <span class="a">sourcer</span>     48 creators sampled · block-randomized on follower-decile · A2A→brief-writer
+<span class="t">2026-05-01T11:40Z</span> <span class="a">brief-writer</span> 48 briefs generated · #ad clause present=48/48 · banned-claims scan=clean
+<span class="t">2026-05-02T07:00Z</span> <span class="a">publisher</span>   wave-1 scheduled (mock TikTok) · 24 posts · branded-content toggle=on
+<span class="t">2026-05-05T00:00Z</span> <span class="a">measurer</span>    interim n=181k verified · CPV: A .0151 B .0089 C .0103 D .0112
+<span class="t">2026-05-08T00:00Z</span> <span class="a">allocator</span>   <span class="k">STOP arm A — P[best]=0.02 &lt; 0.05 (futility)</span> · realloc $612 → Thompson(B,C,D)
+<span class="t">2026-05-11T00:00Z</span> <span class="a">measurer</span>    n=389k verified · pooled CPV .0094 · GMV $11,240 / 412 orders
+<span class="t">2026-05-12T08:30Z</span> <span class="a">measurer</span>    <span class="s">arm B P[best]=0.91 — not yet at 0.95 stop; continue</span>
+    </div>
+    <div class="figcap"><b>Figure 2.</b> Event stream emitted over A2A; each line = (timestamp, ADK sub-agent, action, decision statistic). Inputs are content-hashed so the run is replayable against the seeded simulator. No human edits — log is immutable.</div>
+  </div>
+
+  <h2>5 · What we learned (interim)</h2>
+  <p><b>Finding 1.</b> Problem-first hooks causally reduce CPV by an estimated <b>$0.0059</b> [90% CrI 0.0033–0.0091] versus demo-first (arm B vs stopped arm A) — economically large at scale.</p>
+  <p><b>Finding 2.</b> Routine-integration (C) tracks the $0.0100 target but its interval still overlaps B; not yet separable. Social-proof (D) has the widest interval — under-powered, needs more creators before any claim.</p>
+  <p><b>Finding 3.</b> Pooled delivered CPV ($0.0094) is at-or-below the $0.01 billing price, i.e. the agent is currently profitable for the brand on a verified-view basis. GMV/order signal is directional only (last-touch, synthetic).</p>
+  <p style="font-size:12.5px;color:var(--muted)"><b>Threats to validity.</b> (i) Synthetic simulator may understate adversarial fraud vs. live TikTok. (ii) Per-arm n=12 creators limits power on secondary outcomes. (iii) Last-touch attribution over-credits seeded posts vs. organic discovery. (iv) Hook-framing effect may not transfer across product categories. Final report issues at budget horizon or P[best]&gt;0.95.</p>
+
+  <h2>Cite this run</h2>
+  <div class="bibtex">@techreport{socialseed_SS2231_2026,
+  title   = {A Randomized Hook-Arm Trial of Autonomous TikTok Shop
+             Seeding for LumaSkin Barrier Serum},
+  author  = {{SocialSeed.ing Agent (ADK/A2A/Vertex Gemini)}},
+  number  = {SS-2231}, institution = {SocialSeed.ing By Agent},
+  year    = {2026}, month = may, note = {Interim @62% budget;
+             synthetic data, metrics-simulator v0.4 seed 8831},
+  url     = {socialseed.ing/runs/SS-2231}
+}</div>
+
+  <div class="footer">
+    <span>SocialSeed.ing — Experiment Console · the agent does causal inference, not vibes</span>
+    <span>pre-reg frozen 2026-05-01 · rendered 2026-05-12 · synthetic data</span>
+  </div>
+
+</div>
+</body>
+</html>

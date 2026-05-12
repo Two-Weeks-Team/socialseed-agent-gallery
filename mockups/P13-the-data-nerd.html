@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SocialSeed.ing By Agent — Campaign Cockpit</title>
+<style>
+  :root{
+    --bg:oklch(0.18 0.02 260);--panel:oklch(0.23 0.025 262);--panel2:oklch(0.27 0.03 262);
+    --ink:oklch(0.95 0.01 250);--mut:oklch(0.68 0.02 255);--line:oklch(0.34 0.03 262);
+    --c1:oklch(0.72 0.17 200);--c2:oklch(0.78 0.16 140);--c3:oklch(0.8 0.16 85);
+    --c4:oklch(0.7 0.19 30);--c5:oklch(0.72 0.16 320);--good:oklch(0.78 0.16 145);--bad:oklch(0.7 0.2 25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.4;padding:16px}
+  h1{font-size:16px;font-weight:650;letter-spacing:.2px}
+  .sub{color:var(--mut);font-size:11px;margin-top:2px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+  .badge{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:11px;color:var(--mut)}
+  .badge b{color:var(--c2)}
+  .grid{display:grid;gap:12px}
+  .kpis{grid-template-columns:repeat(5,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .card h2{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:600;margin-bottom:8px}
+  .kpi .v{font-size:21px;font-weight:680;letter-spacing:.3px}
+  .kpi .l{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+  .kpi .d{font-size:10px;margin-top:3px}
+  .up{color:var(--good)} .dn{color:var(--bad)}
+  .spark{display:flex;align-items:flex-end;gap:2px;height:22px;margin-top:6px}
+  .spark i{flex:1;background:var(--c1);border-radius:1px;opacity:.85}
+  .row2{grid-template-columns:1.55fr 1fr}
+  .row3{grid-template-columns:1fr 1fr 1.1fr}
+  /* velocity area chart */
+  .chart{position:relative;height:170px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:6px}
+  .gl{position:absolute;left:0;right:0;border-top:1px dashed oklch(0.34 0.03 262 / .6);font-size:9px;color:var(--mut);padding-left:2px}
+  .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:3px;padding:0 2px}
+  .bars .col{flex:1;display:flex;flex-direction:column-reverse}
+  .bars .col span{display:block;width:100%}
+  .ann{position:absolute;top:6px;font-size:9px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 4px;color:var(--c3);white-space:nowrap}
+  .ann:before{content:"";position:absolute;left:50%;bottom:-14px;width:1px;height:14px;background:var(--c3)}
+  .xax{display:flex;justify-content:space-between;font-size:9px;color:var(--mut);margin-top:3px;padding-left:4px}
+  .lg{display:flex;gap:12px;font-size:10px;color:var(--mut);margin-top:8px;flex-wrap:wrap}
+  .lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  /* funnel */
+  .fun{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+  .fun .st{display:flex;align-items:center;gap:8px}
+  .fun .bar{height:24px;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:600;color:oklch(0.18 0.02 260)}
+  .fun .meta{font-size:10px;color:var(--mut);white-space:nowrap}
+  .fun .drop{color:var(--bad)}
+  /* histogram */
+  .hist{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--line);margin-top:8px;position:relative}
+  .hist i{flex:1;background:linear-gradient(var(--c1),oklch(0.5 0.14 220));border-radius:2px 2px 0 0}
+  .hist .tgt{position:absolute;top:0;bottom:0;border-left:2px solid var(--c3)}
+  .hist .tgt span{position:absolute;top:-2px;left:4px;font-size:9px;color:var(--c3);white-space:nowrap}
+  .hx{display:flex;justify-content:space-between;font-size:9px;color:var(--mut);margin-top:3px}
+  /* table */
+  table{width:100%;border-collapse:collapse;margin-top:4px;font-size:11px}
+  th{text-align:right;color:var(--mut);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.4px;padding:5px 6px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:6px;border-bottom:1px solid oklch(0.3 0.025 262 / .5)}
+  .pill{font-size:9px;padding:1px 6px;border-radius:99px;font-weight:600}
+  .scale{background:oklch(0.78 0.16 145 / .2);color:var(--good)}
+  .kill{background:oklch(0.7 0.2 25 / .2);color:var(--bad)}
+  .hold{background:oklch(0.68 0.02 255 / .2);color:var(--mut)}
+  .mini{display:inline-flex;align-items:flex-end;gap:1px;height:14px;vertical-align:-2px}
+  .mini i{width:3px;background:var(--c2);border-radius:1px}
+  /* waterfall */
+  .wf{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:8px;border-bottom:1px solid var(--line)}
+  .wf .seg{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:9px;color:var(--mut);text-align:center}
+  .wf .b{width:100%;border-radius:3px 3px 0 0;margin-top:3px}
+  .wf .pct{font-size:9px;color:var(--c2);margin-bottom:2px}
+  .agentbar{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:12px;font-size:11px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap}
+  .agentbar b{color:var(--c1)}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:99px;background:var(--good);margin-right:5px;vertical-align:1px;box-shadow:0 0 0 3px oklch(0.78 0.16 145 / .2)}
+  footer{color:var(--mut);font-size:10px;margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>SocialSeed.ing By Agent — Campaign Cockpit</h1>
+    <div class="sub">Campaign #SS-4821 · GlowDrip Hydration Serum launch · TikTok + TikTok Shop · synthetic-data sandbox</div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <span class="badge">agent <b>● running</b> · day 6 / 14</span>
+    <span class="badge">billing <b>$0.01 / verified view</b></span>
+  </div>
+</header>
+
+<div class="grid kpis" style="margin-bottom:12px">
+  <div class="card kpi"><div class="l">Verified views</div><div class="v">2,418,930</div><div class="d up">▲ 11.4% vs prior 24h</div>
+    <div class="spark"><i style="height:30%"></i><i style="height:38%"></i><i style="height:34%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:61%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:82%"></i><i style="height:90%"></i><i style="height:78%"></i><i style="height:100%"></i></div></div>
+  <div class="card kpi"><div class="l">Billable spend / cap</div><div class="v">$24,189</div><div class="d">of $40,000 · 60.5% burned</div>
+    <div class="spark"><i style="height:18%"></i><i style="height:24%"></i><i style="height:30%"></i><i style="height:35%"></i><i style="height:41%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:55%"></i><i style="height:58%"></i><i style="height:60%"></i><i style="height:60%"></i><i style="height:61%" ></i></div></div>
+  <div class="card kpi"><div class="l">Actual CPV</div><div class="v">$0.0100</div><div class="d up">on target · σ $0.0007</div>
+    <div class="spark"><i style="height:62%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:66%"></i><i style="height:60%"></i><i style="height:64%"></i><i style="height:61%"></i><i style="height:63%"></i><i style="height:60%"></i><i style="height:62%"></i><i style="height:61%"></i><i style="height:60%"></i></div></div>
+  <div class="card kpi"><div class="l">Attributed GMV</div><div class="v">$118,640</div><div class="d up">▲ 18.9% · 3,114 orders</div>
+    <div class="spark"><i style="height:20%"></i><i style="height:28%"></i><i style="height:33%"></i><i style="height:30%"></i><i style="height:44%"></i><i style="height:50%"></i><i style="height:58%"></i><i style="height:55%"></i><i style="height:71%"></i><i style="height:80%"></i><i style="height:88%"></i><i style="height:100%"></i></div></div>
+  <div class="card kpi"><div class="l">Modeled ROAS</div><div class="v">4.9×</div><div class="d up">▲ from 4.1× at day 3</div>
+    <div class="spark"><i style="height:50%"></i><i style="height:52%"></i><i style="height:55%"></i><i style="height:58%"></i><i style="height:62%"></i><i style="height:66%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:80%"></i><i style="height:86%"></i><i style="height:92%"></i><i style="height:100%"></i></div></div>
+</div>
+
+<div class="grid row2" style="margin-bottom:12px">
+  <!-- velocity -->
+  <div class="card">
+    <h2>Verified-view velocity — stacked by creator cohort, agent reallocation events annotated</h2>
+    <div class="chart">
+      <div class="gl" style="top:0%">600k</div><div class="gl" style="top:33%">400k</div><div class="gl" style="top:66%">200k</div>
+      <div class="ann" style="left:30%">⚡ scaled "micro-skin" cohort +40%</div>
+      <div class="ann" style="left:62%;top:30px">✕ killed "general-lifestyle" cohort</div>
+      <div class="bars">
+        <!-- each col: stacked spans c1 micro-skin, c2 mid-beauty, c4 general -->
+        <div class="col"><span style="height:14px;background:var(--c1)"></span><span style="height:9px;background:var(--c2)"></span><span style="height:11px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:20px;background:var(--c1)"></span><span style="height:12px;background:var(--c2)"></span><span style="height:13px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:24px;background:var(--c1)"></span><span style="height:14px;background:var(--c2)"></span><span style="height:14px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:30px;background:var(--c1)"></span><span style="height:16px;background:var(--c2)"></span><span style="height:16px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:52px;background:var(--c1)"></span><span style="height:18px;background:var(--c2)"></span><span style="height:14px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:60px;background:var(--c1)"></span><span style="height:20px;background:var(--c2)"></span><span style="height:12px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:66px;background:var(--c1)"></span><span style="height:22px;background:var(--c2)"></span><span style="height:10px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:78px;background:var(--c1)"></span><span style="height:24px;background:var(--c2)"></span><span style="height:6px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:84px;background:var(--c1)"></span><span style="height:26px;background:var(--c2)"></span><span style="height:0px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:92px;background:var(--c1)"></span><span style="height:28px;background:var(--c2)"></span><span style="height:0px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:100px;background:var(--c1)"></span><span style="height:30px;background:var(--c2)"></span><span style="height:0px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:108px;background:var(--c1)"></span><span style="height:32px;background:var(--c2)"></span><span style="height:0px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:118px;background:var(--c1)"></span><span style="height:34px;background:var(--c2)"></span><span style="height:0px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:128px;background:var(--c1)"></span><span style="height:36px;background:var(--c2)"></span><span style="height:0px;background:var(--c4)"></span></div>
+      </div>
+    </div>
+    <div class="xax"><span>D1</span><span>D2</span><span>D3</span><span>D4</span><span>D5</span><span>D6 (now)</span></div>
+    <div class="lg"><span><i style="background:var(--c1)"></i>micro-skincare (118 creators)</span><span><i style="background:var(--c2)"></i>mid-beauty (24)</span><span><i style="background:var(--c4)"></i>general-lifestyle — killed D4</span></div>
+  </div>
+
+  <!-- fraud funnel -->
+  <div class="card">
+    <h2>Fraud-filter funnel — raw events → billable verified views</h2>
+    <div class="fun">
+      <div class="st"><div class="bar" style="width:100%;background:var(--c1)">Raw view events&nbsp; 3,902,440</div></div>
+      <div class="meta">— Dedup (same device/session) <span class="drop">−18.2% · 710k removed</span></div>
+      <div class="st"><div class="bar" style="width:81.8%;background:oklch(0.7 0.15 210)">After dedup&nbsp; 3,192,000</div></div>
+      <div class="meta">— Watch-time &lt; 2.0s threshold <span class="drop">−14.0% · 447k removed</span></div>
+      <div class="st"><div class="bar" style="width:70.3%;background:oklch(0.7 0.14 195)">Watched ≥ 2s&nbsp; 2,745,000</div></div>
+      <div class="meta">— Source-anomaly (botnet ASN, geo spike) <span class="drop">−6.1% · 168k flagged</span></div>
+      <div class="st"><div class="bar" style="width:66.0%;background:var(--c2)">Anomaly-clean&nbsp; 2,577,000</div></div>
+      <div class="meta">— Attribution match to campaign creative <span class="drop">−6.1% · 158k unmatched</span></div>
+      <div class="st"><div class="bar" style="width:62.0%;background:var(--good)">✔ Billable verified views&nbsp; 2,418,930</div></div>
+    </div>
+    <div class="lg" style="margin-top:10px"><span style="color:var(--mut)">overall pass rate <b style="color:var(--good)">62.0%</b> · brand billed only on the green stage · funnel re-run per event by <b style="color:var(--c1)">fraud-filter sub-agent</b></span></div>
+  </div>
+</div>
+
+<div class="grid row3" style="margin-bottom:12px">
+  <!-- CPV histogram -->
+  <div class="card">
+    <h2>CPV distribution — per-view cost vs $0.0100 target</h2>
+    <div class="hist">
+      <i style="height:6%"></i><i style="height:12%"></i><i style="height:24%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:92%"></i><i style="height:100%"></i><i style="height:78%"></i><i style="height:52%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:7%"></i>
+      <div class="tgt" style="left:54%"><span>$0.0100 target</span></div>
+    </div>
+    <div class="hx"><span>$0.0086</span><span>$0.0093</span><span>$0.0100</span><span>$0.0107</span><span>$0.0114</span></div>
+    <div class="lg"><span style="color:var(--mut)">mean <b style="color:var(--c2)">$0.0100</b> · σ $0.0007 · 0 views above brand-set $0.012 hard ceiling</span></div>
+  </div>
+
+  <!-- budget burndown -->
+  <div class="card">
+    <h2>Budget cap burn-down — spend stops at $40,000</h2>
+    <div class="chart" style="height:120px">
+      <div class="gl" style="top:0%">$40k</div><div class="gl" style="top:50%">$20k</div>
+      <div class="bars">
+        <div class="col"><span style="height:8px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:14px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:22px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:30px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:42px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:50px;background:var(--c4)"></span></div>
+        <div class="col"><span style="height:58px;background:oklch(0.6 0.05 60);opacity:.5"></span></div>
+        <div class="col"><span style="height:66px;background:oklch(0.6 0.05 60);opacity:.5"></span></div>
+        <div class="col"><span style="height:74px;background:oklch(0.6 0.05 60);opacity:.5"></span></div>
+        <div class="col"><span style="height:84px;background:oklch(0.6 0.05 60);opacity:.5"></span></div>
+        <div class="col"><span style="height:92px;background:oklch(0.6 0.05 60);opacity:.5"></span></div>
+        <div class="col"><span style="height:100px;background:oklch(0.6 0.05 60);opacity:.5"></span></div>
+      </div>
+      <div class="ann" style="left:50%;top:46px">now: $24.2k · proj. cap on D11</div>
+    </div>
+    <div class="xax"><span>D1</span><span>D3</span><span>D6</span><span>D8</span><span>D11</span><span>D14</span></div>
+    <div class="lg"><span style="color:var(--mut)">solid = actual billed · faded = agent forecast · auto-pause when verified-views × $0.01 = deposit</span></div>
+  </div>
+
+  <!-- attribution waterfall -->
+  <div class="card">
+    <h2>Attribution waterfall — verified views → TikTok Shop GMV (modeled)</h2>
+    <div class="wf">
+      <div class="seg"><span style="color:var(--ink);font-weight:600">2.42M</span><div class="b" style="height:130px;background:var(--c1)"></div>views</div>
+      <div class="seg"><span class="pct">7.4%</span><span style="color:var(--ink);font-weight:600">179k</span><div class="b" style="height:78px;background:oklch(0.72 0.15 175)"></div>profile / link clicks</div>
+      <div class="seg"><span class="pct">22.3%</span><span style="color:var(--ink);font-weight:600">39.9k</span><div class="b" style="height:42px;background:var(--c2)"></div>add-to-cart</div>
+      <div class="seg"><span class="pct">7.8%</span><span style="color:var(--ink);font-weight:600">3,114</span><div class="b" style="height:18px;background:var(--c3)"></div>orders</div>
+      <div class="seg"><span style="color:var(--good);font-weight:680">$118.6k</span><div class="b" style="height:96px;background:var(--good)"></div>GMV ($38.1 AOV)</div>
+    </div>
+    <div class="lg"><span style="color:var(--mut)">last-touch model on synthetic TikTok Shop events — labeled <b>modeled</b>, not deterministic; reconciled nightly by <b style="color:var(--c1)">measurement sub-agent</b></span></div>
+  </div>
+</div>
+
+<!-- creator cohort table -->
+<div class="card">
+  <h2>Creator-cohort performance — agent kill / scale decisions</h2>
+  <table>
+    <thead><tr><th>Cohort</th><th>Creators</th><th>Verified views</th><th>Avg watch</th><th>CPV</th><th>CTR→Shop</th><th>GMV / 1k views</th><th>7d trend</th><th>Agent action</th></tr></thead>
+    <tbody>
+      <tr><td>micro-skincare</td><td>118</td><td>1,642,200</td><td>4.3s</td><td>$0.0098</td><td>9.1%</td><td>$61.40</td><td><span class="mini"><i style="height:4px"></i><i style="height:6px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i><i style="height:13px"></i><i style="height:14px"></i></span></td><td><span class="pill scale">▲ scale +40%</span></td></tr>
+      <tr><td>mid-beauty</td><td>24</td><td>521,400</td><td>3.8s</td><td>$0.0103</td><td>6.4%</td><td>$44.10</td><td><span class="mini"><i style="height:7px"></i><i style="height:8px"></i><i style="height:8px"></i><i style="height:9px"></i><i style="height:10px"></i><i style="height:11px"></i><i style="height:12px"></i></span></td><td><span class="pill hold">— hold</span></td></tr>
+      <tr><td>fitness-wellness</td><td>16</td><td>198,900</td><td>3.1s</td><td>$0.0106</td><td>4.9%</td><td>$31.80</td><td><span class="mini"><i style="height:6px"></i><i style="height:7px"></i><i style="height:6px"></i><i style="height:7px"></i><i style="height:8px"></i><i style="height:8px"></i><i style="height:9px"></i></span></td><td><span class="pill hold">— monitor</span></td></tr>
+      <tr><td>general-lifestyle</td><td>31</td><td>56,430</td><td>1.9s</td><td>$0.0119</td><td>1.8%</td><td>$7.20</td><td><span class="mini"><i style="height:9px"></i><i style="height:7px"></i><i style="height:6px"></i><i style="height:4px"></i><i style="height:3px"></i><i style="height:2px"></i><i style="height:1px"></i></span></td><td><span class="pill kill">✕ killed D4</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="agentbar">
+  <span><span class="dot"></span>strategy-agent → 4 cohorts defined</span>
+  <span><b>sourcing-agent</b> → 189 creators matched · 31 dropped post-perf</span>
+  <span><b>brief-agent</b> → 189 #ad-disclosed briefs issued · 100% compliance</span>
+  <span><b>publish-agent</b> → 412 posts scheduled</span>
+  <span><b>fraud-filter-agent</b> → 3.9M events scored · 62% billable</span>
+  <span><b>measurement-agent</b> → GMV reconciled 14m ago</span>
+  <span><b>reallocator-agent</b> → 2 reallocation actions · next review in 3h</span>
+</div>
+
+<footer>
+  Built on Google ADK multi-agent · sub-agents coordinated via A2A · external tools via MCP · Gemini on Vertex AI · deployed on Agent Engine. All figures from the synthetic metrics simulator (mock TikTok + TikTok Shop). Billing = verified views × $0.01, hard-capped, fraud-filtered. Attribution is modeled, not deterministic. Not paid-ads or legal advice.
+</footer>
+</body>
+</html>

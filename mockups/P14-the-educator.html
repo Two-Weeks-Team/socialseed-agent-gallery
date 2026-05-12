@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing By Agent — Operator Mode</title>
+<style>
+  :root{
+    --bg: oklch(98% 0.01 250);
+    --ink: oklch(25% 0.03 260);
+    --muted: oklch(55% 0.02 260);
+    --line: oklch(90% 0.01 260);
+    --card: oklch(100% 0 0);
+    --brand: oklch(58% 0.18 295);
+    --brand-soft: oklch(95% 0.04 295);
+    --teach: oklch(62% 0.15 200);
+    --teach-soft: oklch(96% 0.04 200);
+    --good: oklch(65% 0.16 150);
+    --warn: oklch(72% 0.16 75);
+    --warn-soft: oklch(96% 0.05 75);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:20}
+  .logo{font-weight:700;font-size:17px;color:var(--brand)}
+  .logo span{color:var(--ink)}
+  .tag{font-size:12px;background:var(--teach-soft);color:var(--teach);padding:3px 9px;border-radius:99px;font-weight:600}
+  .price-pill{margin-left:auto;font-size:13px;background:var(--brand-soft);color:var(--brand);padding:6px 12px;border-radius:99px;font-weight:600}
+  .layout{display:grid;grid-template-columns:1fr 320px;gap:20px;max-width:1180px;margin:20px auto;padding:0 22px}
+  /* progress walkthrough */
+  .walk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+  .walk h2{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:10px}
+  .bar>i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--brand),var(--teach))}
+  .steps{display:flex;gap:6px;flex-wrap:wrap}
+  .step{font-size:11.5px;padding:5px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);cursor:pointer}
+  .step.done{background:var(--brand-soft);color:var(--brand);border-color:transparent;font-weight:600}
+  .step.now{background:var(--teach);color:#fff;border-color:transparent;font-weight:600}
+  /* decision card */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+  .card h3{font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .agent-badge{font-size:10.5px;background:var(--brand);color:#fff;padding:2px 7px;border-radius:99px;font-weight:600}
+  .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .rows{display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;justify-content:space-between;font-size:13.5px;padding:8px 10px;background:var(--bg);border-radius:8px}
+  .row b{font-weight:600}
+  .tt{border-bottom:1px dotted var(--teach);cursor:help;position:relative}
+  .tt:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:130%;width:220px;background:var(--ink);color:#fff;font-size:11.5px;line-height:1.4;padding:8px 10px;border-radius:8px;z-index:30;font-weight:400}
+  .why{margin-top:12px;border:1px solid var(--teach);background:var(--teach-soft);border-radius:10px;overflow:hidden}
+  .why>summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--teach);display:flex;align-items:center;gap:6px}
+  .why>summary::-webkit-details-marker{display:none}
+  .why[open]>summary{border-bottom:1px solid var(--teach)}
+  .why .body{padding:11px 13px;font-size:12.5px;color:var(--ink)}
+  .why .body p{margin-bottom:7px}
+  .why .lesson{background:#fff;border-radius:8px;padding:8px 10px;font-size:12px}
+  .why .lesson b{color:var(--teach)}
+  .cta{display:flex;gap:10px;margin-top:14px}
+  .btn{font:inherit;font-size:13px;font-weight:600;padding:9px 16px;border-radius:9px;border:none;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  /* compliance block */
+  .compliance{border:1px dashed var(--warn);background:var(--warn-soft);border-radius:10px;padding:11px 13px;font-size:12.5px;margin-top:12px}
+  .compliance b{color:oklch(50% 0.15 60)}
+  /* live loop */
+  .meter{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px}
+  .meter .big{font-size:26px;font-weight:700;color:var(--brand)}
+  .meter .cap{font-size:12.5px;color:var(--muted)}
+  .capbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+  .capbar>i{display:block;height:100%;width:41%;background:var(--good)}
+  .log{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+  .log .li{padding:7px 10px;background:var(--bg);border-radius:8px;border-left:3px solid var(--teach)}
+  .log .li.rej{border-left-color:var(--warn)}
+  .log .li small{color:var(--muted)}
+  /* sidebar */
+  aside{position:sticky;top:74px;align-self:start}
+  .side-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .side-card h4{font-size:13px;margin-bottom:10px;display:flex;align-items:center;gap:7px;color:var(--teach)}
+  .lesson-item{padding:9px 0;border-bottom:1px solid var(--line)}
+  .lesson-item:last-child{border-bottom:none}
+  .lesson-item .t{font-size:13px;font-weight:600;margin-bottom:2px}
+  .lesson-item .d{font-size:11.8px;color:var(--muted)}
+  .lesson-item .badge{font-size:10px;background:var(--teach-soft);color:var(--teach);padding:1px 6px;border-radius:99px;font-weight:600;margin-left:6px}
+  .recap li{font-size:12.5px;margin-left:16px;margin-bottom:5px}
+  .toggle{font-size:11.5px;color:var(--muted);margin-top:10px;display:block;cursor:pointer}
+  footer{max-width:1180px;margin:10px auto 30px;padding:0 22px;font-size:11.5px;color:var(--muted)}
+  @media(max-width:880px){.layout{grid-template-columns:1fr}aside{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SocialSeed<span>.ing</span> · By Agent</div>
+  <span class="tag">Operator Mode — learn as it runs</span>
+  <span class="price-pill">Billing: $0.01 / verified view</span>
+</header>
+
+<div class="layout">
+  <main>
+    <!-- WALKTHROUGH -->
+    <section class="walk">
+      <h2>Your campaign loop · step 3 of 6</h2>
+      <div class="bar"><i></i></div>
+      <div class="steps">
+        <span class="step done">1 · Strategy</span>
+        <span class="step done">2 · Source creators</span>
+        <span class="step now">3 · AI briefs</span>
+        <span class="step">4 · Publish</span>
+        <span class="step">5 · Measure</span>
+        <span class="step">6 · Reallocate</span>
+      </div>
+      <span class="toggle">↕ Collapse all "Why this?" explainers (power-user mode)</span>
+    </section>
+
+    <!-- STRATEGY DECISION -->
+    <section class="card">
+      <h3><span class="agent-badge">Strategy Agent</span> Proposed plan for "Glow Serum" launch</h3>
+      <div class="sub">$400 deposit → up to 40,000 <span class="tt" data-tip="Verified view = a play that passed the fraud filter: deduped device, met the watch-time threshold, no source anomaly, attributable to a seeded post.">verified views</span> at $0.01 each.</div>
+      <div class="rows">
+        <div class="row"><span>Audience angle</span><b>Skincare-curious women 22–34, US</b></div>
+        <div class="row"><span>Creator mix</span><b>18 micro-creators · 0 mega</b></div>
+        <div class="row"><span>Hook angles</span><b>"My 30-day before/after" · "Dermatologist-myth"</b></div>
+        <div class="row"><span><span class="tt" data-tip="CPV = cost per view. Your target here is $0.01. The agent only gets paid when it hits a verified view, so its incentives match yours.">Target CPV</span></span><b>$0.0100</b></div>
+      </div>
+      <details class="why" open>
+        <summary>💡 Why this? — the Strategy Agent explains</summary>
+        <div class="body">
+          <p>The synthetic audience model flagged that 22–34 skincare buyers convert ~3× better on <b>before/after</b> hooks than on discount hooks, so we weighted briefs that way.</p>
+          <p>We chose <b>18 micro-creators over 1 mega-post</b> because 18 smaller posts spread risk: if a hook flops we kill it and reallocate, instead of burning your whole deposit on one bet.</p>
+          <div class="lesson"><b>Lesson:</b> "Social seeding" means planting many small creator posts so the algorithm — not your ad budget — decides which one goes viral. You pay per result, not per gamble.</div>
+        </div>
+      </details>
+      <div class="cta"><button class="btn primary">Approve plan</button><button class="btn ghost">Adjust budget split</button></div>
+    </section>
+
+    <!-- AI BRIEF + COMPLIANCE -->
+    <section class="card">
+      <h3><span class="agent-badge">Brief Agent</span> Creator brief preview — @maya.skinroutine</h3>
+      <div class="sub">Generated brief: hook script, shot list, caption draft, and the disclosure block (non-removable).</div>
+      <div class="rows">
+        <div class="row"><span>Hook line</span><b>"I didn't believe this serum either — day 1 vs day 30"</b></div>
+        <div class="row"><span>Shot list</span><b>3 clips · close-up skin · text overlay</b></div>
+        <div class="row"><span>Caption draft</span><b>"30 days. real results. 🧴 #ad"</b></div>
+      </div>
+      <div class="compliance">
+        <b>⚠ Mandatory disclosure (the agent cannot delete this):</b> Every brief must include <b>#ad</b> + TikTok Branded-Content toggle ON.
+        <span class="tt" data-tip="Both the FTC and TikTok require creators to clearly disclose paid partnerships. Hiding it can get the post removed and the brand fined — so the agent enforces it on every brief, every time.">Why is this forced? Hover to learn.</span>
+      </div>
+      <details class="why">
+        <summary>💡 Why this brief? — the Brief Agent explains</summary>
+        <div class="body">
+          <p>We mirrored the winning hook angle from the Strategy step and kept the caption under 8 words because the synthetic engagement data shows short captions hold watch-time better — which directly affects how many views become <i>verified</i> views you pay for.</p>
+          <div class="lesson"><b>Lesson:</b> A creator brief isn't a script to read word-for-word — it's guardrails (hook, disclosure, do/don'ts) that keep the post both on-message and compliant while the creator stays authentic.</div>
+        </div>
+      </details>
+      <div class="cta"><button class="btn primary">Send to creator</button><button class="btn ghost">Regenerate caption</button></div>
+    </section>
+
+    <!-- LIVE LOOP -->
+    <section class="card">
+      <h3><span class="agent-badge">Measure + Reallocate</span> Campaign loop — live (simulated)</h3>
+      <div class="meter"><span class="big">16,420</span><span class="cap">verified views · $164.20 of $400 cap spent</span></div>
+      <div class="capbar"><i></i></div>
+      <div class="log">
+        <div class="li">↑ <b>Scaled</b> @maya.skinroutine — "before/after" hook hit 4.1% CTR to TikTok Shop. Moved $40 from underperformers. <small>2m ago</small></div>
+        <div class="li">↓ <b>Killed</b> "dermatologist-myth" hook across 3 creators — CPV drifting to $0.018, below target efficiency. <small>11m ago</small></div>
+        <div class="li rej">✕ <b>Fraud filter rejected</b> 2,090 plays — failed watch-time threshold + same-device cluster. <i>You were not billed for these.</i> <small>18m ago</small></div>
+        <div class="li">■ <b>Budget guard armed</b> — agent will hard-stop all spend the moment verified views × $0.01 = $400. <small>start of run</small></div>
+      </div>
+      <details class="why">
+        <summary>💡 Why did the agent kill that hook? — explainer</summary>
+        <div class="body">
+          <p>"Kill-and-scale" is the agent watching CPV per creator/hook in near-real-time. When a hook's cost-per-verified-view drifts above your target, it stops feeding it budget and moves that money to whatever's converting — automatically, no approval needed.</p>
+          <div class="lesson"><b>Lesson:</b> The fraud filter is why "verified view" billing is honest: bot plays, replays, and view-farms get stripped <i>before</i> they ever land on your invoice.</div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- SIDEBAR: LEARN AS YOU GO -->
+  <aside>
+    <div class="side-card">
+      <h4>📚 Seeding 101 — your live syllabus</h4>
+      <div class="lesson-item"><div class="t">Social seeding <span class="badge">✓ learned</span></div><div class="d">Many small creator posts &gt; one big ad bet. The algorithm picks the winner.</div></div>
+      <div class="lesson-item"><div class="t">Micro vs mega creators <span class="badge">✓ learned</span></div><div class="d">Micro = cheaper, higher trust, easier to A/B. You're using 18 of them.</div></div>
+      <div class="lesson-item"><div class="t">Verified view &amp; CPV <span class="badge">now</span></div><div class="d">You only pay $0.01 when a play survives the fraud filter. CPV is the score that matters.</div></div>
+      <div class="lesson-item"><div class="t">#ad disclosure</div><div class="d">FTC + TikTok require it on every paid post. The agent never lets a brief skip it.</div></div>
+      <div class="lesson-item"><div class="t">Kill-and-scale</div><div class="d">Up next: how the agent reallocates budget away from losing hooks.</div></div>
+    </div>
+    <div class="side-card">
+      <h4>🎓 What you'll have learned by the ROI report</h4>
+      <ul class="recap">
+        <li>Read a creator's fit score (engagement rate, fake-follower flag, niche overlap)</li>
+        <li>Tell a vanity impression from a verified, billable view</li>
+        <li>Spot why a compliant #ad post still outperforms a sneaky one</li>
+        <li>Sanity-check the agent's next campaign yourself</li>
+      </ul>
+      <span class="toggle">Turn off teaching layer →</span>
+    </div>
+    <div class="side-card">
+      <h4>🛠 Under the hood</h4>
+      <div class="d" style="font-size:12px;color:var(--muted)">ADK multi-agent (Strategy · Source · Brief · Publish · Measure · Reallocate) coordinating over A2A, external tools via MCP, Gemini on Vertex AI, deployed on Agent Engine. TikTok + metrics are mocked with synthetic data for this build.</div>
+    </div>
+  </aside>
+</div>
+<footer>Operator Mode is a teaching layer over an autonomous campaign — explanations are educational only and are not paid-ads strategy or legal advice. Mock data; #ad disclosure and fraud filter are always enforced.</footer>
+</body>
+</html>

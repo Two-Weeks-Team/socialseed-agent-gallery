@@ -1,0 +1,49 @@
+{
+  "run_id": "r-20260512T105627",
+  "source": "synthesized from TP/BP/UP/RP panel dissent + rationale",
+  "action_items": [
+    {
+      "id": "MIT-1",
+      "from_panel": "RP",
+      "severity": "high",
+      "issue": "Self-dealing conflict: the agent both publishes #ad branded content under the brand's name AND self-attests the 'verified views' it then bills on — TikTok Branded-Content/automation-ToS + FTC disclosure exposure.",
+      "mitigation": "Spec must: (a) make verified-view counting auditable and reproducible from raw event logs (not an opaque agent judgement); (b) mandate #ad / branded-content disclosure in every creator brief with a compliance gate before publish; (c) for the hackathon, scope to mock TikTok + synthetic data and state this clearly; (d) flag 'independent view verification / third-party attestation' as a real-deployment requirement before any live TikTok integration. Revisit the RP risk-veto before going live."
+    },
+    {
+      "id": "MIT-2",
+      "from_panel": "BP",
+      "severity": "high",
+      "issue": "'$0.01 per view' is only as real as the fraud filter; on a synthetic simulator it's unproven, and 'hard cap + full autonomy' means a brand can wake to a fully-spent deposit with weak GMV — chargeback/expectation-setting risk.",
+      "mitigation": "Spec the fraud filter as 4 explicit, testable stages (dedup → watch-time threshold → source-anomaly → attribution) with the rejection funnel surfaced in the UI; bill rejected views at $0.00; require expectation-setting copy ('verified views, not guaranteed GMV') on the hire screen; add a forecast + auto-pause when projected end-of-budget performance falls below a floor."
+    },
+    {
+      "id": "MIT-3",
+      "from_panel": "UP/RP",
+      "severity": "medium",
+      "issue": "Autonomy vs. control tension — full autonomy maximizes the demo but a burned DTC founder won't grant it day one.",
+      "mitigation": "Spec a graduated-autonomy dial: per-step approval mode (P24) as the default first-run posture, with a persistent pause/take-over kill switch and 'show me the math' per-view receipts; let the brand widen autonomy as trust accrues. Mission Control (P02) surface stays, but with the approval queue + circuit breaker wired in."
+    },
+    {
+      "id": "MIT-4",
+      "from_panel": "TP",
+      "severity": "medium",
+      "issue": "Build-confidence vs. showcase-fidelity — the consensus pick (P02 ops console) and TP winner (P09 CLI) de-risk the build but under-demonstrate the mandated ADK/A2A/MCP/Agent-Engine stack the judges score on (Technical 30%).",
+      "mitigation": "Whatever surface is chosen, the spec MUST include a visible agent-trace view (the 5 ADK sub-agents handing off over A2A, MCP tool calls streaming) — borrow P25's live trace pane as a panel inside the chosen surface. The architecture diagram (rubric requirement) must show ADK + A2A + MCP + Agent Engine + Gemini-on-Vertex explicitly."
+    },
+    {
+      "id": "MIT-5",
+      "from_panel": "RP",
+      "severity": "medium",
+      "issue": "Creator PII handling when the agent sources/contacts micro-creators.",
+      "mitigation": "Adopt P12's tokenization: creators referenced by token + coarse buckets, least-privilege scopes per sub-agent, hash-chained append-only audit log of every agent action, creator 'forget me' path. Bake into the data model from the start."
+    },
+    {
+      "id": "MIT-6",
+      "from_panel": "BP/UP",
+      "severity": "low",
+      "issue": "Data gap: P08's target_persona was empty in previews.json.",
+      "mitigation": "Cosmetic; if P08 were chosen, fill the persona. Not blocking."
+    }
+  ],
+  "notes": "RP recorded that no single preview fixes the structural self-dealing concern (MIT-1); it is a spec-level constraint, not a preview-selection one. Carry MIT-1..MIT-5 into SpecDD regardless of which preview wins Gate H1."
+}

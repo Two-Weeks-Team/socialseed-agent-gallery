@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed By Agent — Approval Mode</title>
+<style>
+  :root{
+    --bg:oklch(98% 0.005 250);--ink:oklch(22% 0.02 260);--mut:oklch(48% 0.02 260);
+    --line:oklch(88% 0.01 260);--card:oklch(100% 0 0);--bad:oklch(58% 0.18 25);
+    --warn:oklch(72% 0.15 75);--ok:oklch(60% 0.13 155);--accent:oklch(52% 0.13 255);
+    --accent-soft:oklch(95% 0.03 255);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:15px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px 80px}
+  /* persistent kill bar */
+  .killbar{position:sticky;top:0;z-index:30;background:var(--ink);color:oklch(96% 0 0);display:flex;align-items:center;gap:12px;padding:8px 18px;font-size:13px}
+  .killbar strong{color:oklch(96% 0 0)}
+  .killbar .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px oklch(60% 0.13 155 / .25)}
+  .killbar button{margin-left:auto;background:var(--bad);color:#fff;border:0;border-radius:6px;padding:6px 12px;font-weight:600;cursor:pointer;font-size:13px}
+  .killbar .takeover{background:transparent;border:1px solid oklch(70% 0 0);color:oklch(92% 0 0);margin-left:0}
+  /* hero / cold open */
+  .hero{padding:38px 0 8px}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  h1{font-size:30px;line-height:1.2;margin:8px 0 6px;max-width:760px}
+  h1 em{font-style:normal;color:var(--bad)}
+  .sub{color:var(--mut);max-width:680px;font-size:16px}
+  /* objections */
+  .obj{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+  .obj .row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;display:grid;grid-template-columns:22px 1fr;gap:10px}
+  .obj .x{color:var(--bad);font-weight:700}
+  .obj .q{font-weight:600;font-size:14px}
+  .obj .a{font-size:13px;color:var(--mut);margin-top:3px}
+  .obj .a b{color:var(--accent)}
+  @media(max-width:720px){.obj{grid-template-columns:1fr}h1{font-size:24px}}
+  /* will/wont/cant */
+  .contract{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:10px 0 30px;display:grid;grid-template-columns:1fr 1fr 1fr}
+  .contract>div{padding:14px 16px}
+  .contract h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+  .contract ul{list-style:none;font-size:13px;color:var(--mut)}
+  .contract li{padding:3px 0 3px 16px;position:relative}
+  .contract li::before{position:absolute;left:0;top:3px}
+  .c-will h3{color:var(--ok)}.c-will li::before{content:"✓";color:var(--ok)}
+  .c-wont h3{color:var(--warn)}.c-wont li::before{content:"–";color:var(--warn)}
+  .c-cant h3{color:var(--bad)}.c-cant li::before{content:"✕";color:var(--bad)}
+  @media(max-width:720px){.contract{grid-template-columns:1fr}}
+  /* section heads */
+  h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:30px 0 12px;font-weight:600}
+  /* approval queue */
+  .queue{display:flex;flex-direction:column;gap:10px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+  .step .top{display:flex;align-items:center;gap:10px}
+  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em}
+  .b-wait{background:var(--accent-soft);color:var(--accent)}
+  .b-done{background:oklch(95% 0.04 155);color:var(--ok)}
+  .step .title{font-weight:600;flex:1}
+  .step .cost{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px}
+  .step .why{font-size:13px;color:var(--mut);margin:8px 0 0}
+  .step .why b{color:var(--ink)}
+  .acts{display:flex;gap:8px;margin-top:11px}
+  .acts button{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  .acts .approve{background:var(--accent);border-color:var(--accent);color:#fff}
+  .acts .reject{color:var(--bad)}
+  .step.is-done{opacity:.7}
+  /* show me the math */
+  .math{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .math .hdr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .math .big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+  .math .eq{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  td .pass{color:var(--ok);font-weight:600}
+  td .rej{color:var(--bad);font-weight:600}
+  .cap{margin-top:12px;font-size:13px}
+  .capbar{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}
+  .capbar>i{display:block;height:100%;width:36%;background:var(--accent)}
+  .cap .note{color:var(--mut);margin-top:6px}
+  .cap .note a{color:var(--bad);font-weight:600;cursor:pointer}
+  /* comparison */
+  .cmp{overflow-x:auto}
+  .cmp table td:first-child,.cmp table th:first-child{font-weight:600}
+  .cmp .me{background:var(--accent-soft)}
+  .cmp .weak{color:var(--bad);font-weight:600}
+  .cmp .y{color:var(--ok);font-weight:700}.cmp .n{color:var(--bad);font-weight:700}
+  /* offramp */
+  .offramp{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .offramp .txt{flex:1;min-width:240px}
+  .offramp h3{font-size:16px;margin-bottom:4px}
+  .offramp p{font-size:13px;color:var(--mut)}
+  .offramp button{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:13px}
+  .offramp .leave{border-color:var(--bad);color:var(--bad)}
+  /* trust signals */
+  .trust{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+  .chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+  .chip svg{flex:none}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+  .disclaimer{background:oklch(96% 0.04 75);border:1px solid var(--warn);border-radius:9px;padding:11px 14px;font-size:12.5px;color:oklch(38% 0.06 60);margin:18px 0}
+</style>
+</head>
+<body>
+
+<div class="killbar">
+  <span class="dot"></span>
+  <strong>Agent running</strong> · campaign "Spring Serum Launch" · step 4 of 11 · next action gated for your approval
+  <button class="takeover" onclick="alert('Agent frozen. You now drive the next step manually. Resume anytime.')">⏸ Pause &amp; take over</button>
+  <button onclick="alert('Hard stop. No further actions, no further charges. Export still available.')">■ Kill switch</button>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="kicker">SocialSeed By Agent — Approval Mode</div>
+    <h1>You probably <em>shouldn't</em> trust an autonomous agent with your brand and your budget. Here's the console that fixes that.</h1>
+    <p class="sub">An agent that runs your TikTok &amp; TikTok Shop seeding campaign — strategy, creators, briefs, publishing, measurement, reallocation, billed at $0.01 per verified view. But it never spends, posts, or DMs a creator without your one-click yes. Autonomy is something you grant in steps. Start at zero.</p>
+    <div class="trust">
+      <span class="chip">🔒 No live spend without approval</span>
+      <span class="chip">🧾 Receipt behind every $0.01</span>
+      <span class="chip">⛔ Hard budget cap, enforced by the agent</span>
+      <span class="chip">📤 Export &amp; leave, anytime, no fee</span>
+      <span class="chip">#ad disclosure in every brief — non-negotiable</span>
+    </div>
+  </section>
+
+  <h2>Why you won't trust this agent (yet) — and what answers it</h2>
+  <div class="obj">
+    <div class="row"><span class="x">✕</span><div><div class="q">"It'll quietly burn through my budget."</div><div class="a">Hard cap you set; the agent stops the moment verified-views × $0.01 hits your deposit. <b>And</b> every spend step is approved by you first.</div></div></div>
+    <div class="row"><span class="x">✕</span><div><div class="q">"It'll post cringe in my brand voice."</div><div class="a">AI writes briefs &amp; captions — it does <b>not</b> auto-publish. Every brief is in your Approve / Edit / Reject queue before a creator sees it.</div></div></div>
+    <div class="row"><span class="x">✕</span><div><div class="q">"It'll pick garbage creators."</div><div class="a">It proposes a shortlist with the reasoning per pick. You approve the list, swap names, or set rules ("no &lt;5k followers").</div></div></div>
+    <div class="row"><span class="x">✕</span><div><div class="q">"There'll be hidden fees on top of the cent."</div><div class="a">$0.01 per <b>verified</b> view, nothing else. "Show me the math" expands every charge into the exact view IDs and fraud checks.</div></div></div>
+    <div class="row"><span class="x">✕</span><div><div class="q">"It'll count fake / bot views as real."</div><div class="a">Fraud filter: dedup, watch-time threshold, source-anomaly score, attribution path. Rejected views are shown, and not billed.</div></div></div>
+    <div class="row"><span class="x">✕</span><div><div class="q">"I'll get locked in."</div><div class="a">One click: export creators, briefs, performance &amp; GMV data as CSV/PDF and cancel. You keep the work product.</div></div></div>
+    <div class="row"><span class="x">✕</span><div><div class="q">"It's giving me 'ad strategy' advice it shouldn't."</div><div class="a">It runs seeding ops only — not paid-ads strategy or legal advice — and enforces TikTok Community Guidelines + #ad disclosure on everything.</div></div></div>
+    <div class="row"><span class="x">✕</span><div><div class="q">"This looks like more work than doing it myself."</div><div class="a">It is — on day one. As you approve, you can promote it: auto-approve briefs, then auto-approve spend under $X. Trust is a dial, not a switch.</div></div></div>
+  </div>
+
+  <div class="contract">
+    <div class="c-will">
+      <h3>What the agent WILL do</h3>
+      <ul>
+        <li>Draft a seeding strategy for your product + budget</li>
+        <li>Source micro-creators &amp; explain each pick</li>
+        <li>Write briefs, captions, storyboards (with #ad)</li>
+        <li>Schedule publishing on your approval</li>
+        <li>Measure verified views, clicks, TikTok Shop GMV</li>
+        <li>Propose kill/scale reallocations</li>
+      </ul>
+    </div>
+    <div class="c-wont">
+      <h3>What it WON'T do (without you)</h3>
+      <ul>
+        <li>Spend a single cent before you approve the step</li>
+        <li>Contact or pay a creator unilaterally</li>
+        <li>Publish a post you haven't seen</li>
+        <li>Auto-generate deepfake-style UGC video</li>
+        <li>Change your storefront, CRM, or ad accounts</li>
+        <li>Touch platforms beyond TikTok / TikTok Shop</li>
+      </ul>
+    </div>
+    <div class="c-cant">
+      <h3>What it CAN'T do (hard limits)</h3>
+      <ul>
+        <li>Exceed your per-campaign budget cap</li>
+        <li>Bill you for views that fail the fraud filter</li>
+        <li>Ship a brief without #ad / branded-content tag</li>
+        <li>Give you paid-ads or legal advice</li>
+        <li>Stop you exporting your data &amp; leaving</li>
+        <li>(Demo) touch the real TikTok API — mock + simulator only</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Approval queue — the agent proposes, you decide</h2>
+  <div class="queue">
+    <div class="step">
+      <div class="top"><span class="badge b-wait">Awaiting you</span><span class="title">Propose 12 micro-creators for "Spring Serum Launch"</span><span class="cost">est. $310–$370 in views</span></div>
+      <p class="why"><b>Why this:</b> 12 creators in skincare/GRWM, 8k–60k followers, median 9.4% engagement, all US, all with prior #ad posts. Spreads risk vs. 2–3 big names. Full list + per-creator reasoning attached.</p>
+      <div class="acts"><button class="approve" onclick="this.closest('.step').classList.add('is-done');this.closest('.step').querySelector('.badge').className='badge b-done';this.closest('.step').querySelector('.badge').textContent='Approved';">✓ Approve list</button><button onclick="alert('Open editor: swap creators, set follower/engagement rules, exclude handles.')">✎ Edit list</button><button class="reject" onclick="alert('Rejected. Agent will re-propose with your notes.')">✕ Reject</button></div>
+    </div>
+    <div class="step">
+      <div class="top"><span class="badge b-wait">Awaiting you</span><span class="title">Brief #3 — caption + hook + mandatory #ad disclosure</span><span class="cost">no spend</span></div>
+      <p class="why"><b>Why this:</b> Hook tested against 4 variants in sim; "POV: your serum actually does something" scored highest. #ad placed in first line per TikTok branded-content rules.</p>
+      <div class="acts"><button class="approve" onclick="this.closest('.step').classList.add('is-done');this.closest('.step').querySelector('.badge').className='badge b-done';this.closest('.step').querySelector('.badge').textContent='Approved';">✓ Approve brief</button><button onclick="alert('Open brief editor.')">✎ Edit</button><button class="reject" onclick="alert('Rejected.')">✕ Reject</button></div>
+    </div>
+    <div class="step is-done">
+      <div class="top"><span class="badge b-done">Approved</span><span class="title">Publish creator A &amp; B posts — Tue 6:00pm ET</span><span class="cost">queued</span></div>
+      <p class="why"><b>You approved this 2h ago.</b> Posts go live on schedule. You can still unschedule from the kill bar.</p>
+    </div>
+    <div class="step">
+      <div class="top"><span class="badge b-wait">Awaiting you</span><span class="title">Reallocate $80 from Creator B → Creator E</span><span class="cost">moves spend, no new spend</span></div>
+      <p class="why"><b>Why this:</b> Creator B at $0.019 CPV (above target), Creator E at $0.006 with rising watch-time. Reallocation projected to add ~6,000 verified views for the same dollars.</p>
+      <div class="acts"><button class="approve" onclick="this.closest('.step').classList.add('is-done');this.closest('.step').querySelector('.badge').className='badge b-done';this.closest('.step').querySelector('.badge').textContent='Approved';">✓ Approve move</button><button onclick="alert('Open reallocation editor.')">✎ Adjust</button><button class="reject" onclick="alert('Held. Agent keeps current allocation.')">✕ Keep as is</button></div>
+    </div>
+  </div>
+
+  <h2>Show me the math — every $0.01, accounted for</h2>
+  <div class="math">
+    <div class="hdr"><span class="big">$14.27</span><span class="eq">= 1,427 verified views × $0.01 &nbsp;·&nbsp; 233 views submitted were rejected &amp; not billed</span></div>
+    <table>
+      <thead><tr><th>View event</th><th>Creator</th><th>Watch-time</th><th>Dedup</th><th>Source-anomaly</th><th>Attribution</th><th>Billed?</th></tr></thead>
+      <tbody>
+        <tr><td>v_88f2a1</td><td>A</td><td>94%</td><td><span class="pass">unique</span></td><td>0.04 ok</td><td>FYP → profile</td><td><span class="pass">$0.01</span></td></tr>
+        <tr><td>v_88f2c7</td><td>A</td><td>61%</td><td><span class="pass">unique</span></td><td>0.11 ok</td><td>FYP</td><td><span class="pass">$0.01</span></td></tr>
+        <tr><td>v_91b0d3</td><td>E</td><td>12%</td><td><span class="pass">unique</span></td><td>0.07 ok</td><td>FYP</td><td><span class="rej">rejected — watch-time &lt; 25%</span></td></tr>
+        <tr><td>v_91b0d9</td><td>E</td><td>88%</td><td><span class="rej">duplicate of v_91b0d3 device</span></td><td>0.09 ok</td><td>FYP</td><td><span class="rej">rejected — dedup</span></td></tr>
+        <tr><td>v_a4c221</td><td>B</td><td>77%</td><td><span class="pass">unique</span></td><td><span class="rej">0.81 — burst from 1 ASN</span></td><td>unknown</td><td><span class="rej">rejected — source anomaly</span></td></tr>
+        <tr><td>v_a4c298</td><td>B</td><td>91%</td><td><span class="pass">unique</span></td><td>0.05 ok</td><td>search → shop</td><td><span class="pass">$0.01</span></td></tr>
+      </tbody>
+    </table>
+    <div class="cap">
+      <strong>Budget cap:</strong> $250.00 deposit · $89.40 spent (8,940 verified views) · $160.60 remaining
+      <div class="capbar"><i></i></div>
+      <p class="note">The agent stops automatically at $250.00. Want to stop sooner? <a onclick="alert('Spend frozen at current total. Campaign continues to measure, bills nothing further.')">Stop spending here →</a></p>
+    </div>
+  </div>
+
+  <h2>How this compares — including where we're weak</h2>
+  <div class="cmp">
+    <table>
+      <thead><tr><th>&nbsp;</th><th>Influencer agency</th><th>Freelance VA</th><th>DIY yourself</th><th>Other "AI" tools</th><th class="me">SocialSeed Approval Mode</th></tr></thead>
+      <tbody>
+        <tr><td>You approve each step</td><td class="n">no</td><td>sometimes</td><td class="y">yes (it's you)</td><td class="n">rarely</td><td class="me y">yes — per step</td></tr>
+        <tr><td>Pause / take over mid-campaign</td><td>slow</td><td>slow</td><td class="y">n/a</td><td class="n">no</td><td class="me y">one click</td></tr>
+        <tr><td>Line-item proof per charge</td><td class="n">no</td><td class="n">no</td><td>—</td><td class="n">no</td><td class="me y">view-level receipt</td></tr>
+        <tr><td>Hidden fees / retainers</td><td class="n">common</td><td>varies</td><td class="y">none</td><td class="n">common</td><td class="me y">$0.01/verified view only</td></tr>
+        <tr><td>Export &amp; leave clean</td><td class="n">contract lock-in</td><td>varies</td><td class="y">yes</td><td class="n">data hostage</td><td class="me y">CSV/PDF, no fee</td></tr>
+        <tr><td>Time you spend</td><td>low</td><td>medium</td><td class="weak">very high</td><td>low</td><td class="me weak">medium at first, drops as you grant autonomy</td></tr>
+        <tr><td>Runs on real TikTok API today</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td>varies</td><td class="me weak">no — this build uses mock TikTok + a metrics simulator on synthetic data</td></tr>
+        <tr><td>Real creator payments / escrow</td><td class="y">yes</td><td class="y">yes</td><td class="y">yes</td><td>varies</td><td class="me weak">simulated for the hackathon — not live money yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Straight talk:</strong> this is a hackathon build. Creator sourcing, views, GMV and the fraud filter run against a <strong>metrics simulator on synthetic data</strong> via mock TikTok / TikTok Shop endpoints — no live platform calls, no real creator payouts. The agent architecture (ADK multi-agent, MCP tools, A2A coordination, Gemini on Vertex AI, Agent Engine) and every control on this page are real; the data behind the numbers is simulated. We'd rather you know that up front than discover it later.
+  </div>
+
+  <h2>Decide it's not for you? Take everything and go.</h2>
+  <div class="offramp">
+    <div class="txt">
+      <h3>Export &amp; leave — no exit fee, no negotiation</h3>
+      <p>Download your creator shortlist, every brief &amp; caption, full performance data and the TikTok Shop GMV report. Cancel the agent: zero further actions, zero further charges. You keep the work product. (You lose: the agent's ongoing optimization and the in-app history — that's it.)</p>
+    </div>
+    <button onclick="alert('Generating export: creators.csv · briefs.zip · performance.csv · gmv_report.pdf')">⬇ Export everything</button>
+    <button class="leave" onclick="alert('Agent dismissed. No further charges. Your data export link stays valid for 90 days.')">✕ Cancel &amp; leave</button>
+  </div>
+
+  <footer>
+    SocialSeed.ing By Agent — Approval Mode preview · P24 "The Reluctant Adopter". Built for the Google for Startups AI Agents Challenge: ADK multi-agent + MCP + A2A + Gemini on Vertex AI + Agent Engine. Greenfield, synthetic data, mock TikTok + metrics simulator. $0.01 per verified view with fraud filter &amp; hard budget cap. #ad disclosure mandatory in every creator brief. This page is a non-functional mockup; buttons demonstrate intended controls only.
+  </footer>
+
+</div>
+</body>
+</html>

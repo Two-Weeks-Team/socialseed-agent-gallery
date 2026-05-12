@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SeedRunner — Campaign Level</title>
+<style>
+  :root{
+    --bg: oklch(22% 0.04 280);
+    --panel: oklch(28% 0.05 280);
+    --panel2: oklch(33% 0.06 282);
+    --ink: oklch(96% 0.02 280);
+    --muted: oklch(72% 0.03 280);
+    --xp: oklch(78% 0.18 145);
+    --xp2: oklch(86% 0.2 150);
+    --energy: oklch(75% 0.17 60);
+    --energy-low: oklch(65% 0.2 25);
+    --accent: oklch(72% 0.2 320);
+    --gold: oklch(85% 0.16 90);
+    --line: oklch(40% 0.05 280);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at 30% 0%,oklch(30% 0.06 290),var(--bg));color:var(--ink);min-height:100vh;padding:18px;display:flex;justify-content:center}
+  .game{width:100%;max-width:920px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .lvl{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 300px;gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px}
+  /* manager */
+  .mgr{display:flex;gap:14px;align-items:flex-start}
+  .avatar{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--accent),oklch(70% 0.18 280));flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 0 0 3px oklch(40% 0.08 300)}
+  .bubble{background:var(--panel2);border:1px solid var(--line);border-radius:14px;border-top-left-radius:2px;padding:10px 12px;font-size:13px;line-height:1.5;flex:1}
+  .bubble b{color:var(--xp2)}
+  .mgr-name{font-weight:700;font-size:14px;margin-bottom:2px}
+  .mgr-name small{color:var(--muted);font-weight:400;font-size:11px}
+  /* bars */
+  .bar-wrap{margin-top:14px}
+  .bar-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+  .bar-label .v{font-weight:700}
+  .bar{height:18px;border-radius:999px;background:oklch(20% 0.03 280);overflow:hidden;border:1px solid var(--line);position:relative}
+  .fill{height:100%;border-radius:999px;transition:width .6s}
+  .fill.xp{width:84%;background:linear-gradient(90deg,var(--xp),var(--xp2));box-shadow:0 0 12px oklch(80% 0.18 145 / .6)}
+  .fill.energy{width:62%;background:linear-gradient(90deg,var(--energy),oklch(82% 0.16 80))}
+  .bar .ticks{position:absolute;inset:0;display:flex}
+  .bar .ticks i{flex:1;border-right:1px solid oklch(100% 0 0 / .08)}
+  .stat-row{display:flex;gap:10px;margin-top:14px}
+  .stat{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stat .n{font-size:18px;font-weight:800}
+  .stat .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+  .stat .n.good{color:var(--xp2)}
+  /* creators */
+  .units{display:flex;flex-direction:column;gap:8px}
+  .unit{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px}
+  .uimg{width:34px;height:34px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;background:linear-gradient(135deg,oklch(55% 0.12 200),oklch(65% 0.14 260))}
+  .uinfo{flex:1;min-width:0}
+  .uinfo .h{font-weight:600;display:flex;align-items:center;gap:6px}
+  .uinfo .s{font-size:11px;color:var(--muted)}
+  .clean{background:oklch(40% 0.1 145);color:var(--xp2);font-size:9px;padding:1px 5px;border-radius:5px;font-weight:700}
+  .uviews{font-weight:700;font-size:12px;text-align:right;flex-shrink:0}
+  .uviews small{display:block;color:var(--muted);font-weight:400;font-size:10px}
+  .fav{cursor:pointer;font-size:16px;color:var(--line);flex-shrink:0;user-select:none}
+  .fav.on{color:var(--gold);text-shadow:0 0 8px oklch(85% 0.16 90 / .7)}
+  /* ticker */
+  .ticker{display:flex;flex-direction:column;gap:7px;font-size:12px;max-height:260px;overflow:auto}
+  .ev{display:flex;gap:8px;padding:7px 9px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;line-height:1.4}
+  .ev .ic{flex-shrink:0}
+  .ev .t{color:var(--muted);font-size:10px;margin-left:auto;flex-shrink:0}
+  .ev.kill{border-left:3px solid var(--energy-low)}
+  .ev.scale{border-left:3px solid var(--xp)}
+  .ev.fraud{border-left:3px solid var(--accent)}
+  .ev.cap{border-left:3px solid var(--gold)}
+  .ev b{color:var(--ink)}
+  /* win screen */
+  .win{margin-top:14px;background:linear-gradient(135deg,oklch(32% 0.07 300),oklch(28% 0.06 280));border:1px solid var(--gold);border-radius:18px;padding:20px;text-align:center;position:relative;overflow:hidden}
+  .win:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,oklch(85% 0.16 90 / .12),transparent 30%);animation:spin 8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .win>*{position:relative}
+  .win .stars{font-size:30px;letter-spacing:6px;margin-bottom:6px}
+  .win .big{font-size:26px;font-weight:900;background:linear-gradient(90deg,var(--gold),var(--xp2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .win .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .win .wstats{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:12px;flex-wrap:wrap}
+  .win .wstats div b{display:block;font-size:16px;color:var(--ink)}
+  .win .wstats div span{color:var(--muted)}
+  .btnrow{display:flex;gap:10px;justify-content:center;margin-top:16px}
+  .btn{border:none;border-radius:10px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--gold);color:oklch(25% 0.05 90)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .disc{margin-top:12px;font-size:10px;color:var(--muted);text-align:center;line-height:1.5}
+  .disc b{color:var(--xp2)}
+  @media(max-width:780px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="game">
+  <div class="topbar">
+    <div class="logo">Seed<span>Runner</span></div>
+    <div class="lvl">LEVEL: "GlowDrip Serum Launch" · Day 4 / 5 · powered by ADK multi-agent + Gemini on Vertex</div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: play column -->
+    <div>
+      <div class="card">
+        <h2>Your Manager</h2>
+        <div class="mgr">
+          <div class="avatar">🎯</div>
+          <div>
+            <div class="mgr-name">Margo "Steady Hand" <small>· campaign-orchestrator agent</small></div>
+            <div class="bubble">Day 4 update: we're at <b>84%</b> of your view goal and only <b>62%</b> of energy spent — ahead of pace. I just <b>killed @dogfit_amy</b> (CPV creeping to $0.018) and <b>scaled @ploggers_co</b>. Want me to push the last 4,800 views through your favorited units? 🏃</div>
+          </div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⭐ VERIFIED VIEWS (XP)</span><span class="v">25,440 / 30,000</span></div>
+          <div class="bar"><div class="fill xp"></div><div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-label"><span>⚡ ENERGY (BUDGET) — hard cap $300.00</span><span class="v">$186.40 spent</span></div>
+          <div class="bar"><div class="fill energy"></div></div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><div class="n good">$0.0099</div><div class="l">CPV (target $0.01)</div></div>
+          <div class="stat"><div class="n">1,204</div><div class="l">Shop click-throughs</div></div>
+          <div class="stat"><div class="n good">$3,910</div><div class="l">GMV attributed</div></div>
+          <div class="stat"><div class="n">0</div><div class="l">Fraud views billed</div></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h2>Creator Units · ⭐ favorite to prioritize next run</h2>
+        <div class="units">
+          <div class="unit">
+            <div class="uimg">💧</div>
+            <div class="uinfo"><div class="h">@ploggers_co <span class="clean">FRAUD-CLEAN</span></div><div class="s">38k followers · 31s avg watch · brief: "GRWM + serum drop · #ad pinned"</div></div>
+            <div class="uviews">9,210<small>views</small></div>
+            <div class="fav on" onclick="this.classList.toggle('on')">★</div>
+          </div>
+          <div class="unit">
+            <div class="uimg">✨</div>
+            <div class="uinfo"><div class="h">@skinbyrae <span class="clean">FRAUD-CLEAN</span></div><div class="s">12k followers · 28s avg watch · brief: "before/after, disclose #ad in caption"</div></div>
+            <div class="uviews">6,880<small>views</small></div>
+            <div class="fav on" onclick="this.classList.toggle('on')">★</div>
+          </div>
+          <div class="unit">
+            <div class="uimg">🌿</div>
+            <div class="uinfo"><div class="h">@cleanhauls <span class="clean">FRAUD-CLEAN</span></div><div class="s">61k followers · 22s avg watch · brief: "TikTok Shop link sticker + #ad"</div></div>
+            <div class="uviews">5,140<small>views</small></div>
+            <div class="fav" onclick="this.classList.toggle('on')">★</div>
+          </div>
+          <div class="unit" style="opacity:.5">
+            <div class="uimg">🐕</div>
+            <div class="uinfo"><div class="h">@dogfit_amy</div><div class="s">KILLED day 4 · CPV $0.018 · reallocated to @ploggers_co</div></div>
+            <div class="uviews">2,210<small>views</small></div>
+            <div class="fav" onclick="this.classList.toggle('on')">★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: ticker -->
+    <div>
+      <div class="card">
+        <h2>Manager Moves · live</h2>
+        <div class="ticker">
+          <div class="ev scale"><span class="ic">⚡</span><span><b>Scaled @ploggers_co</b> +$60 — top-quartile CPV</span><span class="t">2m</span></div>
+          <div class="ev kill"><span class="ic">🛑</span><span><b>Killed @dogfit_amy</b> — CPV $0.018 &gt; cap rule</span><span class="t">14m</span></div>
+          <div class="ev fraud"><span class="ic">🛡️</span><span><b>Fraud filter:</b> 430 views dropped (dedup + watch-time &lt;2s) — not billed</span><span class="t">41m</span></div>
+          <div class="ev"><span class="ic">📝</span><span><b>Brief generated</b> for @skinbyrae via Gemini — #ad line auto-inserted</span><span class="t">1h</span></div>
+          <div class="ev"><span class="ic">📤</span><span><b>Published</b> 3 posts to mock TikTok — measurement agent watching</span><span class="t">3h</span></div>
+          <div class="ev cap"><span class="ic">⚙️</span><span><b>Budget guard armed</b> — auto-stop at $300.00 verified spend</span><span class="t">Day1</span></div>
+          <div class="ev"><span class="ic">🔎</span><span><b>Sourcing agent</b> shortlisted 18 micro-creators (A2A → ranking sub-agent)</span><span class="t">Day1</span></div>
+        </div>
+      </div>
+
+      <!-- WIN SCREEN PREVIEW -->
+      <div class="win">
+        <div class="stars">⭐⭐⭐</div>
+        <div class="big">CAMPAIGN CLEARED</div>
+        <div class="sub">projected close — Day 5, 18:00</div>
+        <div class="wstats">
+          <div><b>30,240</b><span>verified views</span></div>
+          <div><b>$0.0099</b><span>final CPV</span></div>
+          <div><b>$299.40</b><span>of $300 energy</span></div>
+          <div><b>$4,640</b><span>GMV attributed</span></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary">▶ Run it back</button>
+          <button class="btn ghost">📊 Pro view (raw ops)</button>
+        </div>
+      </div>
+
+      <div class="disc">
+        Every creator brief carries a mandatory <b>#ad / branded-content disclosure</b>. Billing is <b>$0.01 per verified view only</b> — bot/dedup/low-watch-time views are filtered and never charged. Hard budget cap is a real ceiling, not a streak. Synthetic data + mock TikTok for this build. Not paid-ads legal advice.
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "panel": "RP",
+  "run_id": "r-20260512T105627",
+  "top5": ["P12", "P24", "P02", "P17", "P26"],
+  "scores": {
+    "P12": {
+      "spend_authority_containment": 7,
+      "view_fraud_resistance": 7,
+      "disclosure_compliance": 8,
+      "creator_privacy": 10,
+      "incident_recoverability": 9,
+      "composite": 41
+    },
+    "P24": {
+      "spend_authority_containment": 10,
+      "view_fraud_resistance": 9,
+      "disclosure_compliance": 8,
+      "creator_privacy": 6,
+      "incident_recoverability": 10,
+      "composite": 43
+    },
+    "P02": {
+      "spend_authority_containment": 9,
+      "view_fraud_resistance": 8,
+      "disclosure_compliance": 7,
+      "creator_privacy": 4,
+      "incident_recoverability": 9,
+      "composite": 37
+    },
+    "P17": {
+      "spend_authority_containment": 8,
+      "view_fraud_resistance": 7,
+      "disclosure_compliance": 9,
+      "creator_privacy": 6,
+      "incident_recoverability": 9,
+      "composite": 39
+    },
+    "P26": {
+      "spend_authority_containment": 9,
+      "view_fraud_resistance": 8,
+      "disclosure_compliance": 8,
+      "creator_privacy": 5,
+      "incident_recoverability": 7,
+      "composite": 37
+    }
+  },
+  "winner": "P24",
+  "rationale": "P24 (Approval Mode) is the most risk-conservative framing of the whole field: it treats the agent's spend authority as something granted in increments rather than a switch — per-step human approval gates before any spend/publish/creator contact, a persistent Pause & Take Over kill bar, 'show me the math' receipts that expand every $0.01 charge into the verified view IDs / watch-time / dedup / source-anomaly / attribution checks (directly exposing the fraud filter for audit), a pinned plain-English WILL/WON'T/CAN'T contract, and a clean export-everything-and-leave off-ramp. That maps almost 1:1 onto the four real hazards (agent with spend authority, view-count fraud, #ad/ToS disclosure, creator PII) and gives the strongest incident recoverability and spend containment of any preview. It also honestly surfaces its own weak spots (synthetic data, mock TikTok, no creator escrow) instead of hiding them. P12 (Sealed Run) is the runner-up and the clear winner on the privacy axis — tokenized creator handles, k-anonymous aggregate view counting, revocable per-sub-agent data scopes, hash-chained audit log, and a creator 'forget me' portal — but its k-anonymous billing slightly muddies the per-verified-view precision and its spend-cap story is thinner than P24's hard gates. Recommendation to M3: ship P24's approval-gate + math-receipt + kill-switch spine and graft P12's creator-PII tokenization and hash-chained audit log onto it.",
+  "dissent": "Two reservations. (1) P24's value prop and PreviewDD's stated ICP collide: a console that opens by listing 7 reasons not to trust it, with dozens of micro-approvals, partly re-creates the 'full-time job' the agent was meant to remove — and the obvious fix (auto-approve under $X / batch approve) quietly reintroduces the unsupervised-spend risk it was built to kill. The privacy panel members lobbied hard for P12 as the cleaner safety story. (2) No preview adequately contains the single biggest unmitigated risk below; even the winner only audits spend and PII, not the legitimacy of an autonomous agent mass-publishing #ad content under a brand's name against TikTok's Branded Content / automation ToS — that exposure is structural to the idea, not a UI choice, and a Risk Veto was considered but withheld because the hackathon build uses mock TikTok endpoints and synthetic data, so no real ToS violation or real creator PII is in play yet. If this idea moves toward real TikTok integration, that veto should be revisited."
+}

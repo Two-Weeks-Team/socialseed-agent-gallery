@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PennyLedger — $0/mo seeding agent</title>
+<style>
+  :root{
+    --bg: oklch(98% 0.005 250);
+    --ink: oklch(25% 0.02 250);
+    --mut: oklch(55% 0.02 250);
+    --line: oklch(80% 0.01 250);
+    --ok: oklch(62% 0.15 150);
+    --warn: oklch(70% 0.16 75);
+    --zero: oklch(60% 0.02 250);
+    --hi: oklch(55% 0.18 250);
+    --paper: oklch(100% 0 0);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
+    font-size:14px;line-height:1.45;padding:18px;max-width:920px;margin:0 auto}
+  header{border:2px dashed var(--line);padding:12px 14px;margin-bottom:16px;background:var(--paper)}
+  h1{font-size:18px;letter-spacing:-.01em}
+  h1 small{font-weight:400;color:var(--mut);font-size:12px}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:1px 6px;
+    font-size:11px;color:var(--mut);margin-left:6px;font-family:ui-monospace,monospace}
+  .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+  .card{border:1px dashed var(--line);background:var(--paper);padding:10px 12px;position:relative}
+  .card .sticker{position:absolute;top:6px;right:6px;font-family:ui-monospace,monospace;
+    font-size:10px;background:var(--bg);border:1px solid var(--line);padding:1px 4px;color:var(--zero)}
+  .card h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px}
+  .big{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .sub{font-size:11px;color:var(--mut)}
+  .bar{height:10px;border:1px solid var(--line);background:var(--bg);margin-top:8px;position:relative;overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--hi)}
+  section{margin-bottom:18px}
+  section > h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);
+    border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:12px}
+  th,td{text-align:right;padding:5px 7px;border-bottom:1px dotted var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--mut);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.04em}
+  td.creator{font-family:system-ui,sans-serif}
+  .zero{color:var(--zero)}
+  .rej{color:var(--warn)}
+  .pos{color:var(--ok)}
+  .ledger-foot td{border-top:2px solid var(--line);border-bottom:none;font-weight:700;padding-top:7px}
+  .log{font-family:ui-monospace,monospace;font-size:11.5px;background:var(--paper);
+    border:1px dashed var(--line);padding:10px 12px}
+  .log div{padding:2px 0;border-bottom:1px dotted var(--line);color:var(--mut)}
+  .log div:last-child{border-bottom:none}
+  .log b{color:var(--ink)}
+  .log .c{float:right;color:var(--zero)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .deposit{border:1px dashed var(--line);background:var(--paper);padding:12px 14px;display:flex;
+    align-items:center;gap:14px;flex-wrap:wrap}
+  .deposit input{font-family:ui-monospace,monospace;font-size:18px;width:120px;padding:6px 8px;
+    border:1px solid var(--line);background:var(--bg)}
+  .deposit .calc{font-size:12px;color:var(--mut)}
+  .deposit button{font-family:system-ui,sans-serif;font-size:13px;padding:7px 14px;border:1px solid var(--ink);
+    background:var(--ink);color:var(--paper);cursor:pointer}
+  .note{font-size:11px;color:var(--mut);margin-top:6px}
+  footer{font-size:11px;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px;margin-top:8px}
+  .infra{font-family:ui-monospace,monospace}
+  .pill{display:inline-block;border:1px solid var(--line);padding:1px 6px;font-size:10px;
+    font-family:ui-monospace,monospace;color:var(--zero);margin-right:4px}
+  svg{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>PennyLedger <small>— the $0/mo TikTok-seeding agent · you only pay $0.01 / verified view</small>
+    <span class="tag">SQLite + CF Workers free</span><span class="tag">static-first</span></h1>
+  <div class="note">Wireframe / unit-economics view. Infra cost stickers on every component. No paid SaaS. No monthly fee. Every cent of your budget, tracked.</div>
+</header>
+
+<section>
+  <h2>1 · Deposit &amp; hard cap</h2>
+  <div class="deposit">
+    <div>
+      <label class="sub">Campaign deposit (USD)</label><br>
+      <span style="font-family:ui-monospace,monospace;font-size:18px">$</span><input value="500" inputmode="numeric">
+    </div>
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h13M11 4l8 7-8 7" fill="none" stroke="oklch(55% 0.02 250)" stroke-width="1.6"/></svg>
+    <div class="calc"><b style="font-size:18px;font-family:ui-monospace,monospace">50,000</b> verified views<br>
+      <span class="zero">@ $0.01 each — agent auto-halts at exactly this number. No overage.</span></div>
+    <div style="flex:1"></div>
+    <button>Hire agent →</button>
+  </div>
+  <div class="note">Product: <b>Mock TikTok Shop</b> → "Cold-Brew Concentrate 1L". One number, no plan tiers, no seats. Leftover deposit auto-refunded at close.</div>
+</section>
+
+<section>
+  <h2>2 · Where the budget went — live counters</h2>
+  <div class="grid">
+    <div class="card"><span class="sticker">$0.00 infra</span><h3>Verified views delivered</h3>
+      <div class="big">31,204</div><div class="sub">of 50,000 paid for</div>
+      <div class="bar"><i style="width:62.4%"></i></div></div>
+    <div class="card"><span class="sticker">$0.00 infra</span><h3>Spent so far</h3>
+      <div class="big">$312.04</div><div class="sub">31,204 × $0.01 — debited 1 view at a time</div>
+      <div class="bar"><i style="width:62.4%"></i></div></div>
+    <div class="card"><span class="sticker">$0.00 infra</span><h3>Remaining in deposit</h3>
+      <div class="big pos">$187.96</div><div class="sub">18,796 verified views left · est. exhausted Jun 4</div>
+      <div class="bar"><i style="width:37.6%;background:var(--ok)"></i></div></div>
+    <div class="card"><span class="sticker">$0.00 infra</span><h3>Actual CPV</h3>
+      <div class="big">$0.0100</div><div class="sub">target $0.0100 — incentive-aligned, no markup</div></div>
+    <div class="card"><span class="sticker">$0.00 infra</span><h3>Fraud-rejected views</h3>
+      <div class="big rej">2,941</div><div class="sub">dedup + watch-time + source-anomaly — <b>billed $0.00</b></div></div>
+    <div class="card"><span class="sticker">$0.00 infra</span><h3>TikTok Shop clicks → orders</h3>
+      <div class="big">1,118 → 47</div><div class="sub">cost / click $0.279 · cost / order $6.64 · GMV $1,034</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Append-only ledger <span class="pill">read-only</span><span class="pill">SQLite WAL</span></h2>
+  <table>
+    <thead><tr><th>ts (UTC)</th><th>creator (mock)</th><th>raw views</th><th>verified</th><th>fraud-rej</th><th>billed</th><th>running spend</th><th>remaining</th></tr></thead>
+    <tbody>
+      <tr><td>05-12 09:14</td><td class="creator">@brewbabe</td><td>4,820</td><td>4,512</td><td class="rej">308</td><td>$45.12</td><td>$45.12</td><td class="pos">$454.88</td></tr>
+      <tr><td>05-12 13:02</td><td class="creator">@matcha.max</td><td>9,140</td><td>8,401</td><td class="rej">739</td><td>$84.01</td><td>$129.13</td><td class="pos">$370.87</td></tr>
+      <tr><td>05-12 18:47</td><td class="creator">@desk.snacks</td><td>2,010</td><td>0</td><td class="rej">2,010</td><td class="zero">$0.00</td><td>$129.13</td><td class="pos">$370.87</td></tr>
+      <tr><td>05-13 08:30</td><td class="creator">@coldbrewclub</td><td>7,330</td><td>7,114</td><td class="rej">216</td><td>$71.14</td><td>$200.27</td><td class="pos">$299.73</td></tr>
+      <tr><td>05-13 21:11</td><td class="creator">@oat.or.bust</td><td>3,990</td><td>3,901</td><td class="rej">89</td><td>$39.01</td><td>$239.28</td><td class="pos">$260.72</td></tr>
+      <tr><td>05-14 11:55</td><td class="creator">@brewbabe</td><td>7,540</td><td>7,265</td><td class="rej">275</td><td>$72.65</td><td>$311.93</td><td class="pos">$188.07</td></tr>
+      <tr><td>05-14 12:04</td><td class="creator">@micro.sips</td><td>120</td><td>11</td><td class="rej">109</td><td>$0.11</td><td>$312.04</td><td class="pos">$187.96</td></tr>
+      <tr class="ledger-foot"><td>TOTALS</td><td class="creator">6 creators</td><td>42,950</td><td>31,204</td><td class="rej">5,855</td><td>$312.04</td><td>$312.04</td><td class="pos">$187.96</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Fraud-rejected views ride the same ledger so you can audit the agent like a bank statement — but they always bill <b>$0.00</b>. Nothing is ever debited that isn't a verified view.</div>
+</section>
+
+<section>
+  <h2>4 · Agent activity log <span class="pill">ADK multi-agent</span><span class="pill">A2A</span><span class="pill">Gemini / Vertex AI</span><span class="pill">Agent Engine</span></h2>
+  <div class="log">
+    <div><span class="c">+$0.00</span><b>[strategy]</b> built seeding plan: 6 micro-creators, beverage/AM-routine niche, hard cap $500</div>
+    <div><span class="c">+$0.00</span><b>[sourcing]</b> shortlisted 14 mock creators via MCP → selected 6 on est. CPV ≤ $0.011</div>
+    <div><span class="c">+$0.00</span><b>[brief]</b> drafted 6 briefs + captions — <b>#ad disclosure inserted &amp; locked</b> in every one</div>
+    <div><span class="c">+$0.00</span><b>[publish]</b> scheduled 6 posts to mock TikTok endpoint; no live API used (hackathon)</div>
+    <div><span class="c">+$0.00</span><b>[measure]</b> metrics simulator: ran fraud filter (dedup / watch-time≥3s / source-anomaly / attribution)</div>
+    <div><span class="c">+$0.00</span><b>[measure]</b> rejected @desk.snacks batch (2,010 views, single-source spike) → billed $0.00</div>
+    <div><span class="c">+$0.00</span><b>[reallocate]</b> killed @desk.snacks, scaled @brewbabe (+1 follow-up brief) — best CPV</div>
+    <div><span class="c">+$0.00</span><b>[guard]</b> budget at 62.4% — will auto-halt all publishing at $500.00 / 50,000 verified</div>
+  </div>
+  <div class="note infra">Compute footprint: ADK agents on Agent Engine free allowance · Gemini calls within Vertex trial credit · dashboard = static HTML on Cloudflare Workers (100k req/day free) · DB = SQLite file. <b>Operator monthly cost: $0.00.</b></div>
+</section>
+
+<section>
+  <h2>5 · Campaign close report <span class="pill">static HTML export — no PDF service</span></h2>
+  <div class="row2">
+    <div class="card" style="border-style:solid"><span class="sticker">$0.00 infra</span><h3>If this campaign closed now</h3>
+      <table style="margin-top:6px">
+        <tr><td>Deposit</td><td>$500.00</td></tr>
+        <tr><td>Verified views delivered</td><td>31,204</td></tr>
+        <tr><td>Billed (× $0.01)</td><td>$312.04</td></tr>
+        <tr><td>Fraud-rejected (billed $0)</td><td class="rej">5,855</td></tr>
+        <tr><td>TikTok Shop GMV attributed</td><td class="pos">$1,034.00</td></tr>
+        <tr class="ledger-foot"><td>Auto-refund to brand</td><td class="pos">$187.96</td></tr>
+      </table>
+    </div>
+    <div class="card"><span class="sticker">$0.00 infra</span><h3>Why this is the cheap build</h3>
+      <div class="sub" style="line-height:1.7">
+        • No SaaS subscription — you never sign up for a "plan", you deposit money and the agent spends it.<br>
+        • Pay-as-you-go only: $0.01 × verified views. Zero views ⇒ zero cost.<br>
+        • Fraud views are free to you — the filter protects your wallet, not ours.<br>
+        • Whole front-end is static HTML; ledger is an append-only SQLite table you can export.<br>
+        • Hard cap is enforced by the agent itself — it cannot overspend your deposit.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  PennyLedger · wireframe preview by P04 "the-cost-conscious" · Not paid-ads or legal advice · #ad disclosure mandatory in every brief · mock TikTok + metrics simulator (synthetic data) · operator cost target: <b>$0/mo</b>.
+</footer>
+
+</body>
+</html>

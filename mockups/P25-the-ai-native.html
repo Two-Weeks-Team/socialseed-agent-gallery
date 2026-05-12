@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing By Agent — Agent Console</title>
+<style>
+  :root{
+    --bg: oklch(18% 0.02 265);
+    --panel: oklch(22% 0.025 265);
+    --panel-2: oklch(26% 0.03 265);
+    --ink: oklch(95% 0.01 265);
+    --muted: oklch(70% 0.02 265);
+    --line: oklch(34% 0.03 265);
+    --accent: oklch(72% 0.16 165);
+    --accent-2: oklch(70% 0.17 300);
+    --warn: oklch(75% 0.16 70);
+    --bad: oklch(65% 0.20 25);
+    --chip: oklch(30% 0.04 265);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5;height:100vh;overflow:hidden}
+  .top{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .logo{width:22px;height:22px}
+  .top h1{font-size:13.5px;font-weight:650;letter-spacing:.2px}
+  .top .pill{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--muted)}
+  .pill b{color:var(--accent);font-variant-numeric:tabular-nums}
+  .statusstrip{display:flex;gap:18px;padding:6px 14px;background:var(--panel-2);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .statusstrip b{color:var(--ink)}
+  .wrap{display:grid;grid-template-columns:1.55fr 1fr;height:calc(100vh - 78px)}
+  .chat{display:flex;flex-direction:column;border-right:1px solid var(--line);overflow:hidden}
+  .thread{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+  .msg{max-width:88%;display:flex;gap:9px}
+  .msg .av{width:22px;height:22px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .av.user{background:var(--accent-2);color:oklch(15% 0 0)}
+  .av.agent{background:var(--accent);color:oklch(15% 0 0)}
+  .bubble{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .msg.me{align-self:flex-end;flex-direction:row-reverse}
+  .msg.me .bubble{background:oklch(30% 0.06 300);border-color:oklch(40% 0.07 300)}
+  .who{font-size:10.5px;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+  .card{margin-top:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:10px}
+  .card h4{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:6px}
+  .plan li{list-style:none;padding:3px 0;display:flex;gap:7px;align-items:center;font-size:12.5px}
+  .dot{width:7px;height:7px;border-radius:50%;flex:none}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chip.primary{background:var(--accent);color:oklch(15% 0 0);border-color:var(--accent);font-weight:600}
+  .brief p{font-size:12px;margin:3px 0}
+  .brief .adtag{display:inline-block;background:oklch(40% 0.12 70);color:oklch(96% 0.02 70);border-radius:4px;padding:1px 6px;font-size:10.5px;font-weight:700;letter-spacing:.5px}
+  .ticker{font-variant-numeric:tabular-nums}
+  .ticker .big{font-size:22px;font-weight:700;color:var(--accent)}
+  .ticker .row{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;color:var(--muted)}
+  .ticker .row b{color:var(--ink)}
+  .strike{text-decoration:line-through;color:var(--bad);opacity:.7}
+  .typing{font-size:12px;color:var(--muted);font-style:italic}
+  .composer{border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;background:var(--panel)}
+  .composer input{flex:1;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--ink);font-family:inherit;font-size:13px}
+  .composer button{background:var(--accent);color:oklch(15% 0 0);border:none;border-radius:8px;padding:9px 14px;font-weight:650;cursor:pointer;font-family:inherit}
+  .composer .hint{position:absolute}
+  /* trace pane */
+  .trace{display:flex;flex-direction:column;overflow:hidden;background:var(--panel)}
+  .tracehead{padding:9px 14px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .live{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 oklch(72% 0.16 165 / .6)}70%{box-shadow:0 0 0 7px oklch(72% 0.16 165 / 0)}100%{box-shadow:0 0 0 0 oklch(72% 0.16 165 / 0)}}
+  .traceflow{flex:1;overflow-y:auto;padding:12px 14px}
+  .node{border-left:2px solid var(--line);padding:0 0 14px 13px;position:relative}
+  .node:last-child{padding-bottom:4px}
+  .node::before{content:"";position:absolute;left:-6px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--line)}
+  .node.done::before{background:var(--accent);border-color:var(--accent)}
+  .node.active::before{background:var(--warn);border-color:var(--warn);animation:pulse 1.6s infinite}
+  .node.guard::before{background:var(--bad);border-color:var(--bad)}
+  .node .nm{font-size:12.5px;font-weight:650}
+  .node .meta{font-size:10.5px;color:var(--muted);margin:1px 0 4px}
+  .a2a{font-size:10.5px;color:var(--accent-2);margin-bottom:3px}
+  .reason{font-size:11.5px;color:var(--muted);background:var(--panel-2);border-radius:6px;padding:5px 8px;margin-bottom:4px}
+  .tool{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:oklch(24% 0.02 265);border:1px solid var(--line);border-radius:5px;padding:3px 7px;margin:3px 0;color:var(--accent);display:flex;justify-content:space-between;gap:8px}
+  .tool .ok{color:var(--accent)}
+  .tool .err{color:var(--bad)}
+  .mcptag{font-size:9.5px;color:var(--muted)}
+  .guardline{font-size:11.5px;color:var(--bad);font-weight:600}
+  .scrollnote{font-size:10px;color:var(--muted);text-align:center;padding:6px}
+  ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="top">
+  <svg class="logo" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="oklch(72% 0.16 165)" stroke-width="2"/><path d="M7 13l3 3 7-8" stroke="oklch(72% 0.16 165)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1>SocialSeed.ing <span style="color:oklch(70% 0.02 265);font-weight:400">— By Agent · console</span></h1>
+  <div class="pill">lead agent online · <b>5</b> sub-agents · ADK / A2A / MCP on Vertex</div>
+</div>
+<div class="statusstrip">
+  <span>campaign <b>GlowSerum launch</b></span>
+  <span>budget cap <b>$2,000.00</b></span>
+  <span>spent <b>$1,463.21</b></span>
+  <span>verified views <b>146,321</b></span>
+  <span>live CPV <b>$0.0100</b></span>
+  <span>state <b style="color:oklch(75% 0.16 70)">running · monitoring</b></span>
+</div>
+
+<div class="wrap">
+  <!-- CHAT -->
+  <div class="chat">
+    <div class="thread" id="thread">
+
+      <div class="msg"><div class="av agent">SS</div><div><div class="who">lead agent</div><div class="bubble">Tell me what you're launching and your budget — one sentence is enough. I'll plan the seeding push and run it.</div></div></div>
+
+      <div class="msg me"><div class="av user">YOU</div><div><div class="who">you</div><div class="bubble">launch a TikTok + Shop seeding push for our new GlowSerum, $2k hard cap, target US 22–34 skincare.</div></div></div>
+
+      <div class="msg"><div class="av agent">SS</div><div><div class="who">lead agent</div><div class="bubble">Got it. Decomposing into a 5-agent plan and spinning up the team now. You'll see them work in the trace pane →
+        <div class="card"><h4>campaign plan</h4><ul class="plan">
+          <li><span class="dot" style="background:var(--accent)"></span>Strategist — audience + hook angles, GMV target</li>
+          <li><span class="dot" style="background:var(--accent)"></span>Sourcing — shortlist micro-creators (mock TikTok graph)</li>
+          <li><span class="dot" style="background:var(--accent)"></span>Content — AI briefs + captions w/ mandatory #ad disclosure</li>
+          <li><span class="dot" style="background:var(--warn)"></span>Publisher — schedule & post via mock TikTok Shop API</li>
+          <li><span class="dot" style="background:var(--muted)"></span>Analytics — verified-view metering, fraud filter, reallocation</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px">Guardrails armed: hard_budget_cap $2,000 · fraud_filter (dedup + watch-time ≥ 2s + source-anomaly + attribution) · disclosure_check on every brief.</div></div>
+      </div></div></div>
+
+      <div class="msg"><div class="av agent">SO</div><div><div class="who">sourcing agent → asking you</div><div class="bubble">I found 3 creator tiers in the mock graph. I recommend the <b>mid-tier shortlist (18 creators, est. 92–160k views)</b> — best predicted CPV. Want me to lock that, widen to include nano-creators, or show you the list?
+        <div class="chips">
+          <span class="chip primary">Approve mid-tier shortlist</span>
+          <span class="chip">Widen + add nano</span>
+          <span class="chip">Show me the 18</span>
+        </div></div></div></div>
+
+      <div class="msg me"><div class="av user">YOU</div><div><div class="who">you</div><div class="bubble">approve mid-tier.</div></div></div>
+
+      <div class="msg"><div class="av agent">CO</div><div><div class="who">content agent</div><div class="bubble">Drafted briefs for all 18. Sample brief — review or edit by chat:
+        <div class="card brief"><h4>creator brief · @skinwithmara</h4>
+          <p><b>Hook (0–2s):</b> "I stopped using 4 serums for this one."</p>
+          <p><b>Storyboard:</b> dewy-skin morning routine → dropper close-up → 12-hr glow check → Shop pin tap.</p>
+          <p><b>Caption:</b> "okay the glow is unreal 🫧 linked in my Shop — <span class="adtag">#AD</span> · paid partnership w/ GlowSerum"</p>
+          <p style="color:var(--muted)"><b>disclosure_check:</b> PASS — #ad + branded-content label required at publish.</p>
+          <div class="chips"><span class="chip primary">Approve all 18</span><span class="chip">Edit hook by chat</span><span class="chip">Regenerate softer tone</span></div>
+        </div></div></div></div>
+
+      <div class="msg me"><div class="av user">YOU</div><div><div class="who">you</div><div class="bubble">approve all 18, go live.</div></div></div>
+
+      <div class="msg"><div class="av agent">PU</div><div><div class="who">publisher agent</div><div class="bubble">Scheduling 18 posts across 6 days via mock TikTok Shop API. 17 accepted, 1 retry (rate-limit) → recovered. All live. Handing the campaign to Analytics for metering.</div></div></div>
+
+      <div class="msg"><div class="av agent">AN</div><div><div class="who">analytics agent · streaming</div><div class="bubble">Verified-view meter is running. Billing at $0.01 / verified view, fraud filter active:
+        <div class="card ticker">
+          <div class="big" id="vv">146,321 verified views</div>
+          <div class="row"><span>raw views ingested</span><b>171,940</b></div>
+          <div class="row"><span class="strike">– 19,402 dedup / bot-cluster</span><b class="strike">rejected</b></div>
+          <div class="row"><span class="strike">– 6,217 watch-time &lt; 2s</span><b class="strike">rejected</b></div>
+          <div class="row"><span>billable spend</span><b>$1,463.21 / $2,000.00</b></div>
+          <div class="row"><span>Shop click-throughs</span><b>5,108</b></div>
+          <div class="row"><span>attributed orders / GMV</span><b>214 · $9,630</b></div>
+        </div>
+        I'm reallocating spend: pausing 4 underperformers, scaling @skinwithmara + 2 others. I'll auto-stop when billable spend hits the $2,000 cap and send you the ROI wrap-up.</div></div></div>
+
+      <div class="msg"><div class="av agent">SS</div><div><div class="who">lead agent</div><div class="typing">Strategist is reviewing mid-campaign performance… <span class="live" style="display:inline-block;vertical-align:middle"></span></div></div></div>
+
+      <div class="scrollnote">— you are caught up · the agent will message you when the budget cap is reached —</div>
+    </div>
+    <div class="composer">
+      <input placeholder="Message the lead agent…  e.g. 'cap it at $1.5k instead' or 'show me top 3 creators'">
+      <button>Send</button>
+    </div>
+  </div>
+
+  <!-- TRACE PANE -->
+  <div class="trace">
+    <div class="tracehead"><span class="live"></span>live agent trace · A2A handoffs + MCP tool calls</div>
+    <div class="traceflow">
+
+      <div class="node done"><div class="nm">Lead Agent · orchestrator</div><div class="meta">gemini-2.x on Vertex · deployed on Agent Engine</div>
+        <div class="reason">Parsed brief → "GlowSerum launch / $2k / US 22–34 skincare". Built plan, armed guardrails, fanned out to 5 sub-agents.</div>
+        <div class="a2a">→ A2A: dispatch(plan) to Strategist</div></div>
+
+      <div class="node done"><div class="nm">Strategist Agent</div><div class="meta">audience modeling · GMV target</div>
+        <div class="reason">3 hook angles ranked; predicted blended CPV $0.0098; GMV target $8–11k @ $2k spend.</div>
+        <div class="tool"><span>mcp.trends.query(niche="skincare", geo="US")</span><span class="ok">200 ok</span></div>
+        <span class="mcptag">MCP server: mock-tiktok-trends</span>
+        <div class="a2a">→ A2A: handoff(audience_profile + angles) to Sourcing</div></div>
+
+      <div class="node done"><div class="nm">Sourcing Agent</div><div class="meta">creator graph traversal</div>
+        <div class="tool"><span>mcp.creators.search(tier="micro", geo="US", topic="skincare")</span><span class="ok">200 · 1.4k hits</span></div>
+        <div class="tool"><span>mcp.creators.score(ids=[…], model="cpv_predict")</span><span class="ok">200 ok</span></div>
+        <span class="mcptag">MCP server: mock-tiktok-graph</span>
+        <div class="reason">3 tiers built. Paused for human approval → user picked mid-tier (18 creators).</div>
+        <div class="a2a">→ A2A: handoff(shortlist_18) to Content</div></div>
+
+      <div class="node done"><div class="nm">Content Agent</div><div class="meta">brief + caption generation</div>
+        <div class="reason">18 briefs generated; ran disclosure_check on each — all PASS (#ad + branded-content label enforced).</div>
+        <div class="tool"><span>guardrail.disclosure_check(briefs=18)</span><span class="ok">18/18 pass</span></div>
+        <div class="a2a">→ A2A: handoff(approved_briefs) to Publisher</div></div>
+
+      <div class="node done"><div class="nm">Publisher Agent</div><div class="meta">scheduling via mock Shop API</div>
+        <div class="tool"><span>mcp.tiktok_shop.schedule(post, when=…) ×18</span><span class="err">1 × 429 rate-limit</span></div>
+        <div class="tool"><span>retry post#12 after backoff</span><span class="ok">201 created</span></div>
+        <span class="mcptag">MCP server: mock-tiktok-shop</span>
+        <div class="a2a">→ A2A: handoff(live_post_ids) to Analytics</div></div>
+
+      <div class="node active"><div class="nm">Analytics Agent · running</div><div class="meta">verified-view metering · reallocation loop</div>
+        <div class="tool"><span>mcp.metrics_sim.poll(post_ids)</span><span class="ok">streaming…</span></div>
+        <div class="tool"><span>guardrail.fraud_filter(raw=171,940)</span><span class="ok">→ 146,321 verified</span></div>
+        <span class="mcptag">MCP server: metrics-simulator</span>
+        <div class="reason">Billable spend $1,463.21 / $2,000. Reallocating: pause 4, scale 3. Watching cap.</div>
+        <div class="a2a">→ A2A: report(perf_snapshot) to Strategist  ·  ⟳ loop</div></div>
+
+      <div class="node guard"><div class="nm">Guardrail · hard_budget_cap</div><div class="meta">armed — fires at $2,000.00 billable</div>
+        <div class="guardline">⏸ will halt Publisher + Analytics spend, then emit ROI wrap-up to chat.</div></div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

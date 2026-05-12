@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing — Hire the Agent</title>
+<style>
+  :root{
+    --bg: oklch(98% 0.012 95);
+    --ink: oklch(24% 0.02 280);
+    --soft: oklch(52% 0.02 280);
+    --line: oklch(91% 0.01 280);
+    --card: oklch(100% 0 0);
+    --brand: oklch(64% 0.17 28);
+    --brand-2: oklch(70% 0.15 350);
+    --good: oklch(68% 0.15 155);
+    --shadow: 0 1px 2px oklch(24% 0.02 280 / .06), 0 12px 32px oklch(24% 0.02 280 / .10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:
+    radial-gradient(1100px 520px at 82% -8%, oklch(70% 0.15 350 / .14), transparent 60%),
+    radial-gradient(900px 480px at 6% 4%, oklch(64% 0.17 28 / .10), transparent 55%),
+    var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 24px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+  .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:var(--shadow)}
+  nav{display:flex;gap:22px;font-size:14px;color:var(--soft)}
+  nav b{color:var(--ink)}
+  .pill{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--soft)}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--brand);letter-spacing:.04em;text-transform:uppercase}
+  h1{font-size:46px;line-height:1.05;letter-spacing:-.03em;margin:14px 0 16px;font-weight:800}
+  h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:17px;color:var(--soft);max-width:42ch;margin-bottom:22px}
+  .vows{display:grid;gap:9px;margin-bottom:26px}
+  .vow{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink)}
+  .vow .dot{width:18px;height:18px;border-radius:6px;background:oklch(68% 0.15 155 / .16);display:grid;place-items:center;color:var(--good);font-size:11px;font-weight:800}
+
+  /* HIRE CARD */
+  .hire{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+  .agent{display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .ava{width:54px;height:54px;border-radius:16px;background:
+    radial-gradient(circle at 32% 30%, oklch(96% 0.02 95), transparent 60%),
+    linear-gradient(150deg,var(--brand-2),var(--brand));position:relative;flex:none;box-shadow:inset 0 0 0 1px oklch(100% 0 0 / .25)}
+  .ava::after{content:"";position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:var(--good);border:3px solid var(--card)}
+  .agent h3{font-size:17px;letter-spacing:-.01em}
+  .agent p{font-size:13px;color:var(--soft)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em}
+  .product{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:10px}
+  .thumb{width:40px;height:40px;border-radius:9px;background:linear-gradient(135deg,oklch(88% 0.06 95),oklch(80% 0.09 60));flex:none}
+  .product .nm{font-size:14px;font-weight:600}
+  .product .sub{font-size:12px;color:var(--soft)}
+  .budget{display:flex;align-items:baseline;gap:8px}
+  .budget .amt{font-size:34px;font-weight:800;letter-spacing:-.02em}
+  .budget .cpv{font-size:13px;color:var(--soft)}
+  .range{width:100%;height:8px;border-radius:999px;margin-top:12px;background:linear-gradient(90deg,var(--brand) 0 62%,var(--line) 62%);position:relative}
+  .range::after{content:"";position:absolute;left:62%;top:50%;width:20px;height:20px;border-radius:50%;background:var(--card);border:2px solid var(--brand);transform:translate(-50%,-50%);box-shadow:var(--shadow)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--soft);cursor:default}
+  .chip.on{background:oklch(64% 0.17 28 / .10);border-color:oklch(64% 0.17 28 / .35);color:var(--brand);font-weight:600}
+  .hireBtn{margin-top:6px;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;
+    background:linear-gradient(120deg,var(--brand),var(--brand-2));box-shadow:0 8px 24px oklch(64% 0.17 28 / .30)}
+  .fineprint{font-size:12px;color:var(--soft);text-align:center;margin-top:11px}
+
+  /* CONSOLE */
+  .section-h{display:flex;align-items:center;gap:12px;margin:56px 0 18px}
+  .section-h h2{font-size:22px;letter-spacing:-.02em}
+  .section-h .tag{font-size:12px;padding:4px 10px;border-radius:999px;background:oklch(68% 0.15 155 / .14);color:var(--good);font-weight:600}
+  .console{display:grid;grid-template-columns:1.4fr .85fr;gap:20px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+  .panel .ph{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+  .panel .ph h4{font-size:15px;letter-spacing:-.01em}
+  .panel .ph span{font-size:12px;color:var(--soft)}
+  .feed{padding:8px 8px}
+  .ev{display:flex;gap:13px;padding:13px 12px;border-radius:13px}
+  .ev:hover{background:oklch(98% 0.012 95)}
+  .ev .ic{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:13px;font-weight:800}
+  .ic.s{background:oklch(64% 0.17 28 / .12);color:var(--brand)}
+  .ic.c{background:oklch(70% 0.15 350 / .14);color:var(--brand-2)}
+  .ic.m{background:oklch(68% 0.15 155 / .14);color:var(--good)}
+  .ic.k{background:oklch(72% 0.13 70 / .18);color:oklch(52% 0.13 60)}
+  .ev .bd{flex:1}
+  .ev .bd .t{font-size:14px;font-weight:600}
+  .ev .bd .d{font-size:13px;color:var(--soft);margin-top:1px}
+  .ev .when{font-size:11px;color:var(--soft);white-space:nowrap}
+  .ad{font-size:11px;font-weight:700;color:var(--brand);background:oklch(64% 0.17 28 / .10);padding:1px 6px;border-radius:5px}
+
+  /* burndown */
+  .burn{padding:22px 20px;text-align:center}
+  .ring{width:168px;height:168px;border-radius:50%;margin:6px auto 16px;display:grid;place-items:center;position:relative;
+    background:conic-gradient(var(--good) 0 64%, var(--line) 64%)}
+  .ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
+  .ring .v{position:relative;z-index:1}
+  .ring .v b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .ring .v small{font-size:12px;color:var(--soft)}
+  .stat{display:flex;justify-content:space-between;font-size:13px;padding:9px 4px;border-top:1px solid var(--line)}
+  .stat:first-of-type{border-top:none}
+  .stat b{font-weight:700}
+  .verify{margin-top:14px;text-align:left;background:oklch(98% 0.012 95);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+  .verify .vt{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  .verify .row{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0;color:var(--ink)}
+  .verify .row .ok{color:var(--good);font-weight:800;font-size:12px}
+
+  /* REPORT */
+  .report{margin-top:56px;background:linear-gradient(135deg,oklch(24% 0.02 280),oklch(30% 0.04 290));border-radius:24px;padding:32px;color:oklch(96% 0.01 95);box-shadow:var(--shadow)}
+  .report .rh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+  .report h2{font-size:24px;letter-spacing:-.02em}
+  .report .rh p{font-size:14px;color:oklch(78% 0.02 95);margin-top:3px}
+  .rebtn{background:oklch(96% 0.01 95);color:var(--ink);border:none;border-radius:12px;padding:12px 20px;font-weight:700;font-size:14px;cursor:pointer}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{background:oklch(100% 0 0 / .06);border:1px solid oklch(100% 0 0 / .12);border-radius:16px;padding:18px}
+  .kpi .l{font-size:12px;color:oklch(78% 0.02 95);letter-spacing:.03em}
+  .kpi .n{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+  .kpi .n .u{font-size:14px;font-weight:600;color:oklch(80% 0.02 95)}
+  .kpi .delta{font-size:12px;color:oklch(78% 0.15 155);margin-top:4px}
+  footer{margin-top:48px;text-align:center;font-size:13px;color:var(--soft)}
+  @media(max-width:880px){.hero,.console{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:36px}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><div class="mark"></div>SocialSeed.ing <span style="font-weight:500;color:var(--soft)">· by Agent</span></div>
+    <nav><b>Hire</b><span>Campaigns</span><span>Billing</span><span>Trust &amp; Safety</span></nav>
+    <div class="pill">Built on Google ADK · Vertex AI</div>
+  </header>
+
+  <!-- HERO + HIRE -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Performance-priced autonomy</div>
+      <h1>Don't run a campaign.<br><span class="grad">Hire the agent that does.</span></h1>
+      <p class="lede">Give it your product, a budget, and your brand voice. It sources creators, writes briefs, schedules posts, measures every view — and you pay exactly <b>1¢ per verified view</b>. Nothing else.</p>
+      <div class="vows">
+        <div class="vow"><span class="dot">✓</span> Every brief ships with mandatory <span class="ad">#ad</span> disclosure — non-negotiable.</div>
+        <div class="vow"><span class="dot">✓</span> Hard budget cap: the agent stops the moment views × 1¢ hits your deposit.</div>
+        <div class="vow"><span class="dot">✓</span> Views are billed only after a 4-stage fraud filter passes. You see the receipts.</div>
+      </div>
+    </div>
+
+    <div class="hire">
+      <div class="agent">
+        <div class="ava"></div>
+        <div><h3>Meet Mira</h3><p>Lead seeding agent · coordinates 5 sub-agents via A2A</p></div>
+        <span class="pill" style="margin-left:auto">Available</span>
+      </div>
+      <div class="field">
+        <label>Product to seed</label>
+        <div class="product"><div class="thumb"></div><div><div class="nm">Glow Drop Vitamin-C Serum</div><div class="sub">TikTok Shop · $24 · launch in 6 days</div></div></div>
+      </div>
+      <div class="field">
+        <label>Campaign budget</label>
+        <div class="budget"><span class="amt">$5,000</span><span class="cpv">≈ 500,000 verified views @ $0.01</span></div>
+        <div class="range"></div>
+      </div>
+      <div class="field">
+        <label>Brand voice</label>
+        <div class="chips"><span class="chip on">Warm</span><span class="chip on">Playful</span><span class="chip">Clinical</span><span class="chip on">Gen-Z</span><span class="chip">Luxe</span><span class="chip">Bold</span></div>
+      </div>
+      <button class="hireBtn">Hire Mira for this launch →</button>
+      <div class="fineprint">No retainer. No per-seat fee. You're charged 1¢ per verified view, capped at your deposit.</div>
+    </div>
+  </section>
+
+  <!-- LIVE CONSOLE -->
+  <div class="section-h"><h2>Glow Drop · live campaign</h2><span class="tag">Day 3 of 14 · Mira is working</span></div>
+  <div class="console">
+    <div class="panel">
+      <div class="ph"><h4>What the agent is doing</h4><span>plain-language activity feed</span></div>
+      <div class="feed">
+        <div class="ev"><div class="ic m">↑</div><div class="bd"><div class="t">Reallocated $400 from Pod A → Pod C</div><div class="d">Pod C creators are converting at 2.3× the GMV/view. Scaling them, pausing Pod A.</div></div><div class="when">2m ago</div></div>
+        <div class="ev"><div class="ic c">@</div><div class="bd"><div class="t">3 creators went live</div><div class="d">@maya.skin (88k), @theglowdiary (41k), @dewybit (12k) — all briefs include <span class="ad">#ad</span>.</div></div><div class="when">1h ago</div></div>
+        <div class="ev"><div class="ic m">✓</div><div class="bd"><div class="t">18,240 new verified views billed</div><div class="d">Passed dedup, watch-time ≥ 3s, source-anomaly & attribution checks. $182.40 drawn from deposit.</div></div><div class="when">3h ago</div></div>
+        <div class="ev"><div class="ic k">✕</div><div class="bd"><div class="t">Killed a creator slot before posting</div><div class="d">@trendyfastfeed showed bot-like follower spikes — removed from the pod, brief reassigned.</div></div><div class="when">5h ago</div></div>
+        <div class="ev"><div class="ic s">✎</div><div class="bd"><div class="t">Wrote 9 creator briefs &amp; storyboards</div><div class="d">Gemini-drafted hooks tuned to "warm · playful · gen-z" — each ends with the TikTok Shop link + disclosure.</div></div><div class="when">yesterday</div></div>
+        <div class="ev"><div class="ic s">◎</div><div class="bd"><div class="t">Built the seeding strategy</div><div class="d">3 creator pods, 22 micro-creators, staggered 14-day posting calendar, GMV-weighted budget split.</div></div><div class="when">Day 1</div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph"><h4>Budget burndown</h4><span>views × 1¢</span></div>
+      <div class="burn">
+        <div class="ring"><div class="v"><b>$3,210</b><small>of $5,000 deposit</small></div></div>
+        <div class="stat"><span>Verified views delivered</span><b>321,047</b></div>
+        <div class="stat"><span>Effective CPV</span><b>$0.0100</b></div>
+        <div class="stat"><span>Auto-stop at</span><b>500,000 views</b></div>
+        <div class="verify">
+          <div class="vt">Last view batch — fraud filter</div>
+          <div class="row"><span class="ok">✓</span> Deduplicated against device + session</div>
+          <div class="row"><span class="ok">✓</span> Watch-time ≥ 3s threshold</div>
+          <div class="row"><span class="ok">✓</span> Source-anomaly check (geo/velocity)</div>
+          <div class="row"><span class="ok">✓</span> Attributed to a seeded creator post</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BILLING REPORT -->
+  <div class="report">
+    <div class="rh">
+      <div><h2>Campaign recap — Glow Drop launch</h2><p>14 days · fully run by Mira + 5 sub-agents · you did nothing but deposit a budget.</p></div>
+      <button class="rebtn">Re-hire Mira for the next drop</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Verified views</div><div class="n">498,902</div><div class="delta">99.8% of cap — auto-stopped cleanly</div></div>
+      <div class="kpi"><div class="l">Actual CPV</div><div class="n">$0.0100</div><div class="delta">exactly as priced — no markup</div></div>
+      <div class="kpi"><div class="l">GMV attributed</div><div class="n">$71.4<span class="u">k</span></div><div class="delta">14.3× return on $4,989 spend</div></div>
+      <div class="kpi"><div class="l">Setup → launch</div><div class="n">11<span class="u">min</span></div><div class="delta">vs ~6 days with a human team</div></div>
+    </div>
+  </div>
+
+  <footer>SocialSeed.ing By Agent · synthetic-data demo · mock TikTok + metrics simulator · #ad disclosure &amp; hard budget cap enforced by the agent, not the brand.</footer>
+</div>
+</body>
+</html>

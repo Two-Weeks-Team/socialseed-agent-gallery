@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeedHive — the agent-run creator network</title>
+<style>
+  :root{
+    --bg: oklch(0.18 0.03 280);
+    --panel: oklch(0.23 0.035 280);
+    --panel-2: oklch(0.27 0.04 280);
+    --line: oklch(0.34 0.04 280);
+    --ink: oklch(0.96 0.01 280);
+    --muted: oklch(0.72 0.02 280);
+    --accent: oklch(0.78 0.16 150);
+    --accent-2: oklch(0.74 0.15 300);
+    --warn: oklch(0.82 0.16 75);
+    --pink: oklch(0.75 0.17 10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:14px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.2px}
+  .hex{width:26px;height:26px;display:block}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav a{padding:7px 12px;border-radius:999px;color:var(--muted);font-weight:600;font-size:13px}
+  nav a.on{background:var(--panel-2);color:var(--ink)}
+  .seats{display:flex;align-items:center;gap:8px}
+  .who{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;font-size:12px;color:var(--muted)}
+  .av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11px;color:oklch(0.18 0.03 280)}
+  .a-brand{background:var(--accent)}.a-creator{background:var(--pink)}.a-agent{background:var(--accent-2)}.a-team{background:var(--warn)}
+  .grid{display:grid;grid-template-columns:1.55fr .95fr;gap:18px}
+  @media(max-width:920px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px;font-weight:700}
+  .pill{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .p-live{background:oklch(0.78 0.16 150 / .18);color:var(--accent)}
+  .p-open{background:oklch(0.74 0.15 300 / .2);color:var(--accent-2)}
+  .p-ad{background:oklch(0.82 0.16 75 / .2);color:var(--warn)}
+  .feed-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--panel-2)}
+  .feed-item:last-child{margin-bottom:0}
+  .fi-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+  .fi-title{font-weight:700;font-size:15px}
+  .fi-sub{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+  .fi-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:10px}
+  .fi-meta b{color:var(--ink)}
+  .bar{height:7px;background:var(--bg);border-radius:999px;overflow:hidden;margin:6px 0 4px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+  .applicants{display:flex;align-items:center;gap:-8px;margin-top:8px}
+  .applicants .av{margin-left:-8px;border:2px solid var(--panel-2)}
+  .applicants .av:first-child{margin-left:0}
+  .applicants span{margin-left:10px;font-size:12px;color:var(--muted)}
+  .btn{display:inline-block;padding:7px 13px;border-radius:10px;font-weight:700;font-size:12.5px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  .btn.primary{background:var(--accent);color:oklch(0.18 0.03 280);border-color:transparent}
+  .btn.ghost{background:transparent}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  /* creator pool */
+  .creator{display:flex;gap:11px;padding:11px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--panel-2)}
+  .creator:last-child{margin-bottom:0}
+  .cbig{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;color:oklch(0.18 0.03 280);flex-shrink:0}
+  .cmeta{flex:1;min-width:0}
+  .cname{font-weight:700;font-size:14px;display:flex;gap:7px;align-items:center}
+  .verified{color:var(--accent);font-size:11px;font-weight:700}
+  .cstats{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .stars{color:var(--warn);font-size:12px;letter-spacing:1px}
+  .tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--bg);color:var(--muted);margin-right:5px;margin-top:5px}
+  /* room thread */
+  .msg{display:flex;gap:10px;margin-bottom:13px}
+  .msg .av{flex-shrink:0;margin-top:2px}
+  .mbody{flex:1}
+  .mhead{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+  .mhead b{color:var(--ink);font-weight:700}
+  .mtxt{font-size:13.5px}
+  .mtxt .mention{color:var(--accent-2);font-weight:700}
+  .mtxt .ad{color:var(--warn);font-weight:700}
+  .react{display:inline-flex;gap:4px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .agentbox{border:1px solid var(--accent-2);background:oklch(0.74 0.15 300 / .1);border-radius:12px;padding:11px;font-size:13px;margin-top:4px}
+  .ledger{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .ledger:last-child{border-bottom:0}
+  .ledger b{color:var(--accent)}
+  .stat-row{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .stat{flex:1;min-width:120px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat .n{font-size:20px;font-weight:800}
+  .stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .composer{display:flex;gap:8px;margin-top:6px}
+  .composer input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:var(--ink);font-size:13px;font-family:inherit}
+  .foot{margin-top:18px;color:var(--muted);font-size:11.5px;text-align:center;border-top:1px solid var(--line);padding-top:14px}
+  .net{background:oklch(0.78 0.16 150 / .1);border:1px solid oklch(0.78 0.16 150 / .35);border-radius:12px;padding:11px;font-size:12.5px;color:var(--accent);margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">
+    <svg class="hex" viewBox="0 0 100 100"><polygon points="50,4 92,28 92,72 50,96 8,72 8,28" fill="none" stroke="oklch(0.78 0.16 150)" stroke-width="7"/><polygon points="50,30 71,42 71,66 50,78 29,66 29,42" fill="oklch(0.74 0.15 300)"/></svg>
+    SeedHive
+  </div>
+  <nav>
+    <a href="#" class="on">Campaigns Marketplace</a>
+    <a href="#">Creator Pool</a>
+    <a href="#">Campaign Room</a>
+    <a href="#">Agency Seats</a>
+  </nav>
+  <div class="seats">
+    <div class="who"><span class="av a-brand">G</span>Glowdrop (brand)</div>
+    <div class="who"><span class="av a-team">A</span>+3 team</div>
+  </div>
+</header>
+
+<div class="net">🐝 Network effect live — 1,284 opt-in creators · 41 campaigns run · pool CPV trending <b>$0.0094</b> (↓ as more verified views land). Brands & creators share this workspace.</div>
+
+<div class="grid">
+  <!-- LEFT: marketplace feed -->
+  <div>
+    <div class="card" style="margin-bottom:18px">
+      <h2>📣 Campaigns Marketplace — the agent posts, creators apply</h2>
+
+      <div class="feed-item">
+        <div class="fi-top">
+          <div>
+            <div class="fi-title">Glowdrop · Vitamin-C Serum launch <span class="pill p-live">● LIVE · agent running</span></div>
+            <div class="fi-sub">Posted by <b>SeedAgent</b> on behalf of Glowdrop · budget cap <b>$4,000</b> = 400,000 verified views @ $0.01</div>
+          </div>
+          <span class="pill p-ad">#ad enforced</span>
+        </div>
+        <div class="fi-meta"><span>Niche: <b>skincare / GRWM</b></span><span>Region: <b>US, UK</b></span><span>Hand-off: <b>human creator video</b></span><span>Fraud filter: <b>dedup + 6s watch-time</b></span></div>
+        <div class="bar"><i style="width:63%"></i></div>
+        <div class="fi-meta"><span><b>251,400</b> / 400,000 verified views</span><span>spend <b>$2,514</b></span><span>GMV attributed <b>$31,900</b></span><span>actual CPV <b>$0.0100</b></span></div>
+        <div class="applicants">
+          <span class="av a-creator">M</span><span class="av a-creator">J</span><span class="av a-creator">R</span><span class="av a-creator">L</span><span class="av a-creator">+</span>
+          <span>17 creators accepted · 9 publishing · 2 in brief review</span>
+        </div>
+        <div class="row" style="margin-top:11px">
+          <button class="btn primary">Open campaign room</button>
+          <button class="btn ghost">View live ledger</button>
+        </div>
+      </div>
+
+      <div class="feed-item">
+        <div class="fi-top">
+          <div>
+            <div class="fi-title">Brewline Coffee · Cold-brew bundle <span class="pill p-open">OPEN · accepting creators</span></div>
+            <div class="fi-sub">Posted by <b>SeedAgent</b> · budget cap <b>$1,500</b> · agent recommends 22 creators from the pool</div>
+          </div>
+          <span class="pill p-ad">#ad enforced</span>
+        </div>
+        <div class="fi-meta"><span>Niche: <b>food / morning routine</b></span><span>Target: <b>150,000 verified views</b></span><span>Apply by: <b>Fri</b></span></div>
+        <div class="applicants">
+          <span class="av a-creator">K</span><span class="av a-creator">T</span><span class="av a-creator">N</span><span class="av a-creator">+</span>
+          <span>31 creators applied · agent shortlisting on track record</span>
+        </div>
+        <div class="row" style="margin-top:11px">
+          <button class="btn">As a creator — apply</button>
+          <button class="btn ghost">As a brand — clone this campaign</button>
+        </div>
+      </div>
+
+      <div class="feed-item">
+        <div class="fi-top">
+          <div>
+            <div class="fi-title">Maison Pet · No-pull harness <span class="pill p-open">OPEN</span></div>
+            <div class="fi-sub">Posted by <b>SeedAgent</b> · run by <b>Northbeam Agency</b> seat (managing 6 brand workspaces)</div>
+          </div>
+          <span class="pill p-ad">#ad enforced</span>
+        </div>
+        <div class="fi-meta"><span>Niche: <b>pets / hauls</b></span><span>Target: <b>90,000 verified views</b></span><span>Team: <b>3 strategists assigned</b></span></div>
+        <div class="applicants"><span class="av a-creator">P</span><span class="av a-creator">D</span><span class="av a-creator">+</span><span>12 creators applied</span></div>
+      </div>
+    </div>
+
+    <!-- shared campaign room -->
+    <div class="card">
+      <h2>💬 Shared Campaign Room — Glowdrop × creators × SeedAgent</h2>
+      <div class="msg">
+        <span class="av a-agent">SA</span>
+        <div class="mbody">
+          <div class="mhead"><b>SeedAgent</b> · orchestrator · 9:02</div>
+          <div class="mtxt">Shortlisted <span class="mention">@mira_glows</span> <span class="mention">@jaytries</span> +15 from the pool — all have ≥50k lifetime verified views, zero fraud flags. Briefs include mandatory <span class="ad">#ad</span> disclosure & TikTok branded-content tag. Approve to dispatch?</div>
+          <div class="agentbox">📄 Brief preview · Vitamin-C Serum — hook in 1.5s, show texture, "link in bio → TikTok Shop", on-screen <b>#ad</b> + paid-partnership label. <span style="color:var(--muted)">No paid-ads strategy advice given — organic seeding only.</span></div>
+        </div>
+      </div>
+      <div class="msg">
+        <span class="av a-brand">G</span>
+        <div class="mbody">
+          <div class="mhead"><b>Glowdrop</b> · brand owner · 9:05</div>
+          <div class="mtxt">Approved. <span class="mention">@SeedAgent</span> keep CPV at $0.01 and stop at the cap — don't overspend.</div>
+          <span class="react">✅ 4</span> <span class="react">🐝 2</span>
+        </div>
+      </div>
+      <div class="msg">
+        <span class="av a-creator">M</span>
+        <div class="mbody">
+          <div class="mhead"><b>mira_glows</b> · creator · 9:31</div>
+          <div class="mtxt">In! Posting GRWM tomorrow AM. <span class="mention">@SeedAgent</span> confirmed my #ad copy block — looks good.</div>
+          <span class="react">🔥 6</span>
+        </div>
+      </div>
+      <div class="msg">
+        <span class="av a-agent">SA</span>
+        <div class="mbody">
+          <div class="mhead"><b>SeedAgent</b> · measurement sub-agent · today 14:10</div>
+          <div class="mtxt">Reallocation: <span class="mention">@jaytries</span> at $0.013 CPV (below pool median) → paused his slot, scaled budget to <span class="mention">@mira_glows</span> + 2 others at $0.008 CPV. Ledger & creator ratings updated for everyone.</div>
+        </div>
+      </div>
+      <div class="composer">
+        <input placeholder="Message the room — @mention SeedAgent, a creator, or a teammate…">
+        <button class="btn primary">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: creator pool + ledger -->
+  <div>
+    <div class="card" style="margin-bottom:18px">
+      <h2>👥 Creator Pool — shared, rated, cross-campaign reputation</h2>
+      <div class="creator">
+        <div class="cbig a-creator">M</div>
+        <div class="cmeta">
+          <div class="cname">mira_glows <span class="verified">✓ verified · 8 campaigns</span></div>
+          <div class="cstats">412k lifetime verified views · watch-time quality 94 · 0 fraud flags · CPV $0.008</div>
+          <div class="stars">★★★★★ <span style="color:var(--muted)">4.9 · 11 brand ratings</span></div>
+          <div><span class="tag">skincare</span><span class="tag">GRWM</span><span class="tag">US</span></div>
+        </div>
+      </div>
+      <div class="creator">
+        <div class="cbig a-creator">K</div>
+        <div class="cmeta">
+          <div class="cname">kbrews <span class="verified">✓ verified · 5 campaigns</span></div>
+          <div class="cstats">221k lifetime verified views · watch-time quality 88 · 0 flags · CPV $0.011</div>
+          <div class="stars">★★★★☆ <span style="color:var(--muted)">4.5 · 6 ratings</span></div>
+          <div><span class="tag">food</span><span class="tag">morning</span><span class="tag">UK</span></div>
+        </div>
+      </div>
+      <div class="creator">
+        <div class="cbig a-creator">J</div>
+        <div class="cmeta">
+          <div class="cname">jaytries <span style="color:var(--warn);font-size:11px;font-weight:700">⚠ 1 anomaly review</span></div>
+          <div class="cstats">96k lifetime verified views · watch-time quality 71 · 1 source-anomaly (cleared) · CPV $0.013</div>
+          <div class="stars">★★★☆☆ <span style="color:var(--muted)">3.4 · 4 ratings</span></div>
+          <div><span class="tag">unboxing</span><span class="tag">tech</span></div>
+        </div>
+      </div>
+      <button class="btn ghost" style="width:100%;margin-top:4px">Browse 1,284 creators →</button>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <h2>🧾 Live Campaign Ledger — visible to all participants</h2>
+      <div class="stat-row">
+        <div class="stat"><div class="n">251,400</div><div class="l">verified views</div></div>
+        <div class="stat"><div class="n">$2,514</div><div class="l">spent / $4,000 cap</div></div>
+        <div class="stat"><div class="n">$0.0100</div><div class="l">actual CPV</div></div>
+      </div>
+      <div class="ledger"><span>mira_glows · 3 posts</span><b>118,200 views · $1,182</b></div>
+      <div class="ledger"><span>kbrews · 2 posts</span><b>61,800 views · $618</b></div>
+      <div class="ledger"><span>+ 7 creators</span><b>71,400 views · $714</b></div>
+      <div class="ledger"><span>jaytries · paused (low CPV)</span><b>— reallocated —</b></div>
+      <div class="ledger"><span>Fraud filter rejected</span><b>4,910 views · $0 (not billed)</b></div>
+      <div class="ledger"><span>Hard cap remaining</span><b>148,600 views budgeted</b></div>
+    </div>
+
+    <div class="card">
+      <h2>🏢 Agency Seats — one workspace, many brands</h2>
+      <div class="creator" style="background:var(--panel)">
+        <div class="cbig a-team">N</div>
+        <div class="cmeta">
+          <div class="cname">Northbeam Agency</div>
+          <div class="cstats">6 brand workspaces · 5 team seats (owner / 3 strategists / viewer) · pooled creator favorites: 84</div>
+          <div><span class="tag">Glowdrop</span><span class="tag">Maison Pet</span><span class="tag">+4 brands</span></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:11px">
+        <button class="btn">Invite teammate</button>
+        <button class="btn ghost">Switch brand workspace</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">SeedHive · agent-run on Google ADK multi-agent + MCP + A2A + Agent Engine + Gemini on Vertex AI · mock TikTok + metrics simulator · synthetic creator pool · $0.01/verified-view with fraud filter + hard budget cap · #ad disclosure mandatory · not paid-ads / legal advice. The community is the moat.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>seed-agent — community-owned TikTok seeding agent</title>
+<style>
+  :root{
+    --bg: oklch(0.21 0.01 250);
+    --panel: oklch(0.26 0.012 255);
+    --border: oklch(0.34 0.015 255);
+    --fg: oklch(0.93 0.01 250);
+    --muted: oklch(0.66 0.015 255);
+    --link: oklch(0.74 0.13 240);
+    --green: oklch(0.72 0.16 150);
+    --yellow: oklch(0.82 0.15 95);
+    --code-bg: oklch(0.17 0.01 250);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;line-height:1.55;font-size:15px}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 20px 64px}
+  header.repo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:20px;font-size:18px}
+  header.repo .org{color:var(--link)}
+  header.repo .slash{color:var(--muted)}
+  header.repo .name{font-weight:700}
+  header.repo .pub{margin-left:6px;border:1px solid var(--border);border-radius:999px;padding:1px 8px;font-size:11px;color:var(--muted)}
+  header.repo .star{margin-left:auto;border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:12px;background:var(--panel)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 22px}
+  .badge{font-size:11px;border-radius:4px;overflow:hidden;display:flex;border:1px solid var(--border)}
+  .badge b{background:var(--code-bg);padding:2px 7px;font-weight:500;color:var(--muted)}
+  .badge span{padding:2px 7px;font-weight:600}
+  .b-green span{background:oklch(0.42 0.12 150);color:oklch(0.95 0.02 150)}
+  .b-blue span{background:oklch(0.45 0.11 250);color:oklch(0.95 0.02 250)}
+  .b-yellow span{background:oklch(0.55 0.12 95);color:oklch(0.13 0.01 95)}
+  .b-purple span{background:oklch(0.45 0.13 300);color:oklch(0.95 0.02 300)}
+  h1.hero{font-size:26px;margin:6px 0 4px;letter-spacing:-0.5px}
+  .tagline{color:var(--muted);font-size:16px;margin-bottom:8px}
+  .lede{margin:14px 0 20px;padding:14px 16px;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:6px}
+  h2{font-size:19px;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  h3{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{background:var(--code-bg);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:10px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6}
+  pre .c{color:var(--muted)}
+  pre .k{color:var(--yellow)}
+  pre .g{color:var(--green)}
+  ul{margin:8px 0 8px 22px}
+  li{margin:4px 0}
+  .graph{background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;overflow-x:auto;color:var(--muted)}
+  .graph b{color:var(--fg)}
+  .graph .o{color:var(--yellow)}
+  .graph .m{color:var(--green)}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+  th{background:var(--panel);font-weight:600}
+  td.num{font-family:ui-monospace,monospace;color:var(--green)}
+  .gov{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:14px 16px;margin:12px 0}
+  .gov h3{margin-top:0}
+  .pill{display:inline-block;font-size:11px;border:1px solid var(--border);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0;color:var(--muted);background:var(--code-bg)}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px}
+  .filerow{display:flex;justify-content:space-between;border:1px solid var(--border);border-bottom:none;padding:7px 12px;font-size:13px;background:var(--panel)}
+  .filerow:last-child{border-bottom:1px solid var(--border)}
+  .filerow:first-child{border-radius:6px 6px 0 0}
+  .filerow span:last-child{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="repo">
+    <svg width="20" height="20" viewBox="0 0 16 16" fill="var(--muted)"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 13.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+    <span class="org">socialseed-collective</span><span class="slash">/</span><span class="name">seed-agent</span>
+    <span class="pub">Public</span>
+    <span class="star">★ Star &nbsp;1.4k</span>
+  </header>
+
+  <h1 class="hero">seed-agent</h1>
+  <div class="tagline">A community-owned, self-hostable multi-agent that runs a brand's TikTok / TikTok&nbsp;Shop social-seeding campaign end&nbsp;to&nbsp;end — on <em>your</em> Vertex&nbsp;AI project.</div>
+
+  <div class="badges">
+    <span class="badge b-green"><b>build</b><span>passing</span></span>
+    <span class="badge b-green"><b>license</b><span>MIT</span></span>
+    <span class="badge b-blue"><b>built with</b><span>Google ADK</span></span>
+    <span class="badge b-blue"><b>llm</b><span>Gemini · Vertex AI</span></span>
+    <span class="badge b-purple"><b>protocol</b><span>A2A · MCP</span></span>
+    <span class="badge b-yellow"><b>deploy</b><span>Agent Engine</span></span>
+    <span class="badge b-green"><b>chat</b><span>Discord</span></span>
+  </div>
+
+  <div class="lede">
+    <strong>You don't rent a dashboard — you run the agent.</strong> Brands hire <code>seed-agent</code> to do strategy, creator sourcing, AI briefs (with mandatory <code>#ad</code> disclosure), scheduled publishing, view / GMV measurement, and kill-and-scale budget reallocation. The core agent is open source and owned by the community. The hosted <em>$0.01 / verified view</em> billing is an <strong>optional add-on</strong> for teams that don't want to run infra — see <a href="#fees">Fee model</a>.
+  </div>
+
+  <h2 id="quickstart">Quickstart — <code>docker compose up</code></h2>
+  <pre><span class="c"># 1. clone</span>
+git clone https://github.com/socialseed-collective/seed-agent
+cd seed-agent
+
+<span class="c"># 2. point it at YOUR Google Cloud / Vertex AI project</span>
+cp config.example.yaml config.yaml
+$EDITOR config.yaml          <span class="c"># set vertex.project_id, region, budget_cap_usd ...</span>
+gcloud auth application-default login
+
+<span class="c"># 3. bring it up — orchestrator + sub-agents + mock TikTok + metrics simulator</span>
+docker compose up
+<span class="g"># → ADK orchestrator      :8080  (A2A)</span>
+<span class="g"># → mcp-mock-tiktok       :7001  (publish / shop endpoints, synthetic)</span>
+<span class="g"># → mcp-metrics-sim       :7002  (verified-view + GMV simulator)</span>
+<span class="g"># → mcp-billing           :7003  ($0.01/view ledger + hard budget cap)</span>
+<span class="g"># → console UI            :3000  http://localhost:3000</span></pre>
+
+  <h3>config.yaml — bring your own Vertex project</h3>
+  <pre><span class="k">vertex:</span>
+  <span class="k">project_id:</span> my-brand-gcp-project   <span class="c"># YOUR project — nothing phones home</span>
+  <span class="k">region:</span> us-central1
+  <span class="k">gemini_model:</span> gemini-2.5-pro
+<span class="k">deploy:</span>
+  <span class="k">target:</span> agent_engine            <span class="c"># or: local | cloud_run</span>
+<span class="k">campaign:</span>
+  <span class="k">budget_cap_usd:</span> 5000             <span class="c"># agent HARD-STOPS at views*cpv == cap</span>
+  <span class="k">cpv_usd:</span> 0.01                    <span class="c"># cost per verified view</span>
+  <span class="k">disclosure:</span> "#ad"                <span class="c"># enforced in every creator brief</span>
+<span class="k">fraud_filter:</span>
+  <span class="k">dedup:</span> true
+  <span class="k">min_watch_time_s:</span> 3
+  <span class="k">source_anomaly_zscore:</span> 3.5
+  <span class="k">require_attribution:</span> true
+<span class="k">data:</span>
+  <span class="k">mode:</span> synthetic                  <span class="c"># live TikTok API behind a feature flag — see roadmap</span></pre>
+
+  <h2 id="architecture">Architecture — the ADK agent graph</h2>
+  <p>One ADK <strong>orchestrator</strong> coordinates six sub-agents over <strong>A2A</strong>; every external tool (mock TikTok, metrics simulator, billing ledger) is an <strong>MCP server</strong> so you can swap in your own connectors.</p>
+  <div class="graph">
+                         <b>brand: product + budget + deposit</b>
+                                    │
+                          ┌─────────▼──────────┐
+                          │  <span class="o">OrchestratorAgent</span>  │  (ADK · Agent Engine)
+                          └─┬───┬───┬───┬───┬──┬┘
+        ┌───────────────────┘   │   │   │   │  └────────────────────┐
+        ▼          ┌────────────┘   │   │   └──────────┐            ▼
+ ┌─────────────┐   ▼          ┌──────▼─────┐    ┌───────▼──────┐ ┌────────────────┐
+ │<b>StrategyAgent</b>│ ┌──────────┐ │ <b>BriefAgent</b>  │    │ <b>PublishAgent</b> │ │<b>ReallocateAgent</b>│
+ │ ICP, angles │ │<b>Sourcing</b>  │ │ storyboard │    │ schedule +   │ │ kill & scale   │
+ │ + plan      │ │<b>Agent</b>     │ │ + #ad copy │    │ post (mock)  │ │ across creators│
+ └──────┬──────┘ │ creators │ └─────┬──────┘    └──────┬───────┘ └───────┬────────┘
+        │        └────┬─────┘       │                  │                 │
+        └─────────────┴─────────────┴────────┬─────────┴─────────────────┘
+                                              ▼
+                                     ┌─────────────────┐
+                                     │  <b>MeasureAgent</b>   │ ── views / CTR / GMV
+                                     └────────┬────────┘
+                            ┌──────────────────┼───────────────────┐
+                  <span class="m">MCP</span> │ <span class="m">mcp-mock-tiktok</span>  <span class="m">MCP</span> │ <span class="m">mcp-metrics-sim</span>   <span class="m">MCP</span> │ <span class="m">mcp-billing</span>
+                       (publish/shop)      (verified views)     ($0.01/view + cap)
+  </div>
+
+  <h3>Repo layout</h3>
+  <div class="filerow"><span>📁 agents/</span><span>orchestrator + 6 ADK sub-agents (A2A)</span></div>
+  <div class="filerow"><span>📁 mcp/</span><span>mock-tiktok · metrics-sim · billing — replace with your own</span></div>
+  <div class="filerow"><span>📁 data/synthetic/</span><span>greenfield seed datasets for the simulator</span></div>
+  <div class="filerow"><span>📁 console/</span><span>local web UI (campaign brief, live ledger, ROI report)</span></div>
+  <div class="filerow"><span>📄 GOVERNANCE.md · CONTRIBUTING.md · CODE_OF_CONDUCT.md</span><span>open governance</span></div>
+  <div class="filerow"><span>📄 LICENSE</span><span>MIT</span></div>
+
+  <h2 id="fees">Fee model — transparent, and optional</h2>
+  <p>The agent itself costs <strong>nothing</strong> and is owned by the community. You only pay if you choose the hosted runner instead of self-hosting. Verified-view rules are <a href="#">in the repo</a>, not a trade secret.</p>
+  <table>
+    <thead><tr><th>Way to run it</th><th>What you pay</th><th>Who owns the agent</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Self-host</strong> (<code>docker compose up</code>, your Vertex project)</td><td class="num">$0 to the project</td><td>You + the community</td></tr>
+      <tr><td><strong>Self-host on Agent Engine</strong></td><td class="num">$0 + your GCP bill</td><td>You + the community</td></tr>
+      <tr><td><strong>Hosted runner</strong> (we operate it for you)</td><td class="num">$0.01 / verified&nbsp;view</td><td>Still community-owned code; you rent the ops</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--muted)">Every billed view passes the fraud filter (dedup · watch-time threshold · source-anomaly · attribution) and the agent <strong>hard-stops</strong> when <code>verified_views × $0.01</code> hits your deposit. The hosted add-on adds a small, line-itemed ops margin on top of the $0.01 pass-through — no markup hidden inside the CPV.</p>
+
+  <h2 id="contributing">Contributing</h2>
+  <p>We want connectors, fraud-filter test fixtures, and brief-quality evals. Good first issues are labeled <span class="pill">good first issue</span> <span class="pill">help wanted</span> <span class="pill">connector</span>.</p>
+  <ul>
+    <li><strong>Add a creator-sourcing source?</strong> Implement the MCP <code>list_creators</code> / <code>creator_stats</code> interface in <code>mcp/</code> — see <code>mcp/mock-tiktok</code> as the reference.</li>
+    <li><strong>Bigger change?</strong> Open an RFC issue first (<code>type: rfc</code>). Maintainers triage weekly; 2 maintainer approvals to merge.</li>
+    <li>Run <code>make test</code> (agent unit tests + simulator golden files) before opening a PR. CI must be green.</li>
+    <li>Be excited and kind — see <a href="#">CODE_OF_CONDUCT.md</a>.</li>
+  </ul>
+  <pre><span class="c"># dev loop</span>
+make dev          <span class="c"># hot-reload orchestrator + sub-agents</span>
+make test         <span class="c"># pytest agents/ + simulator golden files</span>
+make eval-briefs  <span class="c"># Gemini brief quality + #ad-disclosure check</span></pre>
+
+  <h2 id="governance">Open governance</h2>
+  <div class="gov">
+    <h3>No single company owns <code>main</code>.</h3>
+    <p>seed-agent is stewarded by the <strong>SocialSeed Collective</strong> — an open group of maintainers from multiple orgs. Decisions happen in public RFC issues; releases are cut by rotating release managers. The trademark and the <code>hosted runner</code> business are governed separately from the codebase, and any maintainer can fork if governance fails. Roadmap is on the <a href="#">public project board</a>.</p>
+    <p style="font-size:13px;color:var(--muted)"><strong>On the roadmap:</strong> live TikTok / TikTok Shop API behind a feature flag (currently approval-gated) · pluggable creator-payment rails · more regional disclosure presets · A2A interop with third-party measurement agents.</p>
+  </div>
+
+  <h2>Why this exists</h2>
+  <p>Influencer ops is full-time work small DTC brands can't staff. A hosted SaaS solves that but makes you rent your own growth engine and trust someone else's billing math. <code>seed-agent</code> gives you the autonomous workforce <em>and</em> the keys: read the code, run it on your cloud, audit every verified view, and contribute the connector you wish existed. Community owns the agent.</p>
+
+  <footer>
+    MIT licensed · built for the Google for Startups AI Agents Challenge · ADK · A2A · MCP · Gemini on Vertex AI · Agent Engine ·
+    <a href="#">Issues</a> · <a href="#">Discussions</a> · <a href="#">Discord</a> · <a href="#">GOVERNANCE.md</a><br>
+    Hackathon build: synthetic data only · mock TikTok endpoints + metrics simulator · simulated creator payments · not financial or paid-ads legal advice.
+  </footer>
+
+</div>
+</body>
+</html>

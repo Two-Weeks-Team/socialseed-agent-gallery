@@ -1,0 +1,50 @@
+{
+  "panel": "BP",
+  "run_id": "r-20260512T105627",
+  "top5": ["P21", "P02", "P11", "P05", "P16"],
+  "scores": {
+    "P21": {
+      "business_case_strength": 9,
+      "unit_economics_credibility": 8,
+      "demoability_for_judges": 8,
+      "market_pull": 9,
+      "differentiation_vs_alternatives": 7,
+      "composite": 41
+    },
+    "P02": {
+      "business_case_strength": 8,
+      "unit_economics_credibility": 9,
+      "demoability_for_judges": 8,
+      "market_pull": 7,
+      "differentiation_vs_alternatives": 8,
+      "composite": 40
+    },
+    "P11": {
+      "business_case_strength": 7,
+      "unit_economics_credibility": 8,
+      "demoability_for_judges": 7,
+      "market_pull": 7,
+      "differentiation_vs_alternatives": 5,
+      "composite": 34
+    },
+    "P05": {
+      "business_case_strength": 7,
+      "unit_economics_credibility": 6,
+      "demoability_for_judges": 9,
+      "market_pull": 8,
+      "differentiation_vs_alternatives": 7,
+      "composite": 37
+    },
+    "P16": {
+      "business_case_strength": 7,
+      "unit_economics_credibility": 7,
+      "demoability_for_judges": 7,
+      "market_pull": 8,
+      "differentiation_vs_alternatives": 6,
+      "composite": 35
+    }
+  },
+  "winner": "P21",
+  "rationale": "P21 (SeedBot, the-indie-hacker) makes the business model the product: prepaid deposit, $0.01/verified view with a fraud filter, hard budget cap, instant refund of the unspent remainder, wired straight to Stripe with invoices and dunning from day one. It's the only finalist that closes the full commercial loop a judge can watch — hire -> verified-view meter ticks -> per-view bill -> capped + refunded -> receipt — which maps cleanly onto the challenge's Business Case (30) + Demo (20) weights. GTM is concrete and ICP-accurate (Product Hunt launch, credit-card self-serve aimed at bootstrapped $5k-$50k/mo TikTok Shop founders), the pricing is incentive-aligned (vendor only earns on fraud-verified outcomes), and the refundable-cap structure neutralizes the single biggest B2B objection to autonomous spend. The 'Pro/Scale tiers on top' is the one wart — it slightly dilutes the pure-performance story and should be deferred — but the core 1c/view + cap + refund is the most defensible, most monetizable framing on the board.",
+  "dissent": "The dissent (Board Observer + Customer Success) backs P02 (the-ops-veteran): the real B2B failure mode here is not acquisition, it's trust in letting software spend money unattended. P02's append-only Verified-View Ledger (every cent line-itemed to a creator/post with its dedup/watch-time/source/attribution verdict) plus the Budget Circuit Breaker (burn-rate gauge projecting the cap trip + PAUSE ALL) answers the '$0.01 per *what*, exactly?' question more rigorously than a checkout page does, and is the artifact a procurement or finance reviewer actually needs. Open risk on the winner: per-view billing on a synthetic metrics simulator means the fraud filter is the load-bearing element of the whole pricing claim — if the verified-view definition isn't airtight it becomes a chargeback/refund-dispute magnet, and 'hard cap + autonomy' means a brand can wake up to a fully-spent deposit and underwhelming GMV, so landing-page expectation-setting is doing real work. P05 is the demo-wow alternative if judges weight the JTBD emotional/social jobs over the spreadsheet."
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing — Sealed Run</title>
+<style>
+  :root{
+    --bg:oklch(0.17 0.02 260);
+    --panel:oklch(0.22 0.025 260);
+    --panel2:oklch(0.26 0.03 260);
+    --line:oklch(0.34 0.03 260);
+    --ink:oklch(0.95 0.01 260);
+    --mut:oklch(0.7 0.02 260);
+    --ok:oklch(0.78 0.16 155);
+    --warn:oklch(0.82 0.16 75);
+    --bad:oklch(0.7 0.2 25);
+    --acc:oklch(0.72 0.13 250);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:14px}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+  .lock{width:18px;height:18px;flex:none}
+  .badge{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);display:inline-flex;gap:5px;align-items:center}
+  .badge.green{color:var(--ok);border-color:oklch(0.5 0.12 155)}
+  .badge.local{color:var(--acc);border-color:oklch(0.5 0.1 250)}
+  .grow{flex:1}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:22px 0 10px;display:flex;align-items:center;gap:7px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .card h3{font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .mut{color:var(--mut)}
+  .small{font-size:12px}
+  .tiny{font-size:11px}
+  /* boundary diagram */
+  .boundary{position:relative;border:2px dashed oklch(0.5 0.12 155);border-radius:14px;padding:16px;background:linear-gradient(0deg,oklch(0.2 0.02 155/.15),transparent)}
+  .boundary .tag{position:absolute;top:-10px;left:14px;background:var(--bg);padding:0 8px;font-size:11px;color:var(--ok);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{font-size:12px;padding:5px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);display:flex;gap:6px;align-items:center}
+  .chip.out{opacity:.55;border-style:dashed}
+  .outside{margin-top:12px;padding:10px;border:1px dashed var(--bad);border-radius:10px;color:oklch(0.8 0.08 25);font-size:12px}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .yes{color:var(--ok)}
+  .no{color:var(--bad)}
+  .agent{font-weight:600}
+  /* audit log */
+  .log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+  .log .row{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .log .h{color:var(--acc);flex:none;width:88px;overflow:hidden;text-overflow:ellipsis}
+  .log .t{color:var(--mut);flex:none;width:66px}
+  .log .m{flex:1}
+  .verify{margin-top:8px;font-size:11px;color:var(--ok);display:flex;align-items:center;gap:6px}
+  /* ledger */
+  .meter{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden;border:1px solid var(--line);margin:8px 0}
+  .meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--acc));width:62%}
+  .kpi{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0}
+  .kpi div{font-size:12px;color:var(--mut)}
+  .kpi b{display:block;font-size:18px;color:var(--ink)}
+  .bucket{display:flex;gap:4px;align-items:flex-end;height:46px;margin-top:6px}
+  .bucket i{flex:1;background:oklch(0.4 0.06 250);border-radius:3px 3px 0 0}
+  .flagrow{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+  /* creator portal */
+  .portal{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .btn{font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  .btn.danger{border-color:oklch(0.45 0.14 25);color:oklch(0.82 0.12 25)}
+  .btn.rev{border-color:oklch(0.45 0.1 75);color:var(--warn)}
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--mut)}
+  .tokpill{font-family:ui-monospace,monospace;font-size:11px;background:var(--panel2);padding:2px 6px;border-radius:5px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">
+    <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+    SocialSeed.ing <span class="mut" style="font-weight:500">· Sealed Run</span>
+  </div>
+  <div class="grow"></div>
+  <span class="badge local"><svg class="lock" style="width:12px;height:12px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>brand-data isolation: ON</span>
+  <span class="badge green">✓ data did not leave the boundary</span>
+  <span class="badge">campaign #SS-7741 · ADK multi-agent</span>
+</header>
+
+<h2><svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg> The Sealed Campaign boundary</h2>
+<div class="card">
+  <div class="boundary">
+    <span class="tag">🔒 INSIDE THE VAULT — encrypted at rest, need-to-know scoped</span>
+    <div class="small mut">What the agent works with — and nothing of it is shipped to TikTok or third parties:</div>
+    <div class="chips">
+      <span class="chip">📦 product brief v3</span>
+      <span class="chip">💰 budget deposit $4,000</span>
+      <span class="chip">📈 TikTok Shop GMV signal (aggregate)</span>
+      <span class="chip">🎯 strategy doc</span>
+      <span class="chip">🪪 creator tokens (no raw PII)</span>
+      <span class="chip">📊 k-anon view buckets</span>
+    </div>
+    <div class="outside">
+      🚫 <b>Never ingested:</b> TikTok user profiles · device graph · per-viewer watch history · your customer list · creator real names/emails (until logged hand-off). The agent runs against mock TikTok endpoints + a metrics simulator — no live personal data crosses in.
+    </div>
+  </div>
+</div>
+
+<h2>👁 What each sub-agent can & cannot see <span class="tiny mut">(consent panel — revoke any scope mid-run)</span></h2>
+<div class="card">
+  <table>
+    <tr><th>Sub-agent (A2A)</th><th class="yes">CAN see</th><th class="no">CANNOT see</th><th></th></tr>
+    <tr><td class="agent">Strategy</td><td>brief, budget, aggregate GMV</td><td>creator tokens, raw analytics</td><td><button class="btn rev">revoke</button></td></tr>
+    <tr><td class="agent">Creator Sourcing</td><td>region tier, audience-size band, tokens <span class="tokpill">#c8f2</span></td><td>real handles, follower lists, contact info</td><td><button class="btn rev">revoke</button></td></tr>
+    <tr><td class="agent">AI Brief / Caption</td><td>brief, brand voice, #ad disclosure rule</td><td>creator identity, budget, GMV</td><td><button class="btn rev">revoke</button></td></tr>
+    <tr><td class="agent">Publish hand-off</td><td>token → real handle (just-in-time, logged)</td><td>customer data, GMV, other creators</td><td><button class="btn rev">revoke</button></td></tr>
+    <tr><td class="agent">Measurement</td><td>k-anon watch-time buckets, click counts</td><td>per-viewer behavior, device IDs, PII</td><td><button class="btn rev">revoke</button></td></tr>
+    <tr><td class="agent">Reallocation</td><td>cohort CPV, budget cap state</td><td>raw analytics, creator identity</td><td><button class="btn rev">revoke</button></td></tr>
+  </table>
+  <div class="verify">✓ Least-privilege enforced by Agent Engine — each scope is a signed capability token; revoking one pauses that agent, not the run.</div>
+</div>
+
+<div class="grid g2">
+  <div>
+    <h2>🪪 Creator PII minimization</h2>
+    <div class="card">
+      <div class="small mut">Creators exist to the agent as tokens + coarse buckets. Raw handles surface only at the human hand-off moment, and that reveal is written to the audit log.</div>
+      <table style="margin-top:8px">
+        <tr><th>Token</th><th>Region tier</th><th>Audience band</th><th>State</th></tr>
+        <tr><td class="tokpill">#c8f2</td><td>Tier-2 EU</td><td>10k–50k</td><td class="yes">brief sent</td></tr>
+        <tr><td class="tokpill">#a190</td><td>Tier-1 US</td><td>50k–250k</td><td class="yes">posted</td></tr>
+        <tr><td class="tokpill">#7b3e</td><td>Tier-2 US</td><td>10k–50k</td><td class="mut">sourced</td></tr>
+        <tr><td class="tokpill">#f042</td><td>Tier-3 SEA</td><td>1k–10k</td><td class="mut">candidate</td></tr>
+      </table>
+      <div class="tiny mut" style="margin-top:8px">Raw handle for <span class="tokpill">#a190</span> revealed 2026-05-11 14:02 UTC for publish hand-off — see audit entry <span class="tokpill">L-0188</span>.</div>
+    </div>
+  </div>
+  <div>
+    <h2>🧾 Audit log <span class="tiny mut">— append-only, hash-chained</span></h2>
+    <div class="card">
+      <div class="log">
+        <div class="row"><span class="t">14:02</span><span class="h">Publish</span><span class="m">revealed handle for #a190 → hand-off (op: rachelb)</span></div>
+        <div class="row"><span class="t">13:51</span><span class="h">Brief</span><span class="m">sent brief v3 to #c8f2 — #ad disclosure clause attached ✓</span></div>
+        <div class="row"><span class="t">13:40</span><span class="h">Sourcing</span><span class="m">added candidate #f042 (Tier-3 SEA, 1k–10k)</span></div>
+        <div class="row"><span class="t">13:10</span><span class="h">Reallocate</span><span class="m">shifted $300 from cohort B→A (cohort CPV $0.011→$0.009)</span></div>
+        <div class="row"><span class="t">12:58</span><span class="h">Measure</span><span class="m">ingested k-anon bucket batch #44 (no PII, k≥50)</span></div>
+        <div class="row"><span class="t">11:30</span><span class="h">Budget</span><span class="m">cap check: 247,900 verified views × $0.01 = $2,479 / $4,000</span></div>
+      </div>
+      <div class="verify">🔗 chain head 0x9f3a…c2 · <span style="text-decoration:underline;cursor:pointer">verify chain</span> · <span style="text-decoration:underline;cursor:pointer">export signed log</span></div>
+    </div>
+  </div>
+</div>
+
+<h2>💰 Verified-view ledger <span class="tiny mut">— billed from anonymized aggregates, never from tracked individuals</span></h2>
+<div class="card">
+  <div class="kpi">
+    <div><b>247,900</b>verified views</div>
+    <div><b>$0.0099</b>actual CPV</div>
+    <div><b>$2,479</b>spent of $4,000 cap</div>
+    <div><b>k ≥ 50</b>min cohort size per bucket</div>
+  </div>
+  <div class="meter"><i></i></div>
+  <div class="tiny mut">Hard budget cap: the agent stops spending when verified-views × $0.01 reaches your deposit. Cap enforced inside the boundary — no override path.</div>
+  <div class="grid g2" style="margin-top:12px">
+    <div>
+      <div class="small"><b>How a view becomes "verified"</b> — without tracking anyone:</div>
+      <ul class="tiny mut" style="margin:6px 0 0 16px">
+        <li>watch-time only counted in k-anonymous buckets (≥50 viewers, ≥3s threshold)</li>
+        <li>dedup &amp; source-anomaly run on cohort distributions, not user IDs</li>
+        <li>no device fingerprint, no cross-app graph, no per-viewer profile stored</li>
+      </ul>
+      <div class="bucket"><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:22%"></i></div>
+      <div class="tiny mut">watch-time distribution (bucketed) — billing reads the shaded mass above 3s</div>
+    </div>
+    <div>
+      <div class="small"><b>Fraud filter — cohort-level flags</b></div>
+      <div class="flagrow"><span>Cohort C · burst pattern at 02:00 UTC</span><span class="warn">held for review</span></div>
+      <div class="flagrow"><span>Cohort A · watch-time distribution normal</span><span class="yes">cleared</span></div>
+      <div class="flagrow"><span>Cohort D · source mix within bounds</span><span class="yes">cleared</span></div>
+      <div class="flagrow"><span>Cohort B · dedup ratio 1.4% (norm &lt;3%)</span><span class="yes">cleared</span></div>
+      <div class="tiny mut" style="margin-top:6px">Flags describe cohorts, never people. Held views aren't billed until cleared.</div>
+    </div>
+  </div>
+</div>
+
+<h2>🧑‍🎤 Creator / data-subject portal <span class="tiny mut">— what a creator sees when they open their link</span></h2>
+<div class="card">
+  <div class="portal">
+    <div class="small">You hold token <span class="tokpill">#c8f2</span> in <b>1 active campaign</b>:</div>
+    <table style="margin-top:8px">
+      <tr><th>Brand campaign</th><th>What they sent you</th><th>What they hold about you</th><th></th></tr>
+      <tr>
+        <td>#SS-7741 (DTC skincare launch)</td>
+        <td>brief v3 + #ad caption template</td>
+        <td>token, Tier-2 EU, 10k–50k band — <b>no name/email retained</b></td>
+        <td><button class="btn danger">forget me — purge token</button></td>
+      </tr>
+    </table>
+    <div class="tiny mut" style="margin-top:8px">"Forget me" purges your token and bucket label immediately. Action-hashes in the audit log are kept (no PII in them) so the brand can still prove what was done — your identity is gone, the accountability record stays.</div>
+  </div>
+</div>
+
+<footer>
+  Sealed Run · privacy by default — data minimization, tokenized creators, k-anonymous view counting, revocable per-agent scopes, hash-chained audit log. Built on Google ADK (multi-agent) · MCP tools · A2A coordination · Gemini on Vertex AI · Agent Engine. Hackathon build: mock TikTok endpoints + synthetic metrics simulator; no live personal data ingested. Not paid-ads or legal advice. #ad disclosure enforced in every brief.
+</footer>
+
+</div>
+</body>
+</html>

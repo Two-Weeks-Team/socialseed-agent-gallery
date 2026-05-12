@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing By Agent — Campaign</title>
+<style>
+  :root{
+    --bg: oklch(98% 0.005 250);
+    --panel: oklch(100% 0 0);
+    --ink: oklch(25% 0.02 250);
+    --muted: oklch(55% 0.02 250);
+    --line: oklch(90% 0.01 250);
+    --brand: oklch(55% 0.15 255);
+    --brand-weak: oklch(95% 0.03 255);
+    --ok: oklch(60% 0.13 150);
+    --warn: oklch(70% 0.14 75);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+  a{color:var(--brand);text-decoration:none}
+  .app{display:grid;grid-template-columns:208px 1fr;min-height:100vh}
+  /* sidebar */
+  .side{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:4px 6px 16px}
+  .logo svg{flex:0 0 auto}
+  .nav a{display:block;padding:8px 10px;border-radius:7px;color:var(--ink);font-weight:500}
+  .nav a.on{background:var(--brand-weak);color:var(--brand)}
+  .nav a:hover:not(.on){background:var(--bg)}
+  .side .foot{margin-top:auto;font-size:12px;color:var(--muted);padding:10px 6px;border-top:1px solid var(--line)}
+  /* header */
+  .head{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .head h1{font-size:17px;font-weight:600}
+  .head .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--ok);color:#fff;text-transform:uppercase;letter-spacing:.04em}
+  .btn{font:inherit;font-weight:600;background:var(--brand);color:#fff;border:0;border-radius:7px;padding:8px 14px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  /* main */
+  .main{padding:24px 28px;display:flex;flex-direction:column;gap:20px}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .stat .k{font-size:12px;color:var(--muted);font-weight:500}
+  .stat .v{font-size:24px;font-weight:700;margin-top:6px}
+  .stat .d{font-size:12px;color:var(--muted);margin-top:4px}
+  .bar{height:7px;border-radius:999px;background:var(--line);margin-top:10px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--brand)}
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+  h2{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  h2 .tag{font-size:11px;font-weight:600;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:2px 7px;border-radius:5px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  .log{list-style:none;display:flex;flex-direction:column}
+  .log li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .log li:last-child{border-bottom:0}
+  .log .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:6px}
+  .log .who{font-weight:600}
+  .log .t{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .log .x{font-size:13px;color:var(--ink)}
+  .note{background:var(--brand-weak);border:1px solid oklch(88% 0.04 255);border-radius:8px;padding:10px 12px;font-size:12px;color:oklch(40% 0.08 255);display:flex;gap:8px}
+  .pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+  .pill.ok{background:oklch(95% 0.05 150);color:var(--ok)}
+  .pill.hold{background:oklch(96% 0.05 75);color:oklch(50% 0.12 75)}
+  .foot-line{font-size:12px;color:var(--muted);text-align:center;padding:8px 0 4px}
+  @media(max-width:880px){.app{grid-template-columns:1fr}.side{display:none}.row{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect width="22" height="22" rx="6" fill="oklch(55% 0.15 255)"/><path d="M6 12.5c2 2 8 2 10-2M7.5 8.5l-1.5 1 1.5 1M14.5 8.5l1.5 1-1.5 1" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SocialSeed<span style="color:var(--muted);font-weight:500">.ing</span>
+    </div>
+    <nav class="nav">
+      <a href="#">Campaigns</a>
+      <a href="#" class="on">Campaign: Bloom Serum</a>
+      <a href="#">Billing</a>
+      <a href="#">Hire the Agent</a>
+    </nav>
+    <div class="foot">Built by an ADK multi-agent · synthetic data demo · no live TikTok API</div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div>
+    <header class="head">
+      <div>
+        <h1>Bloom Serum — Launch Seeding <span class="badge">Running</span></h1>
+        <div class="sub">Hired 3 days ago · deposit $1,500.00 · hard cap enforced · #ad disclosure locked on</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn ghost">Pause agent</button>
+        <button class="btn">Add budget</button>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- STATS -->
+      <section class="row">
+        <div class="card stat">
+          <div class="k">Verified views</div>
+          <div class="v">112,400</div>
+          <div class="d">billed @ $0.01 / view</div>
+        </div>
+        <div class="card stat">
+          <div class="k">Budget burned</div>
+          <div class="v">$1,124.00</div>
+          <div class="d">of $1,500.00 deposit</div>
+          <div class="bar"><i style="width:75%"></i></div>
+        </div>
+        <div class="card stat">
+          <div class="k">Fraud-filtered views</div>
+          <div class="v">8,910</div>
+          <div class="d">excluded — not billed</div>
+        </div>
+        <div class="card stat">
+          <div class="k">TikTok Shop clicks · GMV</div>
+          <div class="v">3,180 · $4,290</div>
+          <div class="d">attributed to this campaign</div>
+        </div>
+      </section>
+
+      <div class="note">
+        <span>ℹ️</span>
+        <span>The agent stops spending automatically when verified views × $0.01 reaches your $1,500 deposit. You only ever pay for views that pass dedup, watch-time, source-anomaly and attribution checks.</span>
+      </div>
+
+      <!-- ACTIVITY + CREATORS -->
+      <div class="grid2">
+        <section class="card">
+          <h2>Activity log <span class="tag">what the agent did</span></h2>
+          <ul class="log">
+            <li><span class="dot"></span><div><div class="who">Reallocation agent</div><div class="x">Paused creator @glow.ria (CPV $0.031, above target) — shifted $180 to top 3 performers.</div></div><span class="t">12m ago</span></li>
+            <li><span class="dot"></span><div><div class="who">Measurement agent</div><div class="x">Synced metrics simulator: +14,200 verified views since last check, 1,120 filtered as duplicate/short watch.</div></div><span class="t">1h ago</span></li>
+            <li><span class="dot"></span><div><div class="who">Publishing agent</div><div class="x">2 new posts went live with #ad + branded-content disclosure. Captions approved against TikTok Community Guidelines.</div></div><span class="t">5h ago</span></li>
+            <li><span class="dot"></span><div><div class="who">Brief agent</div><div class="x">Generated storyboard + caption draft for @soft.skincare. Sent for creator approval.</div></div><span class="t">8h ago</span></li>
+            <li><span class="dot"></span><div><div class="who">Sourcing agent</div><div class="x">Shortlisted 11 micro-creators (10k–60k followers, beauty niche). 6 accepted the brief.</div></div><span class="t">2d ago</span></li>
+            <li><span class="dot"></span><div><div class="who">Strategy agent</div><div class="x">Set plan: 12 creators, 3-week window, target CPV $0.01, hook on "2-week glow".</div></div><span class="t">3d ago</span></li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Creators <span class="tag">live now</span></h2>
+          <table>
+            <thead><tr><th>Creator</th><th class="num">Views</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td>@soft.skincare</td><td class="num">38,900</td><td><span class="pill ok">live</span></td></tr>
+              <tr><td>@dewdrop.ari</td><td class="num">29,400</td><td><span class="pill ok">live</span></td></tr>
+              <tr><td>@minimal.beaut</td><td class="num">21,100</td><td><span class="pill ok">live</span></td></tr>
+              <tr><td>@glow.ria</td><td class="num">12,300</td><td><span class="pill hold">paused</span></td></tr>
+              <tr><td>@routine.nat</td><td class="num">10,700</td><td><span class="pill ok">live</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <!-- BILLING -->
+      <section class="card">
+        <h2>Billing report <span class="tag">this campaign</span>
+          <button class="btn ghost" style="margin-left:auto;font-size:12px;padding:5px 10px">Export CSV</button>
+        </h2>
+        <table>
+          <thead><tr><th>Date</th><th>Description</th><th class="num">Verified views</th><th class="num">Filtered</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>May 12</td><td>Verified views @ $0.01</td><td class="num">14,200</td><td class="num">1,120</td><td class="num">$142.00</td></tr>
+            <tr><td>May 11</td><td>Verified views @ $0.01</td><td class="num">31,800</td><td class="num">2,640</td><td class="num">$318.00</td></tr>
+            <tr><td>May 10</td><td>Verified views @ $0.01</td><td class="num">40,200</td><td class="num">3,010</td><td class="num">$402.00</td></tr>
+            <tr><td>May 9</td><td>Verified views @ $0.01</td><td class="num">26,200</td><td class="num">2,140</td><td class="num">$262.00</td></tr>
+            <tr><td colspan="2" style="font-weight:700">Total billed</td><td class="num" style="font-weight:700">112,400</td><td class="num" style="font-weight:700">8,910</td><td class="num" style="font-weight:700">$1,124.00</td></tr>
+            <tr><td colspan="4" style="color:var(--muted)">Remaining on deposit</td><td class="num" style="color:var(--muted)">$376.00</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="foot-line">Demo uses mock TikTok endpoints + a metrics simulator on synthetic data. No paid-ads or legal advice is provided.</div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

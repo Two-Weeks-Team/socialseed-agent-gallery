@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>socialseed — agentic TikTok seeding CLI</title>
+<style>
+  :root{
+    --bg: oklch(0.18 0.02 265);
+    --panel: oklch(0.22 0.02 265);
+    --fg: oklch(0.92 0.01 250);
+    --dim: oklch(0.62 0.02 250);
+    --green: oklch(0.82 0.16 145);
+    --cyan: oklch(0.82 0.12 210);
+    --yellow: oklch(0.86 0.15 95);
+    --red: oklch(0.72 0.18 25);
+    --magenta: oklch(0.78 0.15 330);
+    --blue: oklch(0.74 0.13 255);
+    --border: oklch(0.34 0.02 265);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:oklch(0.12 0.02 265);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-size:13px;line-height:1.55;color:var(--fg);
+    padding:24px;
+  }
+  .term{
+    max-width:880px;margin:0 auto;background:var(--bg);
+    border:1px solid var(--border);border-radius:8px;overflow:hidden;
+    box-shadow:0 12px 40px oklch(0 0 0 / 0.5);
+  }
+  .bar{
+    background:var(--panel);padding:8px 12px;display:flex;align-items:center;gap:8px;
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px;height:11px;border-radius:50%}
+  .dot.r{background:oklch(0.68 0.2 25)}.dot.y{background:oklch(0.84 0.16 90)}.dot.g{background:oklch(0.78 0.17 145)}
+  .bar .ttl{color:var(--dim);font-size:12px;margin-left:8px}
+  .body{padding:16px 18px}
+  pre{margin:0;white-space:pre-wrap;word-break:break-word}
+  .prompt::before{content:"➜  ";color:var(--green);font-weight:bold}
+  .path{color:var(--cyan)}
+  .cmd{color:var(--fg);font-weight:600}
+  .flag{color:var(--yellow)}
+  .c-green{color:var(--green)}.c-cyan{color:var(--cyan)}.c-yellow{color:var(--yellow)}
+  .c-red{color:var(--red)}.c-magenta{color:var(--magenta)}.c-dim{color:var(--dim)}.c-blue{color:var(--blue)}
+  .b{font-weight:700}
+  .sec{margin-top:18px}
+  .ascii{color:var(--magenta);font-size:11px;line-height:1.2}
+  table.led{border-collapse:collapse;width:100%;font-size:12px;margin-top:4px}
+  .led td,.led th{border:1px solid var(--border);padding:2px 8px;text-align:left}
+  .led th{color:var(--dim);font-weight:600}
+  .bar-meter{display:inline-block;color:var(--green)}
+  .blink{animation:bl 1.1s steps(2) infinite}
+  @keyframes bl{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+  .hint{color:var(--dim);font-size:11px;margin:6px auto 0;max-width:880px;text-align:center}
+  .exit0{color:var(--green)}.exitN{color:var(--red)}
+</style>
+</head>
+<body>
+
+<div class="term">
+  <div class="bar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="ttl">— founder@dtc-brand: ~/launches/spring-serum — socialseed v0.4.1 — Agent Engine: us-central1</span>
+  </div>
+  <div class="body">
+<pre><span class="ascii">   ___  ___  ___ _ ___ _    ___ ___ ___ ___
+  / __|/ _ \/ __| |/ _ \ |  / __| __| __|   \   the agentic
+  \__ \ (_) \__ \ | (_) | | \__ \ _|| _|| |) |  TikTok-seeding CLI
+  |___/\___/|___/_|\__,_|_| |___/___|___|___/   $0.01 / verified view
+</span>
+<span class="c-dim"># install:  npx socialseed@latest  ·  brew install socialseed/tap/socialseed
+# auth:     socialseed login        ·  opens browser → token → ~/.socialseed/credentials</span>
+
+<span class="prompt"></span><span class="path">~/launches/spring-serum</span> <span class="cmd">cat brief.yaml</span>
+<span class="c-dim">product:   "Spring Serum — vitamin-C glow drops"
+shop_url:  tiktok.com/shop/@dtc-brand/spring-serum   <span class="c-magenta"># mock</span>
+budget_usd: 300                    <span class="c-magenta"># hard cap → 30,000 verified views</span>
+goals:     [views, shop_clicks, gmv]
+geo:       [US]
+tone:      "playful, dermatologist-credible, no medical claims"
+disclosure: "#ad"                  <span class="c-magenta"># enforced in every brief</span>
+creators:  { tier: micro, min_followers: 8000, count: 12 }</span>
+
+<span class="prompt"></span><span class="path">~/launches/spring-serum</span> <span class="cmd">socialseed hire</span> <span class="flag">--budget</span> 300 <span class="flag">--product</span> ./brief.yaml <span class="flag">--dry-run</span>
+<span class="c-cyan">⠿ planning</span> spawning ADK swarm on Agent Engine … <span class="c-green">ok</span>  <span class="c-dim">(strategist · sourcer · briefer · publisher · measurer · reallocator)</span>
+<span class="c-dim">A2A</span> strategist → sourcer    : "12 micro-creators, US, skincare ∩ glow-routine"
+<span class="c-dim">A2A</span> sourcer    → briefer    : shortlist resolved (14 candidates, 12 selected)
+<span class="c-dim">A2A</span> briefer    → publisher  : 12 briefs drafted · <span class="c-green">#ad disclosure present in 12/12</span> ✓
+<span class="c-dim">guardrail</span> medical-claims scan … <span class="c-green">clean</span>   <span class="c-dim">guardrail</span> TikTok Community Guidelines … <span class="c-green">pass</span>
+
+  <span class="b">PLAN PREVIEW</span>  <span class="c-dim">campaign cmp_8f2a (not yet hired)</span>
+  ├─ strategy ........ 3 hooks × 12 creators, post window 6 days, peak-slot scheduling
+  ├─ projected views . <span class="c-yellow">~31,400</span> verified  → spend capped at <span class="c-green">$300.00</span> (= 30,000 views)
+  ├─ creator cost .... simulated escrow $1,440  <span class="c-dim">(not billed to you — perf-priced model)</span>
+  ├─ you pay ......... <span class="c-green b">$0.01 × verified views, max $300.00. Stops at cap.</span>
+  └─ disclosure ...... #ad on 12/12 briefs · branded-content toggle ON
+
+<span class="c-green">✓ plan valid.</span> re-run without <span class="flag">--dry-run</span> to hire.   <span class="c-dim">exit</span> <span class="exit0">0</span>
+
+<span class="prompt"></span><span class="path">~/launches/spring-serum</span> <span class="cmd">socialseed hire</span> <span class="flag">--budget</span> 300 <span class="flag">--product</span> ./brief.yaml <span class="flag">--yes</span>
+<span class="c-green">✓ hired.</span> campaign <span class="c-cyan b">cmp_8f2a</span> · deposit <span class="c-green">$300.00</span> escrowed · agent is now running.
+  watch it:  <span class="c-yellow">socialseed campaign watch cmp_8f2a</span>
+  share ro:  <span class="c-yellow">socialseed share cmp_8f2a</span>  →  https://ss.ing/r/cmp_8f2a
+
+<span class="sec"></span><span class="prompt"></span><span class="path">~/launches/spring-serum</span> <span class="cmd">socialseed campaign watch</span> cmp_8f2a
+<span class="c-dim">streaming JSONL agent log · ctrl-c to detach (campaign keeps running) · --since to resume</span>
+<span class="c-dim">10:31:02</span> <span class="c-blue">publisher</span>  posted  @glowwithmaya     <span class="c-dim">tiktok.com/@glowwithmaya/v/882…</span>  <span class="c-green">#ad ✓</span>
+<span class="c-dim">10:31:40</span> <span class="c-blue">publisher</span>  posted  @derm.daria       <span class="c-dim">tiktok.com/@derm.daria/v/119…</span>   <span class="c-green">#ad ✓</span>
+<span class="c-dim">10:44:18</span> <span class="c-magenta">measurer</span>   +1,204 views  → fraud-filter: <span class="c-green">1,180 verified</span> · <span class="c-red">24 rejected</span> <span class="c-dim">(watch&lt;2s ×17, dup ×7)</span>
+<span class="c-dim">11:02:55</span> <span class="c-magenta">measurer</span>   +3,360 views  → fraud-filter: <span class="c-green">3,301 verified</span> · <span class="c-red">59 rejected</span> <span class="c-dim">(src-anomaly ×41, dup ×18)</span>
+<span class="c-dim">11:20:10</span> <span class="c-yellow">reallocator</span> @derm.daria CPV strong (2.1k views/post) → <span class="c-green">+2 reposts scheduled</span>
+<span class="c-dim">11:20:10</span> <span class="c-yellow">reallocator</span> @itsskinjo underperforming → <span class="c-red">paused</span>, $90 escrow returned to pool
+<span class="c-dim">12:05:33</span> <span class="c-magenta">measurer</span>   verified total <span class="c-green b">11,742</span> / 30,000 cap
+  spend  [<span class="bar-meter">█████████░░░░░░░░░░░░░░░░░░</span>]  <span class="c-green">$117.42</span> / $300.00   <span class="c-dim">est. cap hit in ~2 days</span>
+  <span class="c-dim">budget-cap process armed → will SIGTERM publishers + exit</span> <span class="exitN">3</span> <span class="c-dim">when verified×$0.01 = $300.00</span>
+<span class="blink c-dim">▌</span>
+
+<span class="sec"></span><span class="prompt"></span><span class="path">~/launches/spring-serum</span> <span class="cmd">socialseed bill</span> cmp_8f2a <span class="flag">--format</span> table <span class="flag">--limit</span> 6
+<span class="c-dim">verified-view ledger · cmp_8f2a · each line audited by fraud filter · $0.01/view</span>
+<table class="led">
+<tr><th>ts</th><th>creator</th><th>view_id</th><th>watch_s</th><th>dedup</th><th>src_score</th><th>attrib</th><th>verdict</th><th>$</th><th>running</th></tr>
+<tr><td>10:44:18</td><td>@glowwithmaya</td><td>v_0001a</td><td>6.2</td><td class="c-green">uniq</td><td>0.98</td><td>shop_ref</td><td class="c-green">✓ verified</td><td>0.01</td><td>0.01</td></tr>
+<tr><td>10:44:19</td><td>@glowwithmaya</td><td>v_0001b</td><td>1.1</td><td class="c-green">uniq</td><td>0.97</td><td>—</td><td class="c-red">✗ watch&lt;2s</td><td>0.00</td><td>0.01</td></tr>
+<tr><td>10:44:21</td><td>@derm.daria</td><td>v_0002a</td><td>9.0</td><td class="c-green">uniq</td><td>0.99</td><td>shop_clk</td><td class="c-green">✓ verified</td><td>0.01</td><td>0.02</td></tr>
+<tr><td>10:44:22</td><td>@derm.daria</td><td>v_0002b</td><td>7.4</td><td class="c-red">dup:v_0002a</td><td>0.40</td><td>—</td><td class="c-red">✗ duplicate</td><td>0.00</td><td>0.02</td></tr>
+<tr><td>10:44:25</td><td>@itsskinjo</td><td>v_0003a</td><td>5.1</td><td class="c-green">uniq</td><td>0.31</td><td>—</td><td class="c-red">✗ src-anomaly</td><td>0.00</td><td>0.02</td></tr>
+<tr><td>10:44:30</td><td>@glowwithmaya</td><td>v_0004a</td><td>4.8</td><td class="c-green">uniq</td><td>0.95</td><td>shop_ref</td><td class="c-green">✓ verified</td><td>0.01</td><td>0.03</td></tr>
+</table>
+<span class="c-dim">…  showing 6 of 11,742 verified · 318 rejected · </span><span class="c-green">billed $117.42</span><span class="c-dim"> / cap $300.00</span>
+<span class="c-dim">pipe it:</span>  socialseed bill cmp_8f2a <span class="flag">--format</span> csv <span class="c-dim">&gt; ledger.csv  &amp;&amp;  open ledger.csv</span>   <span class="c-dim">exit</span> <span class="exit0">0</span>
+
+<span class="sec"></span><span class="prompt"></span><span class="path">~/launches/spring-serum</span> <span class="cmd">socialseed creators ls</span> cmp_8f2a
+<span class="c-dim">handle              niche            followers  posts  verified_views  status      #ad  post</span>
+@glowwithmaya       glow-routine        24.1k      3       4,180        <span class="c-green">active</span>     ✓    /v/882…
+@derm.daria         derm-explains       61.0k      4       6,210        <span class="c-green">active</span>↑    ✓    /v/119…
+@itsskinjo          grwm                  9.3k     1         412        <span class="c-red">paused</span>     ✓    /v/204…
+@minceramicgirl     skincare-hauls      14.7k      2         940        <span class="c-green">active</span>     ✓    /v/551…
+<span class="c-dim">…  +8 more · `socialseed creators show @derm.daria` for brief + ASCII thumb · `socialseed open @derm.daria` → browser</span>
+
+<span class="sec"></span><span class="prompt"></span><span class="path">~/launches/spring-serum</span> <span class="cmd">socialseed report</span> cmp_8f2a <span class="flag">--json</span>
+<span class="c-dim">{</span>
+  <span class="c-cyan">"campaign"</span>: <span class="c-green">"cmp_8f2a"</span>, <span class="c-cyan">"status"</span>: <span class="c-green">"complete"</span>,
+  <span class="c-cyan">"verified_views"</span>: <span class="c-yellow">30000</span>, <span class="c-cyan">"rejected_views"</span>: <span class="c-yellow">812</span>, <span class="c-cyan">"actual_cpv_usd"</span>: <span class="c-yellow">0.0100</span>,
+  <span class="c-cyan">"spend_usd"</span>: <span class="c-yellow">300.00</span>, <span class="c-cyan">"budget_cap_usd"</span>: <span class="c-yellow">300.00</span>, <span class="c-cyan">"cap_hit"</span>: <span class="c-green">true</span>,
+  <span class="c-cyan">"tiktok_shop_clicks"</span>: <span class="c-yellow">2640</span>, <span class="c-cyan">"attributed_orders"</span>: <span class="c-yellow">331</span>, <span class="c-cyan">"attributed_gmv_usd"</span>: <span class="c-yellow">9930.00</span>,
+  <span class="c-cyan">"roas"</span>: <span class="c-yellow">33.1</span>, <span class="c-cyan">"setup_to_launch"</span>: <span class="c-green">"4m12s"</span>, <span class="c-cyan">"disclosure_compliance"</span>: <span class="c-green">"12/12 #ad"</span>
+<span class="c-dim">}</span>
+<span class="c-green">✓ campaign closed.</span> deposit fully spent at cap. ledger: <span class="c-yellow">socialseed bill cmp_8f2a --format csv</span>   <span class="c-dim">exit</span> <span class="exit0">0</span>
+
+<span class="prompt"></span><span class="path">~/launches/spring-serum</span> <span class="blink">▌</span>
+</pre>
+  </div>
+</div>
+<p class="hint">socialseed — campaigns as YAML in your repo · agent reasoning as JSONL on stdout · billing as a CSV you can diff · runs on ADK + A2A + Gemini/Vertex + Agent Engine · mock TikTok + metrics simulator</p>
+
+</body>
+</html>

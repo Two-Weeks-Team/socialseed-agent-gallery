@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed Console</title>
+<style>
+  :root{
+    --ink: oklch(0.22 0.01 250);
+    --muted: oklch(0.50 0.01 250);
+    --line: oklch(0.86 0.005 250);
+    --bg: oklch(0.985 0.002 250);
+    --panel: oklch(1 0 0);
+    --accent: oklch(0.42 0.06 250);
+    --ok: oklch(0.48 0.10 150);
+    --warn: oklch(0.55 0.12 75);
+    --bad: oklch(0.52 0.16 25);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family: system-ui,-apple-system,sans-serif;
+    font-size:14px; line-height:1.45; color:var(--ink); background:var(--bg);
+  }
+  header.appbar{
+    background:var(--panel); border-bottom:1px solid var(--line);
+    padding:10px 20px; display:flex; align-items:baseline; gap:16px;
+  }
+  header.appbar h1{font-size:15px; font-weight:600; margin:0; letter-spacing:0.01em}
+  header.appbar .env{font-size:12px; color:var(--muted)}
+  header.appbar nav{margin-left:auto; font-size:12px; color:var(--muted)}
+  header.appbar nav a{color:var(--accent); text-decoration:none; margin-left:14px}
+  main{max-width:980px; margin:0 auto; padding:20px}
+  section.card{
+    background:var(--panel); border:1px solid var(--line);
+    margin-bottom:18px;
+  }
+  section.card > h2{
+    font-size:13px; font-weight:600; margin:0; padding:8px 14px;
+    border-bottom:1px solid var(--line); background:var(--bg); letter-spacing:0.02em;
+    text-transform:uppercase; color:var(--muted);
+  }
+  .card-body{padding:14px}
+  /* form */
+  form.grid{display:grid; grid-template-columns:170px 1fr; gap:10px 14px; align-items:center; max-width:620px}
+  form.grid label{font-size:13px; color:var(--ink)}
+  form.grid input[type=text], form.grid input[type=number], form.grid select{
+    font-family:inherit; font-size:13px; padding:6px 8px; border:1px solid var(--line);
+    background:var(--panel); color:var(--ink); width:100%;
+  }
+  form.grid .hint{font-size:12px; color:var(--muted); grid-column:2}
+  .locked{font-size:13px; color:var(--ink); display:flex; align-items:center; gap:8px}
+  .locked .badge{font-size:11px; border:1px solid var(--line); padding:1px 6px; color:var(--muted); background:var(--bg)}
+  .actions{grid-column:2; margin-top:6px; display:flex; gap:10px; align-items:center}
+  button.primary{
+    font-family:inherit; font-size:13px; font-weight:600; padding:7px 16px;
+    border:1px solid var(--accent); background:var(--accent); color:oklch(0.99 0 0); cursor:pointer;
+  }
+  button.secondary{
+    font-family:inherit; font-size:13px; padding:7px 14px;
+    border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer;
+  }
+  .est{font-size:12px; color:var(--muted)}
+  /* tables */
+  table{border-collapse:collapse; width:100%; font-size:13px}
+  table th, table td{border:1px solid var(--line); padding:5px 9px; text-align:left; vertical-align:top}
+  table th{background:var(--bg); font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:0.02em}
+  table td.num{text-align:right; font-variant-numeric:tabular-nums}
+  .st{font-size:12px; font-weight:600}
+  .st-live{color:var(--ok)}
+  .st-cap{color:var(--warn)}
+  .st-queue{color:var(--muted)}
+  .st-done{color:var(--ink)}
+  .verdict-pass{color:var(--ok)}
+  .verdict-rej{color:var(--bad)}
+  .meta{font-size:12px; color:var(--muted); padding:6px 14px; border-top:1px solid var(--line); background:var(--bg); display:flex; gap:14px; align-items:center}
+  .meta a{color:var(--accent); text-decoration:none}
+  /* invoice */
+  .invoice{max-width:560px}
+  .invoice .row{display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--line)}
+  .invoice .row.total{font-weight:700; border-bottom:2px solid var(--ink); border-top:1px solid var(--ink); margin-top:6px}
+  .invoice .small{font-size:12px; color:var(--muted)}
+  .progressbar{height:10px; border:1px solid var(--line); background:var(--bg); position:relative; margin-top:4px}
+  .progressbar > span{position:absolute; left:0; top:0; bottom:0; background:var(--accent); display:block}
+  footer{max-width:980px; margin:0 auto; padding:14px 20px 40px; font-size:12px; color:var(--muted)}
+  @media print{
+    header.appbar, nav, footer, section:not(#sec-invoice){display:none}
+    body{background:#fff}
+    main{padding:0}
+    section.card{border:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <h1>SocialSeed Console</h1>
+  <span class="env">workspace: northpeak-supply &nbsp;·&nbsp; build 1.4.0</span>
+  <nav>
+    <a href="#sec-start">Start a campaign</a>
+    <a href="#sec-status">Campaigns</a>
+    <a href="#sec-ledger">Verified-view ledger</a>
+    <a href="#sec-invoice">Invoice</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- START FORM -->
+  <section class="card" id="sec-start">
+    <h2>Start a campaign</h2>
+    <div class="card-body">
+      <form class="grid" onsubmit="return false;">
+        <label for="f-url">Product URL</label>
+        <input type="text" id="f-url" value="https://shop.tiktok.com/northpeak/trail-bottle-700" >
+
+        <label for="f-budget">Budget deposit (USD)</label>
+        <input type="number" id="f-budget" value="500" min="50" step="50">
+        <div class="hint">At $0.01 per verified view, this funds up to <strong id="f-cap">50,000</strong> verified views. The campaign stops automatically when the cap is reached.</div>
+
+        <label for="f-market">Target market</label>
+        <select id="f-market">
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Canada</option>
+          <option>Australia</option>
+        </select>
+
+        <label for="f-window">Launch window</label>
+        <select id="f-window">
+          <option>Start now — run 14 days</option>
+          <option>Start now — run 30 days</option>
+          <option>Scheduled: 2026-05-19 → 2026-06-02</option>
+        </select>
+
+        <label for="f-disc">Disclosure</label>
+        <div class="locked"><span>#ad branded-content disclosure on every post</span><span class="badge">required · locked</span></div>
+
+        <label for="f-creators">Creator tier</label>
+        <select id="f-creators">
+          <option>Micro creators (10k–100k followers)</option>
+          <option>Mixed micro + mid</option>
+        </select>
+
+        <div class="actions">
+          <button class="primary" onclick="hireAgent()">Hire — start campaign</button>
+          <button class="secondary" type="reset">Reset form</button>
+          <span class="est" id="f-est">Estimated setup-to-live: under 5 minutes.</span>
+        </div>
+      </form>
+    </div>
+    <div class="meta">No conversation, no approvals queue. You submit the form; the campaign runs and bills against your deposit. You can pause or close any campaign from the table below.</div>
+  </section>
+
+  <!-- STATUS TABLE -->
+  <section class="card" id="sec-status">
+    <h2>Campaigns</h2>
+    <div class="card-body" style="padding:0">
+      <table>
+        <thead>
+          <tr>
+            <th>Campaign</th><th>State</th><th class="num">Verified views</th><th class="num">Spend</th>
+            <th class="num">Remaining</th><th class="num">CTR → Shop</th><th class="num">Attributed GMV</th><th>Started</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Trail Bottle 700 — launch</td>
+            <td><span class="st st-live">Live</span></td>
+            <td class="num">38,204</td><td class="num">$382.04</td><td class="num">$117.96</td>
+            <td class="num">3.1%</td><td class="num">$5,930</td><td>2026-05-09 09:12</td>
+          </tr>
+          <tr>
+            <td>Insulated Mug — restock push</td>
+            <td><span class="st st-cap">Budget cap reached</span></td>
+            <td class="num">20,000</td><td class="num">$200.00</td><td class="num">$0.00</td>
+            <td class="num">2.7%</td><td class="num">$2,410</td><td>2026-05-02 14:40</td>
+          </tr>
+          <tr>
+            <td>Packable Rain Shell — teaser</td>
+            <td><span class="st st-queue">Sourcing creators</span></td>
+            <td class="num">0</td><td class="num">$0.00</td><td class="num">$300.00</td>
+            <td class="num">—</td><td class="num">—</td><td>2026-05-12 10:58</td>
+          </tr>
+          <tr>
+            <td>Spring Sampler Bundle</td>
+            <td><span class="st st-done">Closed — report ready</span></td>
+            <td class="num">61,540</td><td class="num">$615.40</td><td class="num">$0.00</td>
+            <td class="num">3.4%</td><td class="num">$11,280</td><td>2026-03-18 08:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="meta"><span>Auto-refresh every 60 seconds. Last updated 2026-05-12 11:00:00 UTC.</span><a href="#sec-status">Refresh now</a><a href="#sec-briefs">View creator brief log</a></div>
+  </section>
+
+  <!-- VERIFIED-VIEW LEDGER -->
+  <section class="card" id="sec-ledger">
+    <h2>Verified-view ledger — Trail Bottle 700</h2>
+    <div class="card-body" style="padding:0">
+      <table>
+        <thead>
+          <tr><th>Timestamp (UTC)</th><th>Creator</th><th class="num">Watch time</th><th>Source signal</th><th>Fraud filter</th><th class="num">Billed</th><th class="num">Cumulative</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026-05-11 22:14:07</td><td>@hannah.hikes</td><td class="num">7.8s</td><td>FYP organic</td><td class="verdict-pass">Pass</td><td class="num">$0.01</td><td class="num">$382.04</td></tr>
+          <tr><td>2026-05-11 22:14:06</td><td>@trailmix.co</td><td class="num">2.1s</td><td>FYP organic</td><td class="verdict-rej">Rejected — watch-time below 3s threshold</td><td class="num">$0.00</td><td class="num">$382.03</td></tr>
+          <tr><td>2026-05-11 22:14:05</td><td>@gearjunkie.pdx</td><td class="num">11.4s</td><td>Profile visit</td><td class="verdict-pass">Pass</td><td class="num">$0.01</td><td class="num">$382.03</td></tr>
+          <tr><td>2026-05-11 22:14:05</td><td>@gearjunkie.pdx</td><td class="num">11.4s</td><td>Profile visit</td><td class="verdict-rej">Rejected — duplicate of prior view (dedup)</td><td class="num">$0.00</td><td class="num">$382.02</td></tr>
+          <tr><td>2026-05-11 22:14:03</td><td>@unknown-batch-7711</td><td class="num">4.0s</td><td>Referral cluster</td><td class="verdict-rej">Rejected — source anomaly (bot-pattern cluster)</td><td class="num">$0.00</td><td class="num">$382.02</td></tr>
+          <tr><td>2026-05-11 22:14:01</td><td>@morningrunclub</td><td class="num">9.2s</td><td>FYP organic</td><td class="verdict-pass">Pass</td><td class="num">$0.01</td><td class="num">$382.02</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="meta"><span>Showing 6 of 38,204 billed views + 612 rejected (not charged). Rejected views never count against your budget.</span><a href="#sec-ledger">Export full ledger (CSV)</a></div>
+  </section>
+
+  <!-- CREATOR BRIEF LOG (compact, audit) -->
+  <section class="card" id="sec-briefs">
+    <h2>Creator brief log — Trail Bottle 700 (read-only)</h2>
+    <div class="card-body" style="padding:0">
+      <table>
+        <thead><tr><th>Issued</th><th>Creator</th><th>Storyboard</th><th>Caption (published in your name)</th><th>Disclosure</th></tr></thead>
+        <tbody>
+          <tr><td>2026-05-09</td><td>@hannah.hikes</td><td>3 shots: trailhead fill · sip on summit · pack-down. 12–18s.</td><td>"700ml, one bottle, full day on the ridge. Link in bio. #ad"</td><td>#ad · branded content toggle ON</td></tr>
+          <tr><td>2026-05-09</td><td>@gearjunkie.pdx</td><td>Side-by-side weight test vs old bottle, 9–14s.</td><td>"Did a weight test so you don't have to. #ad"</td><td>#ad · branded content toggle ON</td></tr>
+          <tr><td>2026-05-10</td><td>@morningrunclub</td><td>POV grab-and-go before a dawn run, 10s.</td><td>"This is the one that survives my mornings. #ad"</td><td>#ad · branded content toggle ON</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="meta">Briefs are generated and dispatched automatically. Every brief carries the mandatory #ad disclosure line; creators cannot publish under this campaign without it.</div>
+  </section>
+
+  <!-- INVOICE -->
+  <section class="card invoice" id="sec-invoice">
+    <h2>Invoice — Insulated Mug, restock push</h2>
+    <div class="card-body">
+      <p class="small">SocialSeed Console &nbsp;·&nbsp; Invoice INV-2026-0512-0042 &nbsp;·&nbsp; Issued 2026-05-12 &nbsp;·&nbsp; Workspace: northpeak-supply<br>
+      Campaign window: 2026-05-02 → 2026-05-08 &nbsp;·&nbsp; Billing basis: $0.01 per verified view</p>
+
+      <div class="row"><span>Deposit received</span><span>$200.00</span></div>
+      <div class="row"><span>Verified views delivered</span><span>20,000</span></div>
+      <div class="row"><span>Rate per verified view</span><span>$0.0100</span></div>
+      <div class="row"><span>Views billed (20,000 × $0.0100)</span><span>$200.00</span></div>
+      <div class="row"><span>Rejected / unverified views (dedup, watch-time, anomaly)</span><span>1,884 — not billed</span></div>
+      <div class="row"><span>Budget cap</span><span>20,000 views ($200.00) — reached, campaign auto-stopped</span></div>
+      <div class="row total"><span>Total charged</span><span>$200.00</span></div>
+      <div class="row"><span>Deposit balance returned</span><span>$0.00</span></div>
+
+      <p class="small" style="margin-top:10px">Budget consumed</p>
+      <div class="progressbar"><span style="width:100%"></span></div>
+      <p class="small">100% of deposit used · campaign stopped at the cap, not over it.</p>
+
+      <p class="small" style="margin-top:14px">Attributed outcome (reference only, not billed on): 540 clicks to TikTok Shop · $2,410 GMV · CPV actual $0.0100.</p>
+
+      <div style="margin-top:14px">
+        <button class="secondary" onclick="window.print()">Print / save invoice</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  SocialSeed runs a multi-agent system in the backend to source creators, write briefs, publish, measure and reallocate budget. You do not talk to it. You fill a form, you watch a table, you get an invoice. That is the whole product.
+</footer>
+
+<script>
+  // tiny, deterministic helpers — no network, no surprises
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function recalcCap(){
+    var b = parseFloat(document.getElementById('f-budget').value || '0');
+    var cap = Math.floor(b / 0.01);
+    document.getElementById('f-cap').textContent = fmt(cap);
+  }
+  document.getElementById('f-budget').addEventListener('input', recalcCap);
+  recalcCap();
+
+  function hireAgent(){
+    var url = document.getElementById('f-url').value.trim();
+    var b = parseFloat(document.getElementById('f-budget').value || '0');
+    if(!url){ alert('Enter a product URL.'); return; }
+    if(!(b >= 50)){ alert('Minimum deposit is $50.'); return; }
+    var cap = Math.floor(b/0.01);
+    document.getElementById('f-est').textContent =
+      'Submitted. Campaign queued with a hard cap of ' + fmt(cap) + ' verified views ($' + b.toFixed(2) + '). It will appear in Campaigns within a few minutes.';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>seedctl — the agent you run from a terminal</title>
+<style>
+  :root{
+    --bg: oklch(0.18 0.012 250);
+    --panel: oklch(0.21 0.014 250);
+    --line: oklch(0.30 0.016 250);
+    --fg: oklch(0.88 0.02 150);
+    --dim: oklch(0.62 0.02 250);
+    --green: oklch(0.82 0.18 145);
+    --amber: oklch(0.83 0.15 85);
+    --red: oklch(0.70 0.20 25);
+    --cyan: oklch(0.80 0.12 210);
+    --mag: oklch(0.75 0.16 320);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-size:13px;line-height:1.55;padding:24px;
+  }
+  a{color:var(--cyan)}
+  .wrap{max-width:980px;margin:0 auto}
+  header{border:1px solid var(--line);background:var(--panel);padding:14px 16px;margin-bottom:18px}
+  header h1{font-size:15px;font-weight:700;color:var(--green)}
+  header h1 span{color:var(--dim);font-weight:400}
+  header p{color:var(--dim);margin-top:4px;font-size:12px}
+  .tag{display:inline-block;border:1px solid var(--line);padding:1px 6px;border-radius:3px;color:var(--amber);font-size:11px;margin-top:8px}
+  .term{
+    border:1px solid var(--line);background:var(--panel);
+    border-radius:6px;margin-bottom:18px;overflow:hidden;
+  }
+  .bar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:oklch(0.24 0.014 250);border-bottom:1px solid var(--line);color:var(--dim);font-size:11px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .dot.r{background:var(--red)}.dot.y{background:var(--amber)}.dot.g{background:var(--green)}
+  .bar .ttl{margin-left:8px}
+  .body{padding:12px 14px;white-space:pre-wrap;word-break:break-word}
+  .p{color:var(--green)}            /* prompt */
+  .c{color:var(--fg)}               /* command */
+  .d{color:var(--dim)}              /* dim/log */
+  .ok{color:var(--green)}
+  .warn{color:var(--amber)}
+  .err{color:var(--red)}
+  .cy{color:var(--cyan)}
+  .mg{color:var(--mag)}
+  .blink{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+  /* TUI console */
+  .tui{display:grid;grid-template-columns:1fr 280px;gap:0}
+  .tui .main{padding:12px 14px;border-right:1px solid var(--line)}
+  .tui .side{padding:12px 14px}
+  .gauge{font-size:12px;margin:8px 0}
+  .meter{height:14px;border:1px solid var(--line);background:var(--bg);position:relative;margin-top:3px}
+  .meter > i{display:block;height:100%;background:var(--green)}
+  .meter.amber > i{background:var(--amber)}
+  .big{font-size:26px;color:var(--green);font-weight:700;letter-spacing:0.5px}
+  .kv{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:2px 0;font-size:12px}
+  .kv span:last-child{color:var(--cy)}
+  table.led{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+  table.led th,table.led td{text-align:left;padding:3px 8px;border-bottom:1px solid var(--line)}
+  table.led th{color:var(--dim);font-weight:400;border-bottom:1px solid var(--line)}
+  table.led td.n{text-align:right;color:var(--cy)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}.tui{grid-template-columns:1fr}.tui .main{border-right:none;border-bottom:1px solid var(--line)}}
+  footer{color:var(--dim);font-size:11px;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+  .note{color:var(--amber);font-size:11px;margin:-8px 0 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>seedctl <span>— the autonomous TikTok Shop seeding agent you run from a terminal</span></h1>
+    <p>No dashboard. No login wall. <span class="cy">campaign-as-code</span> + a single binary. <code>$ seedctl hire ./campaign.toml</code> and the ADK multi-agent does strategy → sourcing → AI briefs → publishing → measurement → reallocation. You pay <b>$0.01 per verified view</b>, streamed to stdout.</p>
+    <span class="tag">contrarian build · everyone ships React; we ship a CLI</span>
+  </header>
+
+  <p class="note">// Mockup — synthetic data, mock TikTok endpoints + metrics simulator. Built on ADK · MCP · A2A · Agent Engine · Gemini/Vertex AI.</p>
+
+  <!-- SCREEN 1: hire -->
+  <div class="term">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">— seedctl hire — bash</span></div>
+    <div class="body"><span class="p">indie@dtc-box</span>:<span class="cy">~/campaigns/glow-serum</span>$ <span class="c">cat campaign.toml</span>
+<span class="d"># --- campaign.toml — diff it, git commit it, hire it ---</span>
+<span class="cy">[campaign]</span>
+name        = <span class="ok">"glow-serum-launch-may"</span>
+product_url = <span class="ok">"tiktokshop://shop/glowlab/glow-serum"</span>
+budget_cap  = <span class="ok">"$2,500.00"</span>   <span class="d"># agent HARD-STOPS at cap</span>
+target_cpv  = <span class="ok">"$0.0100"</span>      <span class="d"># pay-per-verified-view</span>
+
+<span class="cy">[creators]</span>
+tier        = <span class="ok">["nano","micro"]</span>
+geos        = <span class="ok">["US","CA","UK"]</span>
+min_eng_rate= <span class="ok">0.045</span>
+
+<span class="cy">[compliance]</span>
+disclosure  = <span class="ok">"#ad #sponsored"</span>   <span class="d"># injected into EVERY brief — non-removable</span>
+guidelines  = <span class="ok">"tiktok-community-v2026"</span>
+
+<span class="p">indie@dtc-box</span>:<span class="cy">~/campaigns/glow-serum</span>$ <span class="c">seedctl hire ./campaign.toml</span>
+<span class="d">[seedctl 0.4.1] reading ./campaign.toml ............ </span><span class="ok">ok</span>
+<span class="d">[seedctl] deposit escrow (simulated) .............. </span><span class="ok">$2,500.00 locked</span>
+<span class="d">[adk] spawning sub-agents over A2A:</span>
+<span class="d">  ├─ </span><span class="mg">strategist</span><span class="d">    pid 2041  gemini-2.5-pro/vertex   </span><span class="ok">UP</span>
+<span class="d">  ├─ </span><span class="mg">sourcer</span><span class="d">       pid 2042  mcp:creator-graph        </span><span class="ok">UP</span>
+<span class="d">  ├─ </span><span class="mg">brief-writer</span><span class="d">  pid 2043  gemini-2.5-flash         </span><span class="ok">UP</span>
+<span class="d">  ├─ </span><span class="mg">publisher</span><span class="d">     pid 2044  mcp:mock-tiktok-shop     </span><span class="ok">UP</span>
+<span class="d">  ├─ </span><span class="mg">measurer</span><span class="d">      pid 2045  mcp:metrics-simulator    </span><span class="ok">UP</span>
+<span class="d">  └─ </span><span class="mg">reallocator</span><span class="d">   pid 2046  policy:kill-and-scale    </span><span class="ok">UP</span>
+<span class="d">[strategist] proposed plan: 38 creators · 3 content angles · 14-day flight</span>
+<span class="ok">✔ agent hired.</span> attach the console: <span class="cy">seedctl console</span>   ·  ledger: <span class="cy">tail -f ~/.seedctl/ledger.jsonl</span>
+<span class="p">indie@dtc-box</span>:<span class="cy">~/campaigns/glow-serum</span>$ <span class="c">seedctl console</span><span class="blink">▌</span></div>
+  </div>
+
+  <!-- SCREEN 2: TUI console -->
+  <div class="term">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">— seedctl console — live (curses TUI) — q to quit</span></div>
+    <div class="tui">
+      <div class="main"><span class="d">glow-serum-launch-may</span>  ·  day 6/14  ·  <span class="ok">RUNNING</span>  ·  <span class="d">refresh 5s</span>
+
+<span class="big">1,948,210</span> <span class="d">verified views</span>   <span class="cy">CPV $0.01007</span>
+
+<div class="gauge">spend vs cap  <b>$19,482.10</b> ... wait — <span class="d">(demo) $1,948.21</span> / $2,500.00
+<div class="meter amber"><i style="width:78%"></i></div></div>
+<div class="gauge">fraud filter  rejected 41,332 raw views (dedup / watch&lt;3s / source-anomaly)
+<div class="meter"><i style="width:21%"></i></div></div>
+
+<span class="d">── agent action log (A2A) ──────────────────────────────</span>
+<span class="d">14:02</span> <span class="mg">measurer</span>  creator @skincaresam → 312k verified · CPV $0.009 <span class="ok">▲</span>
+<span class="d">14:02</span> <span class="mg">reallocator</span> SCALE @skincaresam +$120 budget (beats target)
+<span class="d">13:58</span> <span class="mg">reallocator</span> <span class="err">KILL</span> @randomdude_42 — CPV $0.031 &gt; 3× target
+<span class="d">13:55</span> <span class="mg">brief-writer</span> drafted brief #29 — <span class="warn">#ad #sponsored</span> injected ✓
+<span class="d">13:51</span> <span class="mg">publisher</span> scheduled 4 posts → mock-tiktok-shop (slots 18:00–21:00)
+<span class="d">13:47</span> <span class="mg">sourcer</span>   added 6 nano creators (US, eng-rate ≥ 0.051)
+<span class="d">13:40</span> <span class="mg">strategist</span> angle B ("clinical proof") outperforming A by 2.3× — shift weight
+<span class="d">────────────────────────────────────────────────────────</span>
+<span class="d">type a command:</span> <span class="ok">&gt;</span> <span class="c">kill @randomdude_42</span><span class="blink">▌</span>
+</div>
+      <div class="side"><span class="d">─ campaign vitals ─</span>
+<div class="kv"><span>creators live</span><span>34</span></div>
+<div class="kv"><span>posts published</span><span>211</span></div>
+<div class="kv"><span>TikTok Shop clicks</span><span>22,907</span></div>
+<div class="kv"><span>attributed orders</span><span>1,184</span></div>
+<div class="kv"><span>attributed GMV</span><span>$41,772</span></div>
+<div class="kv"><span>ROAS (sim)</span><span>21.4×</span></div>
+<div class="kv"><span>setup→launch</span><span>7 min</span></div>
+
+<span class="d">─ sub-agents ─</span>
+<div class="kv"><span>strategist</span><span>ok</span></div>
+<div class="kv"><span>sourcer</span><span>ok</span></div>
+<div class="kv"><span>brief-writer</span><span>ok</span></div>
+<div class="kv"><span>publisher</span><span>ok</span></div>
+<div class="kv"><span>measurer</span><span>ok</span></div>
+<div class="kv"><span>reallocator</span><span class="warn">busy</span></div>
+
+<span class="d">─ keys ─</span>
+<span class="d">k</span> kill creator  <span class="d">s</span> scale
+<span class="d">b</span> view brief    <span class="d">l</span> ledger
+<span class="d">q</span> detach (agent keeps running)
+</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3+4: billing + agents -->
+  <div class="two">
+    <div class="term">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">— seedctl bill — bash</span></div>
+      <div class="body"><span class="p">indie@dtc-box</span>:<span class="cy">~</span>$ <span class="c">seedctl bill --campaign glow-serum-launch-may</span>
+<span class="d"># verified-view ledger · fraud-filtered · $0.0100/view</span>
+<table class="led">
+<tr><th>creator</th><th>raw</th><th>verified</th><th>$</th></tr>
+<tr><td>@skincaresam</td><td class="n">351,402</td><td class="n">312,118</td><td class="n">3,121.18</td></tr>
+<tr><td>@derm.with.dani</td><td class="n">208,990</td><td class="n">201,447</td><td class="n">2,014.47</td></tr>
+<tr><td>@budgetbeauty</td><td class="n">142,001</td><td class="n">133,902</td><td class="n">1,339.02</td></tr>
+<tr><td>@randomdude_42</td><td class="n">61,200</td><td class="n">19,880</td><td class="n">198.80</td></tr>
+<tr><td class="d">… 30 more</td><td class="n d">—</td><td class="n d">1,280,863</td><td class="n d">12,808.63</td></tr>
+</table>
+<span class="d">───────────────────────────────────────────</span>
+verified total .... <span class="ok">1,948,210 views</span>
+billed ............ <span class="ok">$19,482.10</span>  <span class="d">(demo cap-scaled: $1,948.21)</span>
+fraud rejected .... <span class="err">41,332 views  $0.00</span>
+remaining deposit . <span class="cy">$551.79</span>   <span class="warn">⚠ agent will hard-stop at $0.00</span>
+<span class="p">indie@dtc-box</span>:<span class="cy">~</span>$ <span class="c">seedctl bill --format=json | jq '.fraud'</span>
+<span class="d">{</span>
+<span class="d">  "dedup_rejected"</span>: 18204,
+<span class="d">  "watchtime_lt_3s"</span>: 15998,
+<span class="d">  "source_anomaly"</span>: 7130,
+<span class="d">  "attribution_fail"</span>: 0
+<span class="d">}</span><span class="blink">▌</span></div>
+    </div>
+
+    <div class="term">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">— seedctl agents — bash</span></div>
+      <div class="body"><span class="p">indie@dtc-box</span>:<span class="cy">~</span>$ <span class="c">seedctl agents --tools</span>
+<span class="d">A2A topology · ADK · deployed on Agent Engine</span>
+<span class="d">PID   AGENT          MODEL/POLICY        MCP TOOLS BOUND</span>
+2041  <span class="mg">strategist</span>     gemini-2.5-pro      <span class="cy">none</span>
+2042  <span class="mg">sourcer</span>        gemini-2.5-flash    <span class="cy">creator-graph, social-search</span>
+2043  <span class="mg">brief-writer</span>   gemini-2.5-flash    <span class="cy">disclosure-linter</span>
+2044  <span class="mg">publisher</span>      —                   <span class="cy">mock-tiktok-shop</span>
+2045  <span class="mg">measurer</span>       —                   <span class="cy">metrics-simulator</span>
+2046  <span class="mg">reallocator</span>    policy:kill-scale   <span class="cy">budget-cap-guard</span>
+
+<span class="p">indie@dtc-box</span>:<span class="cy">~</span>$ <span class="c">seedctl agents brief 29</span>
+<span class="d">── creator brief #29 → @derm.with.dani ──</span>
+hook:   "the 1 ingredient dermatologists won't shut up about"
+beats:  3 · 18–24s · clinical-proof angle (B)
+caption: "...results in 2 weeks. <span class="warn">#ad #sponsored</span>"  <span class="ok">← non-removable</span>
+shop:   pinned product link · TikTok Shop checkout
+guard:  <span class="d">disclosure-linter passed · community-guidelines v2026 passed</span>
+<span class="p">indie@dtc-box</span>:<span class="cy">~</span>$ <span class="c">seedctl pause   </span><span class="d"># stop spend instantly, keep state</span>
+<span class="warn">⏸ agent paused. $551.79 deposit preserved. resume: seedctl hire --resume</span><span class="blink">▌</span></div>
+    </div>
+  </div>
+
+  <footer>
+    seedctl · campaign-as-code · plain-text ledger at <code>~/.seedctl/ledger.jsonl</code> · the unfashionable bet: the operators who'd trust an autonomous agent with a live ad budget want a <b>diff</b>, a <b>pipe</b>, and a <b>kill switch</b> — not a dashboard. · P01 the-contrarian
+  </footer>
+
+</div>
+</body>
+</html>

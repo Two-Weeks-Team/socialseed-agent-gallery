@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SocialSeed.ing — Mission Control</title>
+<style>
+  :root{
+    --bg: oklch(0.18 0.02 250);
+    --panel: oklch(0.22 0.025 250);
+    --panel-2: oklch(0.26 0.03 250);
+    --line: oklch(0.32 0.03 250);
+    --text: oklch(0.93 0.01 250);
+    --muted: oklch(0.68 0.02 250);
+    --green: oklch(0.78 0.16 150);
+    --amber: oklch(0.82 0.15 85);
+    --red: oklch(0.68 0.2 25);
+    --blue: oklch(0.75 0.13 240);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.45;padding:18px;}
+  h1{font-size:16px;letter-spacing:.2px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:8px}
+  .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+  .top .sub{color:var(--muted);font-size:12px}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+  .pill.live{background:oklch(0.78 0.16 150 / .18);color:var(--green)}
+  .pill.cap{background:oklch(0.82 0.15 85 / .18);color:var(--amber)}
+  .grid{display:grid;gap:14px}
+  .cards{grid-template-columns:repeat(6,1fr)}
+  .cols{grid-template-columns:1.4fr 1fr}
+  .col2{grid-template-columns:1fr 1fr}
+  @media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.cols,.col2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .stat .label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+  .stat .v{font-size:22px;font-weight:700;margin-top:4px}
+  .stat .d{font-size:11px;margin-top:2px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .g{background:var(--green)} .a{background:var(--amber)} .r{background:var(--red)} .b{background:var(--blue)}
+  .ok{color:var(--green)} .warn{color:var(--amber)} .bad{color:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.6px}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .verdict{font-size:10px;padding:1px 5px;border-radius:4px;background:var(--panel-2)}
+  .feed-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .feed-item:last-child{border-bottom:none}
+  .feed-item .sev{font-weight:700;min-width:54px;font-size:11px}
+  .feed-item .body{flex:1}
+  .feed-item .meta{color:var(--muted);font-size:11px;margin-top:2px}
+  .btn{background:var(--panel-2);border:1px solid var(--line);color:var(--text);font-size:10px;padding:2px 7px;border-radius:5px;cursor:default}
+  .btn.kill{background:oklch(0.68 0.2 25 / .2);border-color:var(--red);color:var(--red);font-weight:700;font-size:12px;padding:6px 14px}
+  .btn.resume{background:oklch(0.78 0.16 150 / .15);border-color:var(--green);color:var(--green);font-size:12px;padding:6px 14px}
+  .bar{height:10px;border-radius:6px;background:var(--panel-2);overflow:hidden;margin-top:6px}
+  .bar > i{display:block;height:100%}
+  .runbook{display:flex;flex-direction:column;gap:6px}
+  .rb{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px}
+  .rb .h{display:flex;justify-content:space-between;font-weight:600}
+  .rb .play{color:var(--muted);font-size:11px;margin-top:3px}
+  .gauge{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+  .gauge .big{font-size:26px;font-weight:800}
+  footer{color:var(--muted);font-size:11px;margin-top:16px;border-top:1px solid var(--line);padding-top:8px}
+  .legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:6px}
+  section{margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <h1>SocialSeed.ing · <span style="color:var(--muted)">Mission Control</span></h1>
+    <div class="sub">Hire the agent — then run it like prod. Health board · spend ledger to the cent · paging alerts · runbooks.</div>
+  </div>
+  <div style="text-align:right">
+    <span class="pill live">● AGENT LIVE</span> <span class="pill cap">CAP 78%</span>
+    <div class="sub" style="margin-top:4px">Campaign: <b>SUMMER-DROP-07</b> · on-call: you · 03:11 elapsed</div>
+  </div>
+</div>
+
+<!-- HEALTH BOARD -->
+<section>
+  <h2>Campaign Health Board</h2>
+  <div class="grid cards">
+    <div class="card stat"><div class="label"><span class="dot g"></span>Verified Views</div><div class="v">412k</div><div class="d ok">+1,840 / min</div></div>
+    <div class="card stat"><div class="label"><span class="dot g"></span>Fraud-Filter Pass</div><div class="v">94.2%</div><div class="d ok">dedup·watch·source·attr OK</div></div>
+    <div class="card stat"><div class="label"><span class="dot a"></span>Budget Burn</div><div class="v">$3,912</div><div class="d warn">of $5,000 cap · trips ~03:48</div></div>
+    <div class="card stat"><div class="label"><span class="dot g"></span>Creator Pipeline</div><div class="v">28</div><div class="d">9 sourced · 12 briefed · 7 posted</div></div>
+    <div class="card stat"><div class="label"><span class="dot a"></span>Publish Queue</div><div class="v">3</div><div class="d warn">1 retry (mock TikTok 503)</div></div>
+    <div class="card stat"><div class="label"><span class="dot g"></span>A2A Latency</div><div class="v">280ms</div><div class="d ok">6/6 sub-agents healthy</div></div>
+  </div>
+  <div class="legend"><span><span class="dot g"></span>healthy</span><span><span class="dot a"></span>watch</span><span><span class="dot r"></span>paging</span><span>refresh 15s · synthetic data (metrics simulator + mock TikTok)</span></div>
+</section>
+
+<div class="grid cols">
+  <!-- LEDGER -->
+  <section class="card">
+    <h2>Verified-View Ledger · $0.01 / view · append-only</h2>
+    <table>
+      <tr><th>Time</th><th>Creator</th><th>Post</th><th class="num">Raw</th><th>Fraud verdict</th><th class="num">Billable</th><th class="num">Charged</th></tr>
+      <tr><td>03:09:50</td><td>@maya.thrift</td><td>#summerdrop fit</td><td class="num">22,410</td><td><span class="verdict ok">PASS</span></td><td class="num">21,002</td><td class="num">$210.02</td></tr>
+      <tr><td>03:07:12</td><td>@deals.with.ko</td><td>haul + link</td><td class="num">9,880</td><td><span class="verdict warn">PART · source-anomaly −18%</span></td><td class="num">8,102</td><td class="num">$81.02</td></tr>
+      <tr><td>03:04:33</td><td>@niko.builds</td><td>unbox 30s</td><td class="num">14,720</td><td><span class="verdict ok">PASS</span></td><td class="num">14,051</td><td class="num">$140.51</td></tr>
+      <tr><td>03:01:08</td><td>@bot.farm.lol</td><td>repost loop</td><td class="num">31,200</td><td><span class="verdict bad">REJECT · dedup + watch&lt;2s</span></td><td class="num">0</td><td class="num">$0.00</td></tr>
+      <tr><td>02:58:40</td><td>@cleo.style</td><td>OOTD pin</td><td class="num">18,330</td><td><span class="verdict ok">PASS</span></td><td class="num">17,940</td><td class="num">$179.40</td></tr>
+    </table>
+    <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12px">
+      <span class="muted">Billable to date: <b>391,200 views</b></span>
+      <span>Running total <b>$3,912.00</b> / <b>$5,000.00</b> deposit</span>
+    </div>
+    <div class="bar"><i style="width:78%;background:linear-gradient(90deg,var(--green),var(--amber))"></i></div>
+  </section>
+
+  <!-- ON-CALL FEED -->
+  <section class="card">
+    <h2>On-Call Feed</h2>
+    <div class="feed-item"><div class="sev bad">PAGE</div><div class="body">Fraud-filter spike on <b>@deals.with.ko</b> — source-anomaly 18% on last post. Auto-derated; review source mix.<div class="meta">03:07 · agent: Measure → rule SRC-ANOM-2 &nbsp; <span class="btn">ack</span> <span class="btn">snooze 30m</span> <span class="btn">escalate</span></div></div></div>
+    <div class="feed-item"><div class="sev warn">WARN</div><div class="body">Burn rate projects cap hit in ~37 min. Reallocate agent will throttle low-CPV creators automatically at 90%.<div class="meta">03:08 · agent: Reallocate &nbsp; <span class="btn">ack</span> <span class="btn">view plan</span></div></div></div>
+    <div class="feed-item"><div class="sev warn">WARN</div><div class="body">Publish failed — mock TikTok endpoint 503 for <b>@cleo.style</b> queued post. Retry 2/3 in 90s.<div class="meta">03:06 · agent: Publish &nbsp; <span class="btn">ack</span></div></div></div>
+    <div class="feed-item"><div class="sev ok">INFO</div><div class="body">Brief for <b>@niko.builds</b> regenerated — original was missing mandatory <b>#ad</b> disclosure; publish was blocked then released.<div class="meta">03:02 · agent: Brief → rule DISCLOSURE-1</div></div></div>
+    <div class="feed-item"><div class="sev ok">INFO</div><div class="body">3 new micro-creators sourced &amp; scored (eng-rate &gt; 4%, niche match). Added to pipeline.<div class="meta">02:55 · agent: Sourcing</div></div></div>
+  </section>
+</div>
+
+<div class="grid col2">
+  <!-- RUNBOOKS -->
+  <section class="card">
+    <h2>Agent Runbooks · sub-agent fleet</h2>
+    <div class="runbook">
+      <div class="rb"><div class="h"><span><span class="dot g"></span>Strategy</span><span class="muted">ok · last 02:41 · 100%</span></div><div class="play">Playbook: low GMV-per-view → re-segment audience, shift budget to Shop-link creators.</div></div>
+      <div class="rb"><div class="h"><span><span class="dot g"></span>Sourcing</span><span class="muted">ok · last 02:55 · 96%</span></div><div class="play">Playbook: pipeline &lt; 10 active → widen niche radius, lower min-followers, re-score.</div></div>
+      <div class="rb"><div class="h"><span><span class="dot g"></span>Brief</span><span class="muted">ok · last 03:02 · 98%</span></div><div class="play">Playbook: missing #ad / branded-content tag → block publish, regenerate, re-validate.</div></div>
+      <div class="rb"><div class="h"><span><span class="dot a"></span>Publish</span><span class="muted">watch · 1 retry · 91%</span></div><div class="play">Playbook: mock-TikTok 5xx → exp. backoff ×3, then hold post &amp; page on-call.</div></div>
+      <div class="rb"><div class="h"><span><span class="dot g"></span>Measure</span><span class="muted">ok · last 03:09 · 99%</span></div><div class="play">Playbook: source-anomaly &gt; 15% → derate views, flag creator, notify Reallocate.</div></div>
+      <div class="rb"><div class="h"><span><span class="dot g"></span>Reallocate</span><span class="muted">ok · last 03:08 · 100%</span></div><div class="play">Playbook: burn ≥ 90% cap → throttle bottom-quartile CPV creators; at 100% → halt.</div></div>
+    </div>
+  </section>
+
+  <!-- CIRCUIT BREAKER -->
+  <section class="card">
+    <h2>Budget Circuit Breaker</h2>
+    <div class="gauge"><span class="big warn">$3,912</span><span class="muted">/ $5,000 hard cap · 391,200 verified views</span></div>
+    <div class="bar"><i style="width:78%;background:linear-gradient(90deg,var(--green) 60%,var(--amber))"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px"><span>burn 1,840 views/min ≈ $18.40/min</span><span>projected cap-trip: ~03:48</span></div>
+
+    <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+      <span class="btn kill">⏸ PAUSE ALL AGENTS</span>
+      <span class="btn resume">▶ RESUME</span>
+      <span class="muted" style="font-size:11px">requires confirm + reason → written to audit log</span>
+    </div>
+
+    <h2 style="margin-top:14px">Audit log (last actions)</h2>
+    <table>
+      <tr><th>Time</th><th>Actor</th><th>Action</th></tr>
+      <tr><td>03:08</td><td>agent:Reallocate</td><td>throttled 4 creators (CPV &gt; $0.014)</td></tr>
+      <tr><td>03:02</td><td>agent:Brief</td><td>blocked publish — disclosure rule, regenerated</td></tr>
+      <tr><td>02:31</td><td>founder@brand</td><td>raised deposit $4,000 → $5,000</td></tr>
+      <tr><td>00:00</td><td>founder@brand</td><td>hired agent · cap $4,000 · campaign start</td></tr>
+    </table>
+  </section>
+</div>
+
+<footer>
+  SocialSeed.ing By Agent — ADK multi-agent · MCP tools · A2A · Agent Engine · Gemini on Vertex AI. Demo data is synthetic (mock TikTok endpoints + metrics simulator). Billing is $0.01 per <i>verified</i> view only; rejected/fraudulent views are never charged. Not paid-ads or legal advice.
+</footer>
+
+</body>
+</html>

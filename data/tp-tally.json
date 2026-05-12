@@ -1,0 +1,50 @@
+{
+  "panel": "TP",
+  "run_id": "r-20260512T105627",
+  "top5": ["P25", "P09", "P02", "P13", "P19"],
+  "scores": {
+    "P25": {
+      "tech_feasibility": 7,
+      "adk_multiagent_fit": 10,
+      "fraud_metering_soundness": 7,
+      "scalability": 6,
+      "security": 6,
+      "composite": 36
+    },
+    "P09": {
+      "tech_feasibility": 9,
+      "adk_multiagent_fit": 8,
+      "fraud_metering_soundness": 9,
+      "scalability": 7,
+      "security": 6,
+      "composite": 39
+    },
+    "P02": {
+      "tech_feasibility": 8,
+      "adk_multiagent_fit": 8,
+      "fraud_metering_soundness": 9,
+      "scalability": 7,
+      "security": 7,
+      "composite": 39
+    },
+    "P13": {
+      "tech_feasibility": 7,
+      "adk_multiagent_fit": 6,
+      "fraud_metering_soundness": 9,
+      "scalability": 6,
+      "security": 6,
+      "composite": 34
+    },
+    "P19": {
+      "tech_feasibility": 6,
+      "adk_multiagent_fit": 7,
+      "fraud_metering_soundness": 8,
+      "scalability": 9,
+      "security": 8,
+      "composite": 38
+    }
+  },
+  "winner": "P09",
+  "rationale": "From the technical/architecture lens, P09 (socialseed CLI, campaigns-as-code) wins on composite (tied 39 with P02, broken in P09's favor on feasibility + metering rigor). It is the cheapest surface to build credibly in a 4-day window (CLI client + streaming JSONL over an ADK backend, no design system to polish), and it makes the two hardest technical promises legible: the hard budget cap is enforced as a process that exits non-zero when the deposit is exhausted, and `socialseed bill --format csv` emits a per-view audit ledger carrying the fraud-filter verdict (watch_time, dedup_hash, source_score, attribution, pass/fail) on every billed view — exactly the artifact that proves $0.01/verified-view is sound rather than asserted. `socialseed campaign watch` streams the A2A message timeline (strategist -> sourcer -> briefer -> publisher -> measurer -> reallocator), so the ADK multi-agent topology is observable without inventing UI. P02 (ops-veteran Mission Control) is the co-strongest and the natural fallback: same metering rigor with a richer operational story (circuit breaker, per-sub-agent runbooks with bound MCP tools, paging feed) and slightly better security posture, but it carries more frontend build risk. P19 (SDK) is architecturally the most scalable/secure (server-enforced caps, per-campaign scoped tokens, A2A agent card + MCP manifest as the product) but it has the weakest demo wow and least *visible* agent topology — strong infra, thin showcase. P25 (chat + live A2A/MCP trace pane) has the best raw ADK/A2A/MCP fit of all 26 — the agent topology literally IS the UI — but the live-trace surface is the highest-variance build (latency, handoffs, tool errors must look real, not scripted) and chat-buried state weakens auditability of the ledger. P13 (data cockpit) has excellent metering visualization but the lowest agent-topology visibility of the finalists and risks reading as 'just another analytics tool'.",
+  "dissent": "Minority view (innovator + ai-native seat): P25 should win, not P09. The challenge is explicitly an ADK multi-agent + MCP + A2A + Agent Engine showcase; a CLI that streams JSONL is a thin proxy for that, whereas P25's split-pane live trace (Strategist -> Sourcing -> Content -> Publisher -> Analytics handoffs, expandable Gemini reasoning, MCP tool calls streaming, guardrail nodes firing red on hard-cap) is the only surface that demonstrates the mandated architecture as a first-class artifact. Picking the safe CLI optimizes for build-confidence at the cost of under-selling the exact thing the hackathon is judging."
+}

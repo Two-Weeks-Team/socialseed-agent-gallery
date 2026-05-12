@@ -1,0 +1,47 @@
+{
+  "_schema_version": "1.0.0",
+  "idea_summary": "Brands hire an autonomous agent that runs their TikTok and TikTok Shop social-seeding campaign end to end — strategy, creator sourcing, AI briefs, publishing, measurement, reallocation — and pay one cent per verified view [B2B]",
+  "target_persona": {
+    "profile": "Founder / growth lead at a small DTC brand selling on TikTok Shop, with no time or in-house team for influencer ops",
+    "primary_pain": "They know TikTok views drive sales but managing dozens of micro-creators, briefs, posting, measurement and budget reallocation is full-time work they can't afford",
+    "usage_frequency": "episodic — per product launch / promo, then continuous monitoring during a campaign"
+  },
+  "primary_surface": {
+    "platform": "web",
+    "sync_model": "eventual",
+    "offline_capable": false
+  },
+  "jobs_to_be_done": {
+    "functional": "Turn a product + a budget into a fully-run TikTok/TikTok Shop seeding campaign — strategy, creator sourcing, AI-assisted briefs/captions, scheduled publishing, view/GMV measurement, kill-and-scale reallocation, and an ROI report — without the brand doing any of it",
+    "emotional": "Confidence that growth spend maps to a real, verified outcome instead of vanity impressions; relief from influencer-ops busywork",
+    "social": "Look like a brand that 'gets' TikTok and runs creator marketing at scale, without admitting there's no marketing team behind it"
+  },
+  "must_have_constraints": [
+    {
+      "type": "platform",
+      "value": "Must be a multi-agent system built on Google's Agent Development Kit (ADK), use MCP to connect external tools, coordinate sub-agents via A2A, run Gemini via Vertex AI, and deploy on Agent Engine (Google for Startups AI Agents Challenge mandate)"
+    },
+    {
+      "type": "other",
+      "value": "No live TikTok / TikTok Shop API integration for the hackathon (approval-gated) — use mock endpoints + a metrics simulator seeded with realistic synthetic data; greenfield, no reuse of any production social-seeding system"
+    },
+    {
+      "type": "regulatory",
+      "value": "Never frame output as paid-ads strategy/legal advice; enforce TikTok Community Guidelines + mandatory #ad / branded-content disclosure in every creator brief; verified-view billing must have a fraud filter (dedup, watch-time threshold, source-anomaly, attribution)"
+    },
+    {
+      "type": "budget",
+      "value": "Hard per-campaign budget cap — the agent must stop spending when verified-views × $0.01 reaches the brand's deposit"
+    }
+  ],
+  "killer_feature": "Performance-priced autonomy: you don't manage a campaign, you HIRE the agent and pay exactly $0.01 per verified view it delivers — a fully autonomous, incentive-aligned social-seeding workforce rather than another dashboard",
+  "non_goals": [
+    "Fully synthetic auto-posted UGC at scale (MVP defaults to human creator hand-off; AI does briefs/captions/storyboards, not auto-published deepfake-style video)",
+    "Real creator payments / escrow rails (simulated for the hackathon)",
+    "Replacing the brand's existing storefront, CRM, or ad accounts",
+    "Platforms other than TikTok / TikTok Shop in the MVP"
+  ],
+  "monetization_model": "transaction_fee",
+  "success_metric": "Verified views delivered per dollar (actual CPV ≈ $0.01), clicks-through to TikTok Shop, GMV / orders attributed per campaign, and campaign setup-to-launch time collapsing from days (human team) to minutes (agent)",
+  "_filled_ratio": 1.0
+}

@@ -1,0 +1,52 @@
+{
+  "panel": "UP",
+  "run_id": "r-20260512T105627",
+  "top5": ["P05", "P24", "P14", "P11", "P02"],
+  "scores": {
+    "P05": {
+      "first_run_clarity": 9,
+      "trust_affordances": 9,
+      "visual_polish": 9,
+      "accessibility": 8,
+      "information_architecture": 9,
+      "composite": 44
+    },
+    "P24": {
+      "first_run_clarity": 8,
+      "trust_affordances": 10,
+      "visual_polish": 7,
+      "accessibility": 8,
+      "information_architecture": 8,
+      "composite": 41
+    },
+    "P14": {
+      "first_run_clarity": 9,
+      "trust_affordances": 8,
+      "visual_polish": 7,
+      "accessibility": 8,
+      "information_architecture": 8,
+      "composite": 40
+    },
+    "P11": {
+      "first_run_clarity": 8,
+      "trust_affordances": 7,
+      "visual_polish": 6,
+      "accessibility": 8,
+      "information_architecture": 8,
+      "composite": 37
+    },
+    "P02": {
+      "first_run_clarity": 6,
+      "trust_affordances": 8,
+      "visual_polish": 7,
+      "accessibility": 6,
+      "information_architecture": 7,
+      "composite": 34
+    }
+  },
+  "winner": "P05",
+  "rationale": "P05 ('SocialSeed.ing — Hire the Agent') is the most complete end-user artifact: a single coherent narrative from the 'Hire Mira' decision (product + budget dial + brand-voice chips) through an onboarding handshake, a calm plain-language activity console, a budget-burndown ring with a 4-stage fraud-filter receipt, and a celebratory campaign recap. First-run clarity is excellent — the value prop ('don't run a campaign, hire the agent that does'), the three locked vows (#ad disclosure, hard cap, fraud filter), and the pricing ('1¢ per verified view, nothing else') are visible above the fold and never buried. Trust affordances are concrete, not decorative: the agent works in the open, every $ draw is line-itemed, fraud checks are shown as pass receipts, and the auto-stop point is stated. IA is clean (Hire → live console → billing recap mirrors the actual lifecycle), brand voice is warm and consistent, and the layout has a real responsive breakpoint. It best resolves the core UX tension of this idea — full autonomy vs. the founder's need to feel in control — by making radical transparency the substitute for control knobs, while still naming the guardrails as hard, not optional.",
+  "dissent": "The accessibility/UX-rigor camp pushes P24 ('Approval Mode'): it is the only surface that opens by listing why you shouldn't trust the agent and answers each objection with a concrete human-in-the-loop control (per-step approval, persistent kill bar, 'show me the math' receipts, export-and-leave off-ramp) — arguably the more honest answer to the autonomy-vs-control tension, and it earns a 10 on trust affordances. It loses on visual polish and risks approval fatigue (re-introducing the 'full-time job' the agent was meant to remove), but a panelist could legitimately rank trust over polish and pick P24. The pedagogy advocate similarly argues P14's 'Why this?' explainers do more for a first-time founder's genuine comprehension than P05's calm-but-thin narrative; both were kept in the top-5 to register that minority view.",
+  "members_consulted": ["end-user", "designer", "accessibility-advocate", "information-architect", "mobile-ux", "content-designer", "usability-tester", "brand-voice", "visual-designer", "motion-designer"],
+  "notes": "Motion-designer flagged P18 ('Campaign Story', scroll-driven, pulsing CTA, rotate/dropin animations) as the most expressive but with real reduced-motion/perf accessibility risk and controls hidden behind narrative — not top-5 on a UX-completeness basis. Mobile-UX flagged that P05's two-column hero/console collapses cleanly at 880px but the dark P02/P16 consoles are desktop-ops-first; P07 (phone-native) is the better pure-mobile answer but its swipe-to-approve creator flow risks rubber-stamping. CLI/SDK/marketplace entries (P01, P09, P19, P20, P10) are out of scope for the stated non-technical DTC-founder persona on a web surface."
+}

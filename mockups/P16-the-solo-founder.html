@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing — Command Center</title>
+<style>
+  :root{
+    --bg: oklch(0.21 0.02 265);
+    --panel: oklch(0.26 0.02 265);
+    --panel-2: oklch(0.30 0.02 265);
+    --ink: oklch(0.96 0.01 265);
+    --muted: oklch(0.72 0.02 265);
+    --line: oklch(0.36 0.02 265);
+    --go: oklch(0.78 0.16 150);
+    --warn: oklch(0.82 0.16 75);
+    --stop: oklch(0.70 0.17 25);
+    --accent: oklch(0.74 0.14 320);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height:1.45; padding: 24px 16px 48px;
+  }
+  .wrap{max-width: 720px; margin: 0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+  .logo{width:28px;height:28px}
+  .you{font-size:13px;color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px;margin-bottom:14px}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .row > .card{flex:1;min-width:200px;margin-bottom:0}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:12px}
+
+  /* status hero */
+  .hero{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:oklch(0.30 0.06 150);color:var(--go)}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--go);box-shadow:0 0 0 0 var(--go);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 oklch(0.78 0.16 150 / .5)}70%{box-shadow:0 0 0 10px oklch(0.78 0.16 150 / 0)}100%{box-shadow:0 0 0 0 oklch(0.78 0.16 150 / 0)}}
+  .agent-name{font-size:15px;font-weight:600;margin-top:10px}
+  .agent-sub{font-size:13px;color:var(--muted)}
+  .btn{appearance:none;border:none;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn-stop{background:oklch(0.30 0.05 25);color:var(--stop)}
+  .btn-go{background:var(--go);color:oklch(0.20 0.04 150)}
+  .btn-ghost{background:var(--panel-2);color:var(--ink);border:1px solid var(--line)}
+  .btn-block{display:block;width:100%}
+  .btn-sm{padding:8px 14px;font-size:13px}
+
+  /* big numbers */
+  .big{font-size:38px;font-weight:700;letter-spacing:-.02em}
+  .big small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .kpi-label{font-size:13px;color:var(--muted);margin-bottom:4px}
+
+  /* burn-down */
+  .bar{height:12px;border-radius:999px;background:var(--panel-2);overflow:hidden;margin:10px 0 6px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--go))}
+  .bar-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+  /* bill */
+  .bill-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .bill-line:last-child{border-bottom:none}
+  .bill-line.total{font-weight:700;font-size:16px;border-top:2px solid var(--line);margin-top:4px;padding-top:12px}
+  .bill-line .neg{color:var(--go)}
+  .muted-s{color:var(--muted);font-size:12px}
+
+  /* activity */
+  .log{list-style:none;font-size:13.5px}
+  .log li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .log li:last-child{border-bottom:none}
+  .log time{color:var(--muted);min-width:64px;font-variant-numeric:tabular-nums;font-size:12px;padding-top:1px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--panel-2);color:var(--muted);margin-right:6px}
+  .tag.ad{background:oklch(0.32 0.08 75);color:var(--warn)}
+
+  /* settings */
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .toggle-row:last-child{border-bottom:none}
+  .sw{width:42px;height:24px;border-radius:999px;background:var(--panel-2);position:relative;flex:none}
+  .sw.on{background:var(--go)}
+  .sw::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--ink);top:3px;left:3px;transition:.15s}
+  .sw.on::after{left:21px;background:oklch(0.20 0.04 150)}
+  footer{text-align:center;font-size:12px;color:var(--muted);margin-top:24px}
+  .hint{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="oklch(0.30 0.02 265)"/>
+        <path d="M16 6 L20 13 L28 14 L22 19 L24 27 L16 23 L8 27 L10 19 L4 14 L12 13 Z" fill="oklch(0.74 0.14 320)"/>
+        <circle cx="16" cy="17" r="4" fill="oklch(0.78 0.16 150)"/>
+      </svg>
+      <span>SocialSeed.ing <span style="color:var(--muted);font-weight:500">/ By Agent</span></span>
+    </div>
+    <div class="you">solo account · you = admin</div>
+  </header>
+
+  <!-- HERO: status + off switch -->
+  <div class="card hero">
+    <div>
+      <span class="pill"><span class="dot"></span>Working — runs while you sleep</span>
+      <div class="agent-name">Agent #SS-4471 · campaign "Reef Glow Serum launch"</div>
+      <div class="agent-sub">Hired 6 days ago · last action 4 min ago · no input needed from you</div>
+    </div>
+    <button class="btn btn-stop">⏸ Pause agent</button>
+  </div>
+
+  <!-- AT A GLANCE -->
+  <div class="row">
+    <div class="card">
+      <div class="kpi-label">Verified views delivered</div>
+      <div class="big">1,284,910 <small>views</small></div>
+      <div class="muted-s">fraud filter excluded 38,402 views (not billed)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">TikTok Shop GMV attributed</div>
+      <div class="big">$21,640 <small>· 612 orders</small></div>
+      <div class="muted-s">effective CPV so far ≈ $0.0100</div>
+    </div>
+  </div>
+
+  <!-- DEPOSIT BURN-DOWN -->
+  <div class="card">
+    <h2>Deposit — hard cap, agent stops when it hits $0</h2>
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div class="big" style="font-size:30px">$7,150 <small>left of $20,000</small></div>
+      <button class="btn btn-go btn-sm">＋ Top up</button>
+    </div>
+    <div class="bar"><i style="width:64%"></i></div>
+    <div class="bar-meta"><span>$12,850 spent (1,284,910 views × $0.01)</span><span>64% used</span></div>
+    <div class="hint">Auto top-up: add $5,000 when balance drops below $1,000 — so it never stalls overnight. <strong style="color:var(--go)">ON</strong></div>
+  </div>
+
+  <!-- THE BILL -->
+  <div class="card">
+    <h2>The bill — this campaign</h2>
+    <div class="bill-line"><span>Verified views billed · 1,284,910 × $0.01</span><span>$12,849.10</span></div>
+    <div class="bill-line"><span>Fraud-filtered views (dedup / watch-time / source anomaly)</span><span class="neg">excluded</span></div>
+    <div class="bill-line"><span>Creator payouts, briefs, publishing, measurement</span><span>included — agent handles it</span></div>
+    <div class="bill-line"><span>Platform / team / tooling fees</span><span class="neg">$0.00 — no team</span></div>
+    <div class="bill-line total"><span>Charged to deposit so far</span><span>$12,849.10</span></div>
+    <div class="muted-s" style="margin-top:8px">You pay one cent per verified view. Nothing else. <a href="#" style="color:var(--accent)">Download receipt (PDF)</a></div>
+  </div>
+
+  <!-- ACTIVITY LOG (read-only, no approvals) -->
+  <div class="card">
+    <h2>What the agent did — append-only, no approvals needed</h2>
+    <ul class="log">
+      <li><time>09:42</time><span><span class="tag">REALLOCATE</span>Killed under-performing creator cluster B, moved $1,200/day to cluster D (+3.1× view rate).</span></li>
+      <li><time>07:15</time><span><span class="tag ad">#AD ENFORCED</span>Brief sent to 4 new micro-creators — disclosure & TikTok Community Guidelines baked in, non-negotiable.</span></li>
+      <li><time>02:30</time><span><span class="tag">PUBLISH</span>6 seeded videos went live overnight (scheduled by agent for AU/US prime windows).</span></li>
+      <li><time>Yest.</time><span><span class="tag">SOURCE</span>Booked 11 creators (12k–80k followers) matched to "clean beauty / reef-safe" niche.</span></li>
+      <li><time>Yest.</time><span><span class="tag">STRATEGY</span>Read product page, set launch arc: tease → demo → UGC stitch → Shop link push.</span></li>
+    </ul>
+    <div class="hint">This is a log, not a queue. Disagree with something? Hit Pause up top — otherwise it keeps going.</div>
+  </div>
+
+  <!-- HIRE / RE-HIRE (collapsed setup) -->
+  <div class="card">
+    <h2>Need another campaign? Hiring takes one screen</h2>
+    <div style="font-size:14px;color:var(--muted);margin-bottom:12px">Paste a product URL · set a monthly cap · type one line of vibe. The agent does strategy, sourcing, briefs, publishing, measurement and reallocation from there — live in minutes, not days.</div>
+    <button class="btn btn-go btn-block">＋ Hire an agent for a new product</button>
+  </div>
+
+  <!-- SETTINGS: notification minimalism -->
+  <div class="card">
+    <h2>Settings — minimal by design</h2>
+    <div class="toggle-row"><span>Weekly digest email (views, GMV, what changed)</span><span class="sw on"></span></div>
+    <div class="toggle-row"><span>Ping me ONLY if the agent runs out of budget</span><span class="sw on"></span></div>
+    <div class="toggle-row"><span>Notify on every creator booked / post published</span><span class="sw"></span></div>
+    <div class="toggle-row"><span>Require my approval before publishing</span><span class="sw"></span></div>
+    <div class="hint">Defaults assume you're busy. Two emails max. No Slack, no daily standup, no dashboard you have to check.</div>
+  </div>
+
+  <footer>
+    SocialSeed.ing By Agent · ADK multi-agent crew on Vertex AI · mock TikTok + metrics simulator (hackathon) · synthetic data · billing = $0.01 / verified view, fraud-filtered, hard-capped
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing By Agent — Mobile</title>
+<style>
+  :root{
+    --bg: oklch(0.16 0.02 280);
+    --ink: oklch(0.97 0.01 280);
+    --muted: oklch(0.72 0.02 280);
+    --card: oklch(0.22 0.03 280);
+    --card2: oklch(0.27 0.04 280);
+    --accent: oklch(0.74 0.18 16);
+    --accent2: oklch(0.78 0.15 200);
+    --ok: oklch(0.80 0.15 150);
+    --warn: oklch(0.82 0.16 75);
+    --line: oklch(0.34 0.03 280);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:system-ui,-apple-system,sans-serif;background:oklch(0.10 0.01 280);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:var(--ink)}
+  .phone{width:390px;height:844px;background:var(--bg);border-radius:46px;border:11px solid oklch(0.05 0 0);box-shadow:0 30px 80px rgba(0,0,0,.55);position:relative;overflow:hidden}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:148px;height:30px;background:oklch(0.05 0 0);border-radius:0 0 18px 18px;z-index:60}
+  .status{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600;z-index:55}
+  .status .r{display:flex;gap:5px;align-items:center}
+  .screen{position:absolute;inset:46px 0 84px 0;overflow-y:auto;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .pull{text-align:center;font-size:11px;color:var(--muted);padding:6px 0 2px}
+  .hd{padding:6px 18px 12px}
+  .hd h1{font-size:21px;letter-spacing:-.4px}
+  .hd h1 .dot{color:var(--accent)}
+  .hd p{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .pill{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:11px;color:var(--muted);margin:0 18px 10px}
+  .pill b{color:var(--ok)}
+  /* live feed */
+  .feed{padding:0 14px 10px;display:flex;flex-direction:column;gap:9px}
+  .ev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start}
+  .ev .ic{width:34px;height:34px;border-radius:11px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .ev .ic.s{background:oklch(0.30 0.06 200)}
+  .ev .ic.b{background:oklch(0.30 0.05 280)}
+  .ev .ic.p{background:oklch(0.30 0.07 16)}
+  .ev .ic.v{background:oklch(0.30 0.07 150)}
+  .ev .tx{flex:1;min-width:0}
+  .ev .tx b{font-size:13px}
+  .ev .tx span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .ev .t{font-size:10px;color:var(--muted);white-space:nowrap;margin-top:2px}
+  .ev .tag{display:inline-block;font-size:9.5px;background:var(--card2);border-radius:6px;padding:1px 6px;margin-top:5px;color:var(--accent2)}
+  .ev .tag.ad{color:var(--warn)}
+  /* swipe creator card */
+  .swipe-wrap{padding:6px 14px 12px}
+  .swipe-wrap h2{font-size:13px;color:var(--muted);margin:4px 4px 8px;font-weight:600}
+  .ccard{position:relative;border-radius:20px;overflow:hidden;height:228px;background:linear-gradient(160deg,oklch(0.32 0.09 16),oklch(0.26 0.07 320));border:1px solid var(--line)}
+  .ccard .grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,oklch(0.10 0.02 280 / .92))}
+  .ccard .av{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;background:oklch(0.85 0.10 16);display:flex;align-items:center;justify-content:center;font-weight:700;color:oklch(0.20 0 0);font-size:17px}
+  .ccard .meta{position:absolute;bottom:12px;left:14px;right:14px}
+  .ccard .meta b{font-size:16px}
+  .ccard .meta .row{display:flex;gap:12px;font-size:11px;color:var(--ink);margin-top:5px;opacity:.92}
+  .ccard .why{position:absolute;top:14px;right:14px;background:oklch(0.15 0.02 280 / .8);backdrop-filter:blur(4px);border-radius:10px;padding:6px 8px;font-size:10px;max-width:140px;color:var(--ink);line-height:1.3}
+  .swipe-ctrls{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+  .sbtn{flex:1;border:none;border-radius:14px;padding:13px;font-size:13px;font-weight:700;color:var(--ink)}
+  .sbtn.skip{background:var(--card2)}
+  .sbtn.ok{background:var(--ok);color:oklch(0.18 0 0)}
+  .swipe-hint{text-align:center;font-size:10.5px;color:var(--muted);margin-top:7px}
+  /* billing card */
+  .bill{margin:8px 14px 16px;background:linear-gradient(155deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:15px}
+  .bill .top{display:flex;justify-content:space-between;align-items:baseline}
+  .bill .top b{font-size:12px;color:var(--muted);font-weight:600}
+  .bill .big{font-size:30px;letter-spacing:-1px;margin-top:6px}
+  .bill .big small{font-size:13px;color:var(--muted)}
+  .bar{height:9px;border-radius:99px;background:oklch(0.32 0.03 280);margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;width:80%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  .bill .sub{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}
+  .bill .fraud{font-size:11px;color:var(--muted);margin-top:9px;display:flex;align-items:center;gap:6px}
+  .bill .fraud b{color:var(--ink)}
+  .bill .add{margin-top:13px;width:100%;border:none;background:var(--accent);color:oklch(0.18 0 0);font-weight:700;padding:13px;border-radius:14px;font-size:14px}
+  /* push alert */
+  .push{position:absolute;top:54px;left:12px;right:12px;background:oklch(0.20 0.02 280 / .96);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:12px 13px;display:flex;gap:10px;z-index:70;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .push .pi{width:30px;height:30px;border-radius:9px;background:var(--warn);display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 30px}
+  .push .pt b{font-size:12.5px;display:block}
+  .push .pt span{font-size:11px;color:var(--muted);display:block;margin-top:2px;line-height:1.35}
+  .push .pt .acts{margin-top:7px;display:flex;gap:8px}
+  .push .pt .acts button{border:none;border-radius:9px;padding:6px 11px;font-size:11px;font-weight:700}
+  .push .pt .acts .a1{background:var(--accent2);color:oklch(0.16 0 0)}
+  .push .pt .acts .a2{background:var(--card2);color:var(--ink)}
+  /* bottom sheet */
+  .scrim{position:absolute;inset:0;background:oklch(0 0 0 / .55);z-index:80}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:26px 26px 0 0;padding:10px 18px 22px;z-index:81;border-top:1px solid var(--line)}
+  .grab{width:38px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 14px}
+  .sheet h3{font-size:18px;letter-spacing:-.3px}
+  .sheet .lbl{font-size:11.5px;color:var(--muted);margin:14px 0 7px;text-transform:uppercase;letter-spacing:.5px}
+  .prodsel{display:flex;gap:8px}
+  .prod{flex:1;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px;font-size:12px;text-align:center}
+  .prod.on{border-color:var(--accent);background:oklch(0.26 0.05 16)}
+  .prod small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+  .slider{position:relative;height:38px;margin-top:4px}
+  .track{position:absolute;top:16px;left:0;right:0;height:6px;border-radius:99px;background:var(--card2)}
+  .fill{position:absolute;top:16px;left:0;width:62%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  .knob{position:absolute;top:6px;left:62%;width:26px;height:26px;border-radius:50%;background:var(--ink);transform:translateX(-50%);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+  .budrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+  .budrow .amt{font-size:26px;letter-spacing:-.5px}
+  .budrow .est{font-size:12px;color:var(--ok)}
+  .toggle{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:14px}
+  .toggle b{font-size:13px}.toggle span{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+  .tg{width:46px;height:27px;border-radius:99px;background:var(--ok);position:relative;flex:0 0 46px}
+  .tg i{position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#fff}
+  .disclose{font-size:10.5px;color:var(--muted);margin-top:12px;line-height:1.4}
+  .hire{margin-top:14px;width:100%;border:none;background:var(--accent);color:oklch(0.16 0 0);font-weight:800;font-size:16px;padding:16px;border-radius:16px}
+  /* bottom nav */
+  .nav{position:absolute;left:0;right:0;bottom:0;height:84px;background:oklch(0.13 0.01 280 / .96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;align-items:flex-start;padding-top:9px;z-index:50}
+  .nav a{flex:1;text-align:center;font-size:10px;color:var(--muted);text-decoration:none}
+  .nav a .gi{display:block;font-size:19px;margin-bottom:3px}
+  .nav a.on{color:var(--accent)}
+  .nav .fab{flex:0 0 auto;margin:-26px 6px 0;width:58px;height:58px;border-radius:50%;background:var(--accent);color:oklch(0.16 0 0);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:300;box-shadow:0 8px 22px oklch(0.74 0.18 16 / .5);border:4px solid var(--bg)}
+  .home-ind{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:99px;background:oklch(0.7 0 0 / .5);z-index:90}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="status"><span>9:41</span><span class="r">5G &nbsp; 100%</span></div>
+
+  <!-- live push alert -->
+  <div class="push">
+    <div class="pi">!</div>
+    <div class="pt">
+      <b>Budget alert · GlowDrop campaign</b>
+      <span>You've used 80% of your $500 deposit — 39,800 verified views delivered. The agent will stop at the cap.</span>
+      <div class="acts"><button class="a1">Add $250</button><button class="a2">Let it stop</button></div>
+    </div>
+  </div>
+
+  <div class="screen">
+    <div class="pull">↓ pull to refresh — agent last acted 12s ago</div>
+    <div class="hd">
+      <h1>SocialSeed<span class="dot">.ing</span></h1>
+      <p>Your TikTok seeding agent · GlowDrop launch</p>
+    </div>
+    <div class="pill">● running · <b>$0.0103 CPV</b> · 39,800 verified views · 1,420 Shop clicks</div>
+
+    <!-- live campaign feed -->
+    <div class="feed">
+      <div class="ev"><div class="ic v">▲</div><div class="tx"><b>+2,300 verified views</b><span>@mina.skincare reel passed fraud filter (watch-time + dedup + source check).</span><span class="tag">+$23.00 billed</span></div><div class="t">12s</div></div>
+      <div class="ev"><div class="ic p">▶</div><div class="tx"><b>Post is live</b><span>@dewy.dani published the GlowDrop "3-step glass skin" video on TikTok.</span><span class="tag ad">#ad disclosure verified</span></div><div class="t">4m</div></div>
+      <div class="ev"><div class="ic b">✎</div><div class="tx"><b>Brief sent to 2 creators</b><span>AI brief: hook, shot list, caption, mandatory #ad + branded-content tag. Awaiting their hand-off post.</span></div><div class="t">19m</div></div>
+      <div class="ev"><div class="ic s">＋</div><div class="tx"><b>3 micro-creators sourced</b><span>Agent picked beauty creators 8k–60k followers, &gt;6% engagement, audience skews US 18–34.</span></div><div class="t">52m</div></div>
+      <div class="ev"><div class="ic v">▲</div><div class="tx"><b>+5,100 verified views</b><span>2 posts trending — agent reallocated $40 from a low-CPV creator to scale them.</span><span class="tag">kill &amp; scale</span></div><div class="t">1h</div></div>
+    </div>
+
+    <!-- swipeable creator card -->
+    <div class="swipe-wrap">
+      <h2>1 creator needs your tap</h2>
+      <div class="ccard">
+        <div class="grad"></div>
+        <div class="av">J</div>
+        <div class="why">Why: 9.1% engagement, audience 71% US 18–34, posts 4×/wk, low #ad fatigue.</div>
+        <div class="meta">
+          <b>@jules.glow · 42.6k</b>
+          <div class="row"><span>9.1% eng</span><span>~14k views/post</span><span>$0.009 est CPV</span></div>
+        </div>
+      </div>
+      <div class="swipe-ctrls">
+        <button class="sbtn skip">✕ Skip</button>
+        <button class="sbtn ok">✓ Approve — agent handles the rest</button>
+      </div>
+      <div class="swipe-hint">swipe left to skip · right to approve · undo any time</div>
+    </div>
+
+    <!-- billing card -->
+    <div class="bill">
+      <div class="top"><b>BILLING · pay $0.01 / verified view</b><b style="color:var(--ok)">on track</b></div>
+      <div class="big">$398.00 <small>/ $500.00 deposit</small></div>
+      <div class="bar"><i></i></div>
+      <div class="sub"><span>39,800 verified views</span><span>budget cap stops the agent</span></div>
+      <div class="fraud">🛡 <b>2,140 views</b> removed by fraud filter (not billed)</div>
+      <button class="add">＋ Add deposit</button>
+    </div>
+  </div>
+
+  <!-- bottom sheet: hire -->
+  <div class="scrim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <h3>Hire the agent</h3>
+    <div class="lbl">Product to seed</div>
+    <div class="prodsel">
+      <div class="prod on">GlowDrop Serum<small>TikTok Shop linked</small></div>
+      <div class="prod">Lip Mask 02<small>tap to pick</small></div>
+    </div>
+    <div class="lbl">Campaign budget (= max verified views)</div>
+    <div class="slider"><div class="track"></div><div class="fill"></div><div class="knob"></div></div>
+    <div class="budrow"><span class="amt">$500</span><span class="est">≈ 50,000 verified views @ $0.01</span></div>
+    <div class="toggle"><div><b>Drive to TikTok Shop</b><span>Agent adds product links + tracks GMV</span></div><div class="tg"><i></i></div></div>
+    <p class="disclose">By hiring, the agent runs strategy → creator sourcing → AI briefs → publishing → measurement → reallocation autonomously. Every brief enforces #ad / branded-content disclosure. Spending stops the moment verified views × $0.01 hits your deposit. Not paid-ads or legal advice.</p>
+    <button class="hire">Hire the agent — $500 deposit</button>
+  </div>
+
+  <!-- bottom nav -->
+  <div class="nav">
+    <a class="on"><span class="gi">▦</span>Feed</a>
+    <a><span class="gi">⇆</span>Creators</a>
+    <div class="fab">+</div>
+    <a><span class="gi">▤</span>Billing</a>
+    <a><span class="gi">▣</span>Report</a>
+  </div>
+  <div class="home-ind"></div>
+</div>
+</body>
+</html>

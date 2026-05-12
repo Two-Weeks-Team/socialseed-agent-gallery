@@ -1,0 +1,592 @@
+[
+  {
+    "advocate_id": "P01",
+    "advocate": "the-contrarian",
+    "product_name": "seedctl — the agent you run from a terminal",
+    "target_persona": "Technical solo founder / indie DTC operator who already lives in a terminal (deploys with a Makefile, configures with .toml/.env) and distrusts another login-walled SaaS dashboard for something as mission-critical as ad spend",
+    "primary_surface": "Terminal — a `seedctl` CLI + curses-style TUI console; campaigns are plain-text `campaign.toml` files under version control, the agent streams structured logs to stdout, billing is a `seedctl bill` report you can pipe to `jq`",
+    "one_line_pitch": "Everyone ships a TikTok-growth dashboard; we ship a single binary — `seedctl hire ./campaign.toml` — and the autonomous ADK agent runs your TikTok Shop seeding from your shell, billing exactly $0.01 per verified view to stdout.",
+    "killer_feature": "Campaign-as-code: your whole seeding strategy is a diffable `campaign.toml` (budget cap, target CPV, creator filters, #ad policy) — `git commit` it, `seedctl hire` it, and the agent's every reallocation decision lands as an append-only line in `~/.seedctl/ledger.jsonl` you can audit, grep, and replay. No black-box dashboard between you and your money.",
+    "key_screens": [
+      "$ seedctl hire ./campaign.toml — boot output: ADK sub-agents (strategy/sourcing/briefs/publish/measure/reallocate) coming online over A2A",
+      "campaign.toml — the editable plain-text campaign spec (budget_cap, target_cpv, creator filters, mandatory #ad disclosure block)",
+      "seedctl console — curses TUI: live verified-view counter, spend-vs-cap gauge, agent action log, fraud-filter rejects ticker",
+      "seedctl bill --format=table — the $0.01/verified-view ledger, fraud-filtered, with `| jq` JSON output shown alongside",
+      "seedctl agents — A2A sub-agent status board (PID, last decision, MCP tools bound: mock-tiktok, metrics-sim)",
+      "seedctl kill <creator_id> / seedctl scale — manual override of the reallocation agent from the prompt"
+    ],
+    "differentiator": "Every other advocate will mock a polished web app; the contrarian take is that the people who'd actually trust an autonomous agent with a live budget are terminal-native operators who want campaign-as-code, plain-text auditability, Unix-pipeable billing, and zero vendor dashboard lock-in. Same ADK/MCP/A2A/Gemini guts — radically unfashionable surface.",
+    "risks": [
+      "Narrows TAM hard — non-technical DTC founders (the spec's stated persona) are excluded unless a web wrapper ships later",
+      "A TUI demo is harder to make 'wow' for hackathon judges than a glossy dashboard",
+      "Plain-text ledger + local config raises questions about multi-seat / team access and secret handling"
+    ]
+  },
+  {
+    "advocate_id": "P02",
+    "advocate": "the-ops-veteran",
+    "product_name": "SocialSeed.ing — Mission Control",
+    "target_persona": "The DTC founder who is now the de-facto on-call operator for an autonomous agent spending real money on their behalf — wants a status board, alerts, and an audit trail before they trust it overnight",
+    "primary_surface": "An ops console: campaign health board (uptime/latency-style cards), the $0.01/verified-view ledger, an on-call alert feed, and per-agent runbooks — the screen you keep open during a launch",
+    "one_line_pitch": "Hire the agent, but watch it like a SRE watches prod: live health board, spend ledger to the cent, paging alerts, and a runbook for every failure mode.",
+    "killer_feature": "The Verified-View Ledger + Budget Circuit Breaker: every cent is line-itemed to a creator/post with its fraud-filter verdict, a burn-rate gauge projects when the cap trips, and a one-click 'PAUSE ALL' kill switch with an audit log of who/what/when.",
+    "key_screens": [
+      "Campaign Health Board — grid of status cards: Verified Views (rate/min), Fraud-Filter Pass %, Budget Burn vs Cap, Creator Pipeline Stage, Publish Queue depth, Sub-agent A2A latency — green/amber/red like an uptime board",
+      "Verified-View Ledger — append-only table: timestamp, creator, post, raw views, dedup/watch-time/source-anomaly/attribution verdicts, billable views, $ charged, running total vs deposit",
+      "On-Call Feed — paging-style alert stream: 'Fraud spike on @creator', 'Burn rate → cap in 3h', 'Publish failed (mock TikTok 503) — retry 2/3', each with ack / snooze / escalate",
+      "Agent Runbooks — one card per sub-agent (Strategy, Sourcing, Brief, Publish, Measure, Reallocate): last run, success rate, owned MCP tools, and the documented failure-mode playbook (e.g. 'Brief missing #ad disclosure → block publish, regenerate')",
+      "Budget Circuit Breaker — burn-rate gauge, projected trip time, hard-cap deposit bar, and the big PAUSE ALL / RESUME control with confirmation + reason log"
+    ],
+    "differentiator": "Every other advocate sells the magic of hiring the agent; I sell the day-2 reality — you are now operating an autonomous spender, so the product surface is a health board, a to-the-cent ledger, alerts, and runbooks, not a glossy 'set it and forget it' pitch.",
+    "risks": [
+      "Ops-console framing can feel heavy for a time-poor solo founder — risk of recreating the very 'full-time job' the agent was meant to remove; must default to quiet-unless-paging",
+      "Demo runs on the metrics simulator + mock TikTok endpoints, so health cards and fraud verdicts are synthetic — credibility of the 'audit trail' is only as good as the seeded data",
+      "A visible PAUSE ALL kill switch invites premature manual intervention, undercutting the autonomy thesis if alert thresholds are noisy"
+    ]
+  },
+  {
+    "advocate_id": "P03",
+    "advocate": "the-speed-obsessed",
+    "product_name": "SocialSeed.ing By Agent — Hire-in-60s",
+    "target_persona": "Solo DTC founder on TikTok Shop who wants a campaign running before lunch, not a vendor call",
+    "primary_surface": "Single-page web app: paste product URL + drag a budget slider → 'Hire' button → live campaign console + real-time $0.01/verified-view meter, all on one screen, no signup wall before launch",
+    "one_line_pitch": "Paste a product link, set a budget, hit Hire — your autonomous TikTok seeding agent is sourcing creators and posting briefs within 60 seconds, and you only pay a cent per verified view.",
+    "killer_feature": "60-second Hire flow: zero onboarding screens — product URL + budget cap is the entire setup; the ADK agent swarm boots, drafts strategy, and starts creator outreach while you watch the meter tick",
+    "key_screens": [
+      "Hero one-liner + single input (product URL) + budget slider + giant 'Hire the Agent' CTA — no nav, no pricing page",
+      "60-second boot sequence: live log of sub-agents waking up (Strategy → Creator Sourcing → Brief Writer → Publisher) with #ad disclosure auto-stamped",
+      "Live campaign console: verified-views counter, spend-vs-cap bar, creators in-flight, GMV-to-date — single viewport",
+      "Instant billing readout: $0.01 × verified views = spend, fraud-filtered count vs raw count, hard-cap auto-stop status",
+      "One-tap 'Top up budget' / 'Pause agent' controls inline on the console"
+    ],
+    "differentiator": "Every other take builds a dashboard you configure; this one collapses setup to a URL + a slider and gets a campaign live in under a minute — speed-to-launch is the product. No projects, no workspaces, no creator marketplace browsing.",
+    "risks": [
+      "60-second 'live' is partly theater over async work — real creator hand-off takes longer; must be honest the agent is *working*, not done",
+      "No-signup-before-launch is great for demo speed but needs a deposit/auth gate before real spend — friction returns at the money step",
+      "One-screen density risks hiding the fraud-filter / compliance detail that's legally mandatory"
+    ]
+  },
+  {
+    "advocate_id": "P04",
+    "advocate": "the-cost-conscious",
+    "product_name": "PennyLedger — the $0/mo seeding agent",
+    "target_persona": "Bootstrapped solo DTC founder on TikTok Shop who runs the whole business from a laptop, has ~$300–$2k of growth budget per launch, and refuses to add another paid SaaS line item",
+    "primary_surface": "A single static web dashboard (SQLite + Cloudflare Workers free tier, served as a static-first HTML app) that shows unit economics: deposit in, verified views out, exact cents spent, fraud-rejected views, and remaining budget — 'every cent of your budget, tracked.'",
+    "one_line_pitch": "Hire an autonomous TikTok-seeding agent that costs you nothing to run — you only ever pay $0.01 per verified view, and a transparent ledger proves where every cent went.",
+    "killer_feature": "Cent-level live ledger with a hard budget cap: the ADK agent debits your deposit one verified view at a time, shows fraud-rejected views as $0 (you never pay for them), and auto-halts at exactly your deposit — no overage, no surprise invoice, no monthly fee.",
+    "key_screens": [
+      "Deposit & cap screen — enter budget (e.g. $500 = 50,000 verified views), pick product from TikTok Shop mock; one number, no plan tiers",
+      "Live ledger — append-only table: timestamp, creator, raw views, verified views, fraud-rejected (shown $0), running spend, remaining cents, projected exhaustion date",
+      "Cost-per-outcome panel — actual CPV vs target $0.01, cost per TikTok Shop click, cost per attributed order; big numbers, low-fi",
+      "Agent activity log — A2A sub-agent events (strategy → sourcing → brief → publish → measure → reallocate) as plain text lines, each tagged with infra cost ($0.00 on free tier)",
+      "Campaign close report — one-page export (static HTML, no PDF service): total verified views, GMV attributed, leftover deposit auto-refunded, screenshot-ready"
+    ],
+    "differentiator": "Everyone else sells a polished campaign cockpit; this is a bare wireframe whose entire reason to exist is proving the unit economics — $0/mo to operate, $0.01/view pay-as-you-go, fraud views cost you literally nothing, and the ledger is append-only so the brand can audit the agent like a bank statement.",
+    "risks": [
+      "Free-tier infra (Workers/SQLite-on-edge) may not hold real campaign event volume; fine for hackathon synthetic data, needs a paid step later",
+      "Aggressively minimal UI may read as 'unfinished' to brands expecting a slick TikTok-flavored product",
+      "Cent-level real-time ledgering of agent spend is non-trivial to keep consistent under eventual-sync; reconciliation bugs would undermine the whole trust pitch"
+    ]
+  },
+  {
+    "advocate_id": "P05",
+    "advocate": "the-design-forward",
+    "product_name": "SocialSeed.ing By Agent",
+    "target_persona": "Solo founder of a small DTC brand on TikTok Shop who has zero hours for influencer ops and wants the feeling of a marketing team without the headcount",
+    "primary_surface": "A web 'Hire the Agent' flow — a warm, confidence-building hire screen that transitions into a calm live campaign console and a celebratory verified-view billing report",
+    "one_line_pitch": "You don't open a dashboard — you hire a teammate. Set a budget, meet your agent, and watch verified views roll in at exactly one cent each.",
+    "killer_feature": "The 'Hire' moment: a single elegant decision (product + budget + tone) replaces weeks of creator-ops setup, and from then on the agent works in the open with a console that feels like watching a great hire do great work.",
+    "key_screens": [
+      "Hire the Agent — hero: product card + budget dial + brand-voice chips, one big 'Hire Mira' button, animated empty state showing what the first 48h will look like",
+      "Onboarding handshake — the agent introduces its sub-team (Strategy, Sourcing, Briefs, Publishing, Measurement) and the rules it will never break (#ad disclosure, fraud filter, hard budget cap)",
+      "Live campaign console — calm timeline of agent actions, a 'budget burndown' ring (verified views x $0.01 vs deposit), creators going live, kill-and-scale moves explained in plain language",
+      "Verified view detail — tap any view batch to see the fraud filter pass (dedup / watch-time / source / attribution) so the spend feels earned",
+      "Billing report — a delightful end-of-campaign recap: CPV achieved, GMV attributed, setup-to-launch time, one-tap re-hire for the next launch"
+    ],
+    "differentiator": "Every other take builds a control panel; I build a relationship. The interface treats the agent as a trustworthy hire — emotional confidence and radical transparency over knobs and tables.",
+    "risks": [
+      "Anthropomorphizing the agent could overpromise — needs honest copy that it's software with guardrails, not a person",
+      "A calm, narrative console may hide detail power users want; needs a progressive-disclosure 'show the work' layer",
+      "Hire-flow polish must not obscure the legal must-haves (#ad, budget cap) — those have to be visible, not buried in onboarding"
+    ]
+  },
+  {
+    "advocate_id": "P06",
+    "advocate": "the-spreadsheet-jockey",
+    "product_name": "SocialSeed.ing By Agent — Campaign Workbench",
+    "target_persona": "Hands-on growth lead / founder-operator at a small TikTok Shop DTC brand who lives in spreadsheets and wants every creator, post, view, and dollar in one sortable grid — not a glossy dashboard",
+    "primary_surface": "A dense, Excel-grade web workbench: a Creator Roster grid, a per-Post Metrics grid with sortable/filterable columns, and a Budget-Burn ledger — all rows, columns, filters, frozen headers, keyboard nav",
+    "one_line_pitch": "Replace your campaign spreadsheet: the agent fills the rows, you sort, filter, and watch $0.01/verified-view burn down to your cap in real time.",
+    "killer_feature": "A live per-post metrics grid where every column (verified views, fraud-rejected views, watch-time %, CTR→Shop, GMV, CPV, $ spent) is sortable and filterable, and a Budget-Burn ledger row that hard-stops the agent when verified-views × $0.01 hits the deposit",
+    "key_screens": [
+      "Creator Roster grid — every sourced micro-creator as a row: handle, niche, followers, avg views, fit score, A2A status (sourcing→briefed→posted→measured), #ad-compliance flag, $ allocated",
+      "Post Metrics grid — one row per published post: creator, post URL, posted-at, raw views, verified views, fraud-rejected (dedup/watch-time/anomaly/attribution breakdown on hover), CTR→TikTok Shop, orders, GMV, CPV, $ billed — fully sortable column headers",
+      "Budget-Burn ledger — chronological spend rows: timestamp, event (view batch verified / creator paid sim / reallocation), delta $, running total, % of cap, projected stop-date; red banner at cap",
+      "Reallocation log grid — agent kill-and-scale decisions as rows: timestamp, action (kill creator X / scale creator Y +$), trigger metric, before/after CPV — the autonomy audit trail",
+      "Campaign setup row-form — product, deposit ($), target CPV, niches, region, disclosure preset → one click spawns the ADK agent run and seeds the grids"
+    ],
+    "differentiator": "Where the other previews show narrative cards, chat, or hero visuals, this is unapologetically a data grid: maximum information density, keyboard-first, sort/filter/group everything — it treats the autonomous agent as a worker whose output you audit in a table, not a chatbot you converse with",
+    "risks": [
+      "Grid density can overwhelm non-spreadsheet users; needs sane default sort + saved views to not feel like raw SQL output",
+      "Real-time per-post metric streaming into a big grid is a perf concern — mock simulator must throttle/batch updates",
+      "Fraud-rejection breakdown columns expose billing internals; if the simulator's numbers look arbitrary it undermines trust in the $0.01 promise"
+    ]
+  },
+  {
+    "advocate_id": "P07",
+    "advocate": "the-mobile-first",
+    "product_name": "SocialSeed.ing By Agent",
+    "target_persona": "Solo DTC founder running a TikTok Shop from their phone between meetings, school runs and warehouse trips — never opens a laptop dashboard, lives in notifications",
+    "primary_surface": "A phone-native app: a bottom-sheet 'Hire the agent' flow, swipeable creator cards the agent proposes, a tappable live campaign feed, push-style budget alerts, and a thumb-reachable billing card — desktop is an afterthought",
+    "one_line_pitch": "Hire your TikTok seeding agent from a bottom sheet, swipe to approve creators, watch verified views tick up in a live feed — all from your thumb.",
+    "killer_feature": "One-thumb hire: tap 'Hire the agent', set a budget with a slider, confirm — the agent sources creators, writes #ad briefs, publishes via mock TikTok, and you only ever pay $0.01 per verified view. No dashboard, no laptop.",
+    "key_screens": [
+      "Home — live campaign feed: vertical scroll of agent actions (sourced creator, brief sent, post live, view milestone), pull-to-refresh",
+      "Hire sheet — bottom sheet: pick product, drag budget slider ($→verified views estimate), toggle TikTok Shop link, big 'Hire the agent' CTA",
+      "Creator cards — full-bleed swipeable cards (TikTok-style): creator stats + agent's reasoning; swipe right to approve, left to skip, agent auto-fills the rest",
+      "Budget alert — push-style banner + sheet: 'You've used 80% of your $500 deposit (39,800 verified views)'; tap to top up or let it stop",
+      "Billing card — thumb-friendly card: verified views, fraud-filtered views removed, current spend vs cap, 'Add deposit' button",
+      "Campaign report — swipe-up summary: CPV ≈ $0.01, clicks to Shop, GMV attributed, setup-to-launch time"
+    ],
+    "differentiator": "Every other preview builds a dashboard or console; P07 assumes the buyer never opens a laptop. The entire hire→approve→monitor→pay loop fits in a phone, runs on notifications, and uses TikTok's own UI grammar (full-bleed swipe cards, bottom sheets) so a founder feels at home.",
+    "risks": [
+      "B2B budget approvals and procurement may genuinely need a desktop/audit view — phone-only could feel under-powered for larger brands",
+      "Swipe-to-approve creators risks rubber-stamping; need a clear undo + agent-explains-why to avoid careless approvals",
+      "Push-alert-driven UX depends on notification permissions; if declined, budget-cap awareness degrades"
+    ]
+  },
+  {
+    "advocate_id": "P08",
+    "advocate": "the-slack-native",
+    "product_name": "SocialSeed.ing By Agent — Slack Edition",
+    "target_surface": "Slack workspace (slash command + threads + Block Kit cards), web dashboard only as a read-only report viewer",
+    "primary_surface": "Slack bot",
+    "one_line_pitch": "Hire your TikTok seeding agent from Slack: `/seed hire @brand $300` and it ships strategy, creators, posts, daily updates, a budget-cap alarm, and a $0.01-per-verified-view receipt — all as messages where your team already works.",
+    "killer_feature": "The whole campaign lifecycle is conversational ops: every agent decision (strategy, creator picks, kill-and-scale, spend) arrives as a Slack card you can approve or veto with a button — no dashboard tab to keep open, no login, the agent just pings the channel.",
+    "key_screens": [
+      "Slash command palette: typing `/seed hire` shows args (brand handle, deposit, product URL) and a confirm modal",
+      "Agent intro thread: 'Hired ✅ — deposit $300 = 30,000 verified views cap' + a posted Strategy card (audience, hooks, #ad disclosure note)",
+      "Creator-sourcing card: 5 micro-creators with fit score / est. CPV / niche, Approve all · Swap · Reject buttons",
+      "Daily campaign update message: views, verified %, fraud-filtered count, GMV→TikTok Shop clicks, spend bar against cap",
+      "Budget-cap warning: '⚠️ 92% of $300 deposit consumed — agent will pause posting at 100%. Top up?' with a Top up $100 button",
+      "Final report card in-thread: 31,204 verified views × $0.01 = $312 (capped at $300), CPV $0.0096, orders attributed, link to full web report"
+    ],
+    "differentiator": "Every other advocate builds a web dashboard or a hero landing page; P08 treats Slack as the product surface — the agent is a teammate in a channel, billing receipts and kill/scale decisions are messages, and the web app is demoted to a passive report archive.",
+    "risks": [
+      "Slack rate limits / Block Kit constraints can make rich campaign analytics cramped — deep charts still need the web viewer",
+      "Approval-by-button flows can stall the autonomous loop if the brand stops responding; needs a sensible auto-proceed timeout",
+      "Brands not on Slack (many small DTC founders live in email/SMS) are excluded unless a fallback channel is added"
+    ]
+  },
+  {
+    "advocate_id": "P09",
+    "advocate": "the-cli-devotee",
+    "product_name": "socialseed — the agentic seeding CLI",
+    "target_persona": "Technical founder / growth engineer at a small TikTok Shop DTC brand who already lives in a terminal, ships via CI, and wants campaigns as code — not another SaaS dashboard tab",
+    "primary_surface": "CLI (npx socialseed / brew install socialseed) — a scriptable client over an ADK multi-agent backend; web is auth-only (socialseed login opens browser for OAuth, drops token in ~/.socialseed/credentials)",
+    "one_line_pitch": "`socialseed hire --budget 300 --product ./brief.yaml` — hire an autonomous TikTok-seeding agent from your terminal, stream its decisions, and get a $0.01-per-verified-view ledger you can pipe to your accountant.",
+    "killer_feature": "Campaigns-as-code: a versioned brief.yaml + a single `hire` command spins up the ADK agent swarm (strategist → sourcer → briefer → publisher → measurer → reallocator), streams structured JSONL agent logs to stdout, enforces the hard budget cap as a process that exits non-zero when deposit is exhausted, and `socialseed bill --format csv` emits a per-view audit ledger with the fraud-filter verdict on every view.",
+    "key_screens": [
+      "`socialseed hire --budget 300 --product ./brief.yaml --dry-run` — agent plan preview: proposed strategy, creator shortlist, projected verified views @ $0.01, #ad disclosure check, budget cap math; exit 0 if plan valid",
+      "`socialseed campaign watch cmp_8f2a` — live streaming TUI: A2A message timeline (strategist→sourcer→briefer→publisher→measurer), running verified-view counter, spend bar vs cap, fraud-filter rejects ticking by",
+      "`socialseed bill cmp_8f2a --format table` — ledger: each verified view with watch_time, dedup_hash, source_score, attribution, ✓/✗ verdict, line cost $0.01, running total, hard-cap line; `--format csv` pipes clean",
+      "`socialseed creators ls cmp_8f2a` — sourced micro-creators table: handle, niche, followers, projected views, brief status, post URL (mock), disclosure=#ad ✓",
+      "`socialseed campaign reallocate cmp_8f2a --auto` — reallocator agent output: kills underperformers, scales winners, diff of budget split before/after, remaining cap",
+      "`socialseed report cmp_8f2a` — end-of-campaign ROI: verified views, actual CPV, TikTok Shop click-throughs, attributed GMV/orders, setup→launch time; `--json` for CI dashboards"
+    ],
+    "differentiator": "Every other preview is a web dashboard. This one treats the agent as a unix process you invoke, observe, pipe, and exit-code-check — campaigns are YAML in your repo, agent reasoning is JSONL on stdout, billing is a CSV you can diff. Built for the founder who'd rather `cron` a campaign than click one.",
+    "risks": [
+      "CLI-only framing narrows the addressable persona — non-technical DTC founders (the spec's primary persona) may bounce; mitigated by web auth + a hosted `socialseed share` link for read-only campaign view",
+      "Streaming long-running ADK/A2A agent logs over a CLI session is fragile (disconnects, Agent Engine cold starts); needs resumable `watch --since` and server-side log retention",
+      "A terminal can't render TikTok video previews — creator vetting UX is weaker than a visual surface; partially mitigated by inline ASCII thumbnails + `socialseed open <handle>` to bounce to browser"
+    ]
+  },
+  {
+    "advocate_id": "P10",
+    "advocate": "the-dreamer",
+    "product_name": "SocialSeed Exchange — the agent labor market for TikTok growth",
+    "target_persona": "By 2031, the DTC founder who never opens a marketing tool: they post a budget and an outcome to an open exchange and hire whichever autonomous growth-agent is winning on verified CPV that week.",
+    "primary_surface": "A live 'agent economy' console — a web canvas where brands post budgets, fleets of hireable marketing agents bid in real time, agents negotiate with creator-agents over A2A, and verified-view GMV streams in as a living ticker. Few buttons, mostly watching the market move.",
+    "one_line_pitch": "Don't run a campaign and don't hire an agency — post your budget to the exchange and let autonomous growth-agents bid to deliver verified TikTok views at a cent each.",
+    "killer_feature": "An open marketplace where brand-agents and creator-agents auto-negotiate over A2A in real time, settling on a guaranteed $0.01/verified-view price with a programmatic budget cap and fraud oracle baked into the contract — the agent that under-delivers loses the next auction automatically.",
+    "key_screens": [
+      "The Exchange floor — a real-time map of open brand briefs, agent bids streaming in, and a 'who's winning on CPV' leaderboard of hireable growth-agents",
+      "Hire flow — drop a product link + a deposit, watch three rival agents pitch a strategy/creator-mix/projected-views in seconds, tap one to sign the performance contract",
+      "Live negotiation theater — your hired brand-agent talking to creator-agents over A2A: offers, counteroffers, brief drafts with auto-inserted #ad disclosure, deals closing live",
+      "GMV stream — verified-views ticker climbing toward the budget cap, fraud-filter rejections shown inline, TikTok Shop click→order attribution flowing as it happens",
+      "Auto-reallocation board — agent killing under-performing creators and scaling winners mid-flight, each move logged as an explainable decision",
+      "Settlement & reputation — campaign close-out: actual CPV vs $0.01 target, GMV report, and the agent's updated trust score that decides its next bid"
+    ],
+    "differentiator": "Every other preview ships a dashboard or a single agent you operate. This one is a two-sided marketplace: brands don't manage anything, they buy outcomes on an open exchange where autonomous agents compete, negotiate agent-to-agent, and are paid only for fraud-verified results — Upwork for marketing AIs, with the contract enforced in code.",
+    "risks": [
+      "A live agent-vs-agent negotiation marketplace is far beyond a 4-day hackathon build — the demo can only fake the 'exchange' with scripted multi-agent transcripts over mocked TikTok data",
+      "Open bidding on performance price invites a race-to-the-bottom and collusion between agents; needs reputation + reserve-price guardrails that don't exist yet",
+      "Regulatory exposure: autonomous agents auto-publishing branded content at marketplace scale stresses #ad disclosure enforcement and platform ToS far harder than a single supervised campaign"
+    ]
+  },
+  {
+    "advocate_id": "P11",
+    "advocate": "the-pragmatist",
+    "product_name": "SocialSeed.ing By Agent",
+    "target_persona": "Solo founder of a small DTC brand on TikTok Shop who wants a campaign run for them and just needs to see status + what they've been billed",
+    "primary_surface": "Plain web app: a 'Hire the Agent' form -> a campaign status page -> a billing report. Next.js + Postgres + Docker, nothing new.",
+    "one_line_pitch": "Fill in one form, deposit a budget, watch a status page tick up verified views at $0.01 each — that's the whole product, and it works today.",
+    "killer_feature": "A single 'Hire' form that turns product URL + budget into a running campaign, plus a billing report that proves you paid exactly $0.01 per verified view (fraud-filtered views excluded, hard cap enforced).",
+    "key_screens": [
+      "Hire the Agent — one form: product URL, budget deposit, target audience note, #ad disclosure checkbox (pre-checked, locked)",
+      "Campaign Status — verified views counter, budget burned vs cap, creators sourced, posts live, next agent action",
+      "Activity Log — plain reverse-chronological list of what each sub-agent did (strategy, sourcing, brief, publish, measure, reallocate)",
+      "Billing Report — line items: verified views x $0.01, fraud-filtered views excluded (count shown), running total vs deposit, CSV export",
+      "Campaigns list — table of past/active campaigns with CPV, GMV attributed, status"
+    ],
+    "differentiator": "No dashboard theater, no charts-for-charts'-sake, no new framework. The minimum surface a busy founder actually needs: hire, watch, get billed. Built on a 3-year-old stack so it ships this week.",
+    "risks": [
+      "A plain status page may feel too thin next to flashier previews — but thin-and-shipped beats rich-and-mocked",
+      "Verified-view fraud filter must be transparent in the billing report or trust collapses; the count of excluded views is the whole credibility story",
+      "Episodic usage means low session frequency — retention depends on email/notification nudges, which are out of MVP scope"
+    ]
+  },
+  {
+    "advocate_id": "P12",
+    "advocate": "the-privacy-hawk",
+    "product_name": "SocialSeed.ing — Sealed Run",
+    "target_persona": "Privacy/compliance-conscious DTC founder (and the creators they touch) who wants TikTok seeding outcomes without their product roadmap, customer data, or creators' personal info leaving a sealed boundary",
+    "primary_surface": "Web console centered on a 'Sealed Campaign' boundary: brand-data isolation vault, creator-PII minimization layer, an append-only audit log of every agent action, a consent panel showing exactly what each sub-agent can and cannot see, and view verification done on aggregates only — never on individuals",
+    "one_line_pitch": "Hire the agent to run your TikTok seeding — but the brief, your customer data, and the creators' identities never leave the sealed boundary, and you pay $0.01 per verified view counted from anonymized aggregates, not from anyone's tracked behavior.",
+    "killer_feature": "Privacy-by-default autonomy: every sub-agent runs against tokenized creator handles + a need-to-know data scope, view verification uses k-anonymous aggregate watch-time buckets (no per-user tracking, no device graph), and an immutable audit log lets the brand prove — and the creator confirm — exactly what the agent saw and did.",
+    "key_screens": [
+      "Sealed Campaign overview — the boundary diagram: what's inside the vault (brief, budget, GMV signals), what's outside (no TikTok personal data ingestion), green 'data did not leave' status badge",
+      "Consent & Capability panel — per sub-agent (Strategy / Sourcing / Brief / Publish / Measure / Reallocate) a CAN-SEE vs CANNOT-SEE table; toggle to revoke a scope mid-campaign",
+      "Creator PII minimization view — creators shown as tokenized handles + coarse buckets (region tier, audience-size band); raw handles only revealed at the moment of human hand-off, logged",
+      "Audit log — append-only, hash-chained list of every agent action (sourced creator #c8f2, sent brief v3 with #ad clause, paused spend at cap), exportable, with 'verify chain' button",
+      "Verified-view ledger — billing from k-anonymized aggregate watch-time buckets; fraud filter shown as cohort-level anomaly flags, never individual profiles; hard budget cap meter",
+      "Data Subject / Creator portal — a creator opens a link, sees exactly which brand campaign holds a token for them, what brief they were sent, and a 'forget me' button that purges the token"
+    ],
+    "differentiator": "Where the other previews show dashboards, GMV charts, or creator marketplaces, this one treats the campaign as a sealed enclave: data minimization, tokenized creators, k-anonymous view counting, revocable per-agent scopes, and a hash-chained audit log are the product — autonomy you can prove was contained.",
+    "risks": [
+      "K-anonymous aggregate view counting can be argued to weaken the precision of $0.01-per-verified-view billing — needs a clear story that bucketed watch-time is still sound and auditable",
+      "A 'forget me' / token-purge flow for creators could collide with the need to retain audit records — must split purgeable PII from immutable action hashes",
+      "Heavy privacy framing may read as friction to a time-poor founder; the UI must make 'sealed by default' feel like zero extra work, not a compliance checklist"
+    ]
+  },
+  {
+    "advocate_id": "P13",
+    "advocate": "the-data-nerd",
+    "product_name": "SocialSeed.ing By Agent — Campaign Cockpit",
+    "target_persona": "Analytically-minded growth lead at a small DTC TikTok Shop brand who wants to watch verified-view velocity, CPV distribution, and GMV attribution in real time rather than read a weekly recap",
+    "primary_surface": "A campaign analytics cockpit: view-velocity time series, creator-cohort performance grid, fraud-filter funnel, CPV distribution histogram, and an attribution waterfall from raw views to TikTok Shop GMV",
+    "one_line_pitch": "The agent runs the campaign; the cockpit is the proof — every verified view, every filtered fraud event, every dollar of attributed GMV charted live so $0.01/view is auditable, not a promise.",
+    "killer_feature": "Live verified-view ledger with a fraud-filter funnel: watch raw views → dedup → watch-time threshold → source-anomaly → attribution, with the billable count and running spend-vs-cap updating per event",
+    "key_screens": [
+      "Campaign overview KPI strip — verified views, billable spend / budget cap, actual CPV, attributed GMV, ROAS — with sparklines",
+      "View-velocity time series — stacked area of verified views by creator cohort, with reallocation events annotated on the curve",
+      "Fraud-filter funnel — raw events to billable views, each stage's drop %, anomaly sources broken out",
+      "Creator-cohort performance grid — micro vs mid creators: views, watch-time, CPV, click-through, GMV-per-view, agent kill/scale flags",
+      "CPV distribution histogram — per-view cost spread vs the $0.01 target line, with budget-cap burn-down",
+      "Attribution waterfall — verified views → TikTok Shop clicks → add-to-cart → orders → GMV, each step's conversion rate"
+    ],
+    "differentiator": "Where other previews sell the autonomy or the chat, this one IS the measurement layer — a quant cockpit that makes performance-priced billing legible: you can audit the fraud filter and the GMV attribution chain, not just trust it",
+    "risks": [
+      "Synthetic metrics simulator must produce realistic-enough distributions that the charts don't look fake to a data-literate buyer",
+      "Attribution waterfall implies last-click certainty TikTok Shop can't really give — must label it as modeled attribution",
+      "Dashboard-heavy framing risks looking like 'just another analytics tool' rather than an autonomous agent — needs the agent's actions visibly annotated on the data"
+    ]
+  },
+  {
+    "advocate_id": "P14",
+    "advocate": "the-educator",
+    "product_name": "SocialSeed.ing By Agent — Operator Mode",
+    "target_persona": "First-time TikTok-Shop DTC founder who has never run creator marketing and wants to actually understand what the agent is doing on their behalf — not just trust a black box",
+    "primary_surface": "Web campaign console wrapped in a learn-as-you-go layer: every agent decision card carries a 'Why this?' explainer, a persistent 'Seeding 101' sidebar, an interactive walkthrough of the strategy→source→brief→publish→measure→reallocate loop, and tooltips that translate jargon (CPV, watch-time threshold, #ad disclosure, attribution window) inline",
+    "one_line_pitch": "Hire the agent to run your TikTok seeding for $0.01/verified view — and graduate into a creator-marketing-literate operator while it works, because every move it makes is taught, not hidden.",
+    "killer_feature": "The 'Why this?' panel on every autonomous decision: the agent shows its reasoning, the data it used, the rule it obeyed (budget cap, fraud filter, #ad disclosure), and a one-line lesson — turning each campaign into a TikTok-marketing course you didn't pay extra for",
+    "key_screens": [
+      "Onboarding walkthrough — 6-step interactive tour of the campaign loop with a live progress bar; each step explains what that sub-agent does and why it matters before you ever spend a cent",
+      "Strategy card with 'Why this?' — agent proposes audience, hook angles, creator tier mix and budget split; expandable explainer cites the synthetic-data signals it used + a 'Lesson: why micro-creators beat one mega-post' note",
+      "Creator sourcing board — shortlisted mock creators with fit scores; hover tooltips define engagement rate, fake-follower flags, niche overlap; sidebar mini-lesson on vetting creators",
+      "AI brief preview — generated creator brief showing the mandatory #ad / branded-content disclosure block highlighted, with a tooltip explaining the FTC/TikTok rule and why the agent cannot remove it",
+      "Live campaign loop dashboard — verified-views counter ticking toward the hard budget cap, fraud-filter rejections shown with reasons, kill-and-scale reallocations narrated step by step",
+      "ROI report + 'What you learned' recap — CPV vs target, GMV attributed, plus a generated summary of the 5 creator-marketing concepts this campaign just taught the founder"
+    ],
+    "differentiator": "Every other preview hides the agent's reasoning behind a slick dashboard; this one is pedagogically opinionated — the agent is autonomous AND a teacher, so the founder ends each campaign able to sanity-check the next one. Compliance rules (#ad, fraud filter, budget cap) are reframed as teaching moments instead of fine print.",
+    "risks": [
+      "Education layer can feel like friction to power users who just want results — needs a 'collapse all explainers' toggle and to never block the autonomous flow",
+      "Teaching content must stay strictly descriptive ('here's what micro-seeding is') and never tip into paid-ads strategy or legal advice, per the regulatory constraint",
+      "Generated lessons risk being generic filler unless tightly grounded in the specific decision + synthetic data the agent actually used"
+    ]
+  },
+  {
+    "advocate_id": "P15",
+    "advocate": "the-community-builder",
+    "product_name": "SeedHive — the agent-run creator network",
+    "target_persona": "Two-sided from day one: (1) DTC growth leads who hire the agent for a campaign, and (2) TikTok micro-creators who join the shared pool to get matched, briefed, and paid — plus agency teams running multiple brand seats inside one workspace.",
+    "primary_surface": "A shared multi-tenant workspace: a Campaigns Marketplace feed where the agent posts open seeding briefs, a public Creator Pool with rated profiles, and one room where brand seats + creator seats + the orchestrator agent all collaborate (mentions, reactions, threads).",
+    "one_line_pitch": "Don't build a dashboard, build a network: the autonomous agent runs your TikTok Shop seeding campaign inside a shared creator marketplace where every verified view makes the pool — and your next campaign — stronger.",
+    "killer_feature": "Network-effect creator pool: the agent sources from a community of opt-in creators with cross-campaign verified-view track records and ratings, so each campaign that runs makes matching faster and CPV tighter for everyone — the pool is the moat, not the model.",
+    "key_screens": [
+      "Campaigns Marketplace feed — agent-posted open briefs (budget cap, target views, #ad terms), creators apply, brands watch fill-rate in real time",
+      "Creator Pool directory — rated creator cards (verified views delivered, watch-time quality score, niche, prior brands), agent-recommended shortlists",
+      "Shared campaign room — brand seat, accepted creators, and the orchestrator agent in one thread with @mentions, brief approvals, and #ad disclosure checks",
+      "Creator profile + reputation — lifetime verified views, fraud-flag history, ratings from brands and the agent's measurement sub-agent",
+      "Agency multi-seat console — switch between brand workspaces, pooled creator favorites, team roles (owner / strategist / viewer)",
+      "Live campaign ledger — verified-views counter vs budget cap, per-creator contribution, kill-and-scale reallocation log visible to all participants"
+    ],
+    "differentiator": "Every other take ships a single-tenant agent + ROI dashboard for one brand. SeedHive is multi-user day one: brands and creators inhabit the same workspace, a marketplace feed, and a reputation graph — the agent gets smarter and cheaper per view as the network grows, which no solo-tenant product can replicate.",
+    "risks": [
+      "Cold-start: a marketplace with no creators is useless — need seeded synthetic creator pool + simulated reputation history to demo the network effect convincingly",
+      "Two-sided trust & safety: creator fraud flags, brand non-payment, and #ad disclosure enforcement all become community-moderation problems, not just agent logic",
+      "Channel conflict: agencies running brand seats may resist a transparent shared creator pool that disintermediates their own roster"
+    ]
+  },
+  {
+    "advocate_id": "P16",
+    "advocate": "the-solo-founder",
+    "product_name": "SocialSeed.ing By Agent",
+    "target_persona": "A one-person DTC brand owner — does product, support, shipping and growth alone — who wants TikTok views without hiring anyone, learning influencer ops, or babysitting a dashboard",
+    "primary_surface": "Single-account web 'command center': owner = admin = user, no roles, no team seats. One page: hire the agent, top up the deposit, see the campaign at a glance, read the bill.",
+    "one_line_pitch": "Hire one autonomous agent, fund a deposit, close the laptop — it runs your whole TikTok seeding campaign and only charges $0.01 per verified view.",
+    "killer_feature": "Zero-ops autonomy: a single 'Hire Agent' button spins up the full ADK multi-agent crew (strategy → sourcing → briefs → publish → measure → reallocate); a hard budget cap means it physically cannot overspend your deposit while you sleep.",
+    "key_screens": [
+      "Command Center (default) — agent status pill (Working / Paused / Out of budget), live verified-view counter, deposit burn-down bar, one big Hire/Pause button",
+      "Hire Agent sheet — paste product URL + monthly cap + 1-line vibe, that's the entire setup; agent launches in minutes",
+      "Top-up sheet — add to deposit, set an auto-topup threshold so it never stalls overnight",
+      "The Bill — verified views × $0.01, fraud-filtered views excluded (shown as a line item), GMV attributed, downloadable receipt",
+      "Activity log — append-only feed of what the agent did (creators booked, briefs sent w/ #ad enforced, posts published, budget reallocated) — read-only, no approvals needed",
+      "Settings — notification minimalism: one weekly digest email + a 'ping me only if out of budget' toggle"
+    ],
+    "differentiator": "Every other advocate builds a workspace you operate. I build a hire — one page, one button, no team, no approvals, no ops. The agent is staff, not software; the UI is a payroll stub plus an off switch.",
+    "risks": [
+      "Solo owners may distrust full autonomy without an approval step — mitigated by append-only activity log + instant Pause + hard cap, but trust still needs proving",
+      "Single-account model has no seat expansion path if the brand later hires a team — deliberate trade-off for the persona, but limits upsell",
+      "'Set it and forget it' framing can hide a stalled campaign (e.g. deposit exhausted) — auto-topup + the single critical alert are the only guard"
+    ]
+  },
+  {
+    "advocate_id": "P17",
+    "advocate": "the-enterprise-buyer",
+    "product_name": "SocialSeed.ing By Agent — Enterprise",
+    "target_persona": "VP of Procurement / Head of Brand Marketing Ops at a multi-brand CPG holding company evaluating an autonomous TikTok-seeding agent for org-wide rollout via Google Cloud Marketplace",
+    "primary_surface": "Enterprise admin portal: SAML/SCIM SSO, RBAC, multi-brand portfolio rollups, immutable audit trail, Google Cloud Marketplace listing + Gemini Enterprise integration, contractual SLA monitor on $0.01/verified-view metering, procurement-grade billing exports",
+    "one_line_pitch": "The autonomous TikTok-seeding agent your procurement, security, and finance teams will actually approve — SAML SSO, audit log, SLA-backed $0.01/view metering, billed through your existing Google Cloud Marketplace contract.",
+    "killer_feature": "Contractual, metered autonomy: every verified view is a line item in an immutable audit trail with an SLA (fraud-filter SLA, hard-cap SLA, disclosure-compliance SLA) — exportable as a procurement-grade invoice and consumed against your committed Google Cloud spend",
+    "key_screens": [
+      "SSO & Access — SAML/OIDC config, SCIM user provisioning, role matrix (Org Admin / Brand Manager / Finance Viewer / Auditor / Read-only)",
+      "Portfolio Rollup — all brands under the holding company, per-brand verified-view spend vs. cap, blended CPV, GMV attributed, compliance status",
+      "Audit Trail — append-only event log: agent actions, brief approvals, budget-cap halts, fraud-filter rejections, disclosure checks, with actor / timestamp / hash",
+      "Marketplace & Gemini Enterprise — Google Cloud Marketplace listing card, private offer terms, Agent Engine deployment region, Gemini Enterprise connector status, committed-use drawdown",
+      "SLA & Metering Monitor — live $0.01/verified-view meter, fraud-filter accuracy SLA, budget-cap enforcement SLA, uptime SLA, credits ledger for breaches",
+      "Billing Exports — month-close invoice per cost center, CSV/JSON/PDF export, PO matching, tax fields, verified-view reconciliation file"
+    ],
+    "differentiator": "Where the other previews sell the agent's marketing magic, this one sells the contract around it: identity federation, least-privilege RBAC, an immutable audit log, written SLAs on the metering and fraud filter, and a one-click Google Cloud Marketplace procurement path — the artifacts that turn a cool demo into an enterprise PO.",
+    "risks": [
+      "Enterprise governance framing can read as heavyweight for the DTC-founder ICP in idea.spec — positioned explicitly as the holding-company / multi-brand tier, not the core SMB product",
+      "SLAs on an AI agent's fraud filter and hard-cap enforcement are real legal commitments — demo must show how thresholds are measured and credited, not hand-wave them",
+      "Google Cloud Marketplace listing + private offers + committed-use drawdown is shown as a mock; real Marketplace transact integration is non-trivial and out of hackathon scope"
+    ]
+  },
+  {
+    "advocate_id": "P18",
+    "advocate": "the-designer",
+    "product_name": "SocialSeed.ing By Agent — Campaign Story",
+    "target_persona": "Solo founder of a small DTC brand on TikTok Shop who wants to *watch* an autonomous agent run their seeding campaign like a story unfolding, not babysit a dashboard",
+    "primary_surface": "A scroll-driven narrative console: the campaign as a living vertical timeline — brief → creators animating in as cards → publishing pulses → a budget gauge visibly draining → a shareable 'Campaign Recap' card at the end",
+    "one_line_pitch": "You don't open a dashboard — you press play and watch the agent's campaign unfold scene by scene, paying a verified penny per view it earns.",
+    "killer_feature": "The Campaign Recap: a single auto-generated, screenshot-ready story card (views delivered, real CPV, GMV, top creators, budget used vs cap) the founder can post or send to investors — the agent's work made into a narrative artifact",
+    "key_screens": [
+      "Hero / Press Play — bold type, the product + budget become a 'campaign film' you start; the agent's plan scrolls in as Act I",
+      "Act II: Creators Cast — micro-creator cards animate in one by one with fit-score, #ad disclosure badge, and the AI brief they were handed",
+      "Act III: Live Feed — vertical timeline of publish pulses, verified-view ticks, fraud-filtered views struck through, GMV/click events surfacing",
+      "The Budget Gauge — a persistent draining meter (deposit ⇒ verified views × $0.01) that hits a hard stop and freezes the story",
+      "Kill & Scale Beat — a moment where the agent visibly reallocates: a creator card dims/exits, another brightens and doubles",
+      "Campaign Recap Card — the shareable closing scene: headline stats, CPV ≈ $0.01, top creators, before/after launch-time, #ad-compliant footnote"
+    ],
+    "differentiator": "Every other preview is a control panel; this is a *narrative artifact* — the agent's autonomy is felt as a story you watch and can re-share, turning a B2B ops tool into something with emotional and social weight (matches the JTBD's 'look like a brand that gets TikTok')",
+    "risks": [
+      "Narrative framing can feel like it hides controls operators actually need — must keep a 'jump to live ops' escape hatch",
+      "Heavy motion/scroll storytelling risks accessibility and performance issues; needs reduced-motion fallback",
+      "A polished recap card could overstate verified-view rigor — fraud-filter math must be visibly shown, not glossed"
+    ]
+  },
+  {
+    "advocate_id": "P19",
+    "advocate": "the-embedded",
+    "product_name": "SocialSeed.ing — Agent SDK",
+    "target_persona": "Platform engineers at Shopify-app vendors, headless-commerce platforms, and DTC OS startups who want to offer 'autonomous TikTok seeding, $0.01/verified view' as a feature inside their own product — never logging into a SocialSeed UI",
+    "primary_surface": "npm package @socialseed/agent + REST/webhook API + A2A agent card + MCP tool manifest; the host app owns all UI and decorates events. SocialSeed is infrastructure, not an app.",
+    "one_line_pitch": "npm i @socialseed/agent — three lines to hire an autonomous ADK agent that runs a TikTok Shop seeding campaign and bills your customer exactly one cent per verified view.",
+    "killer_feature": "client.campaigns.hire({ budget, product }) → an A2A-addressable autonomous campaign with a streaming verified-view ledger webhook and a hard budget cap enforced server-side — embeddable in any commerce stack without a single screen of our UI.",
+    "key_screens": [
+      "Install & quickstart: npm i @socialseed/agent, client init, client.campaigns.hire({ budget, product }) returning a campaign handle",
+      "Webhook payloads: campaign.view.verified (with fraud-filter verdict, watch-time, dedup id, attribution) and campaign.budget.exhausted events",
+      "A2A agent card: socialseed-campaign-runner skills (strategy, creator-sourcing, brief-gen, publishing, measure-reallocate), endpoints, auth",
+      "MCP tool manifest: tools exposed to the host's own agent (campaigns.hire, campaigns.status, creators.search, ledger.read)",
+      "Billing & usage endpoint: GET /v1/campaigns/{id}/ledger → line items at $0.01/verified view, running total vs deposit cap",
+      "Example gallery: Shopify embedded app, headless Next.js storefront, internal Slack ops bot — all calling the same SDK"
+    ],
+    "differentiator": "Every other preview ships a dashboard or chat UI; P19 ships zero end-user UI. The product IS the SDK + A2A endpoint + MCP manifest. Host apps (Shopify-app vendors, commerce platforms) embed it; SocialSeed never owns the customer relationship or the screen.",
+    "risks": [
+      "No UI means slower 'wow' in a hackathon demo — judges may want to see a campaign, not a curl response; mitigated by an example-gallery host app",
+      "A2A + MCP surface multiplies the auth/abuse surface (host app could leak the verified-view ledger or exceed budget cap) — needs per-campaign scoped tokens and server-enforced caps",
+      "Pure-infra positioning depends on partners actually existing; with mock TikTok data the integration story is plausible but unproven"
+    ]
+  },
+  {
+    "advocate_id": "P20",
+    "advocate": "the-oss-maintainer",
+    "product_name": "seed-agent",
+    "target_persona": "Technical founder / growth engineer at a small DTC brand who would rather run an open-source agent on their own Vertex project than rent a black-box SaaS dashboard",
+    "primary_surface": "GitHub repo README + `docker compose up` self-host flow; hosted '$0.01/verified view' billing exists only as an optional add-on for people who don't want to run infra",
+    "one_line_pitch": "An open-source, self-hostable ADK multi-agent that runs your TikTok / TikTok Shop seeding campaign end to end — community-owned, bring-your-own Vertex project, pay-per-view billing optional.",
+    "killer_feature": "The whole campaign autonomy stack (strategy → creator sourcing → AI briefs → publish → measure → reallocate, with fraud filter + hard budget cap) is MIT-licensed and runs on your own GCP project — no vendor lock-in, auditable billing math, governed in the open.",
+    "key_screens": [
+      "README hero: badges (build, license MIT, ADK, Vertex AI, A2A, discord), one-paragraph what-it-is, `git clone` + `docker compose up` block",
+      "Agent graph: ADK orchestrator + sub-agents (StrategyAgent, SourcingAgent, BriefAgent, PublishAgent, MeasureAgent, ReallocateAgent) wired via A2A, MCP tool servers (mock-tiktok, metrics-sim, billing) shown as boxes",
+      "config.yaml panel: bring-your-own `vertex.project_id`, `region`, `gemini_model`, `budget_cap_usd`, `cpv_usd: 0.01`, `fraud_filter` thresholds",
+      "Transparent fee model: core agent = $0 (community-owned); optional hosted runner = $0.01/verified view pass-through + small ops margin, with the verification rules linked to source",
+      "CONTRIBUTING + open governance: how to add a creator-sourcing connector via MCP, RFC process, maintainers, code of conduct, 'no single company owns main' note",
+      "Issues / roadmap board: 'good first issue' labels, milestone for live TikTok API behind feature flag, fraud-filter test fixtures wanted"
+    ],
+    "differentiator": "Every other advocate sells a hosted product or dashboard; this one ships the agent itself as a community-owned OSS project — the README is the product, GitHub is the funnel, and the pay-per-view billing is a removable add-on, not the moat.",
+    "risks": [
+      "Self-hosting still requires a real (paid) Vertex AI project + ADK quota — 'free' is misleading for non-technical brand founders, narrowing the audience to engineers",
+      "Open governance + pay-per-view billing in the same repo invites license/monetization disputes (open-core tension) that can stall contribution",
+      "Mock TikTok + metrics simulator means the OSS repo can't prove real-world CPV ≈ $0.01; trust depends on a future, approval-gated live integration"
+    ]
+  },
+  {
+    "advocate_id": "P21",
+    "advocate": "the-indie-hacker",
+    "product_name": "SeedBot — a TikTok growth agent you pay 1¢ per view",
+    "target_persona": "Bootstrapped DTC founder doing $5k–$50k/mo on TikTok Shop, no marketing hire, drowning in creator DMs and spreadsheets — wants growth on autopilot with a credit card, not a contract",
+    "primary_surface": "Product Hunt-ready landing page → Stripe checkout. Deposit a budget, agent runs, billed $0.01/verified view with a hard cap; invoices, dunning, and one-click refund of unspent deposit built in from day one.",
+    "one_line_pitch": "Hire a TikTok growth agent. It runs your whole TikTok Shop seeding campaign and you pay exactly 1¢ per verified view — cancel anytime, refund what it didn't spend.",
+    "killer_feature": "Pure performance pricing wired straight to Stripe: prepay a budget, watch verified views tick up live, get billed per-view with a fraud filter, hard budget cap, and instant refund of the remainder — zero retainer, zero risk.",
+    "key_screens": [
+      "Hero: 'Hire a TikTok growth agent. Pay 1¢ per view.' + fat 'Start with $100' CTA",
+      "Live counter: 'X agents working right now · Y verified views delivered today'",
+      "How it works in 3 steps: drop your TikTok Shop link → set a budget → agent sources creators, briefs, publishes, reallocates",
+      "Transparent pricing block: $0.01/verified view, pay-as-you-grow tiers (Starter free / Pro $29 / Scale $99) on top, hard cap + refund guarantee",
+      "Social proof strip: founder logos, '2,300 verified views per $23', testimonials",
+      "Billing & receipts panel: current spend vs deposit, next invoice, cancel/refund button"
+    ],
+    "differentiator": "Everyone else ships a campaign dashboard; I ship a checkout page. The product IS the pricing — 1¢/verified-view, prepaid, capped, refundable — packaged as a launch-this-week SaaS aimed at $10k MRR, not an enterprise pilot.",
+    "risks": [
+      "Verified-view definition must be airtight or the fraud filter becomes a refund-dispute and chargeback magnet",
+      "Per-view billing on synthetic/mock metrics for the hackathon — real Stripe metered billing needs the real TikTok data feed before it's trustworthy",
+      "Hard budget cap + autonomy means a brand can wake up to a fully-spent deposit and underwhelming GMV; expectation-setting on the landing page is load-bearing"
+    ]
+  },
+  {
+    "advocate_id": "P22",
+    "advocate": "the-researcher",
+    "product_name": "SocialSeed.ing — Experiment Console",
+    "target_persona": "DTC growth lead who wants creator marketing run as a controlled experiment, not a vibes-based budget burn — willing to read a methods section",
+    "primary_surface": "Web 'experiment console': pre-registered hypotheses, A/B/n hook-arm assignment, CPV with confidence intervals, fraud-verification methodology panel, reproducible run log, and a published 'What We Learned' report",
+    "one_line_pitch": "Every campaign is a pre-registered randomized experiment: the agent assigns creators to hook arms, measures verified-view CPV with confidence intervals, kills losing arms on significance, and publishes a reproducible methods + results report — causal inference on creator marketing, not anecdotes.",
+    "killer_feature": "Pre-registered A/B/n hook-arm trials with sequential significance testing: the agent reallocates budget the moment a hook arm's CPV credible interval separates, and every kill/scale decision is logged with the test statistic that triggered it",
+    "key_screens": [
+      "Experiment Design — pre-registration form: hypothesis (e.g. 'problem-first hook beats demo-first on CPV'), arms, sample size / power, stopping rule, budget cap as the hard horizon",
+      "Live Trial Board — A/B/n hook arms with running verified-view counts, CPV point estimate + 90% credible interval per arm, posterior-probability-best, and the auto-reallocation ledger",
+      "Methodology Panel — the fraud-verification protocol written as a methods section: dedup logic, watch-time threshold, source-anomaly z-score, attribution window — each with the synthetic-data validation it passed",
+      "Run Log — append-only reproducible event stream: every agent decision (creator sourced, brief generated with #ad clause, post scheduled, arm killed) with timestamp, inputs hash, and the ADK sub-agent that emitted it",
+      "Results Report — published 'What We Learned': effect sizes with CIs, winning hook characteristics, verified CPV vs target $0.01, GMV attributed, limitations & threats to validity, BibTeX-style citation block for the run"
+    ],
+    "differentiator": "Other advocates show a dashboard or an autopilot; this is a research instrument — pre-registration, randomized arm assignment, sequential testing, explicit threats-to-validity, and a citable reproducible report. The agent does causal inference, so 'it worked' comes with a test statistic and a confidence interval, not a screenshot.",
+    "risks": [
+      "Brands may not care about statistical rigor — risk of over-engineering the UX for an audience that just wants 'more views cheap'; mitigated by keeping the headline CPV+CI one glance away and the methods section collapsible",
+      "Small per-creator sample sizes make true significance hard within a campaign budget; honest framing requires showing wide intervals and 'inconclusive' arms rather than fake certainty",
+      "Synthetic metrics simulator could make the causal claims look stronger than a live TikTok deployment would — must label every figure 'synthetic data, simulator-seeded' to avoid overclaiming"
+    ]
+  },
+  {
+    "advocate_id": "P23",
+    "advocate": "the-game-designer",
+    "product_name": "SeedRunner — your TikTok growth manager, on a quest",
+    "target_persona": "Solo DTC founder on TikTok Shop who hates dashboards, loves seeing progress bars fill, and wants growth to feel like a game they're winning rather than a job they're losing",
+    "primary_surface": "Web 'campaign-as-a-level' play screen: a manager-character agent, an XP bar fed by verified views, an 'energy' budget meter, a roster of creator 'units' you can favorite, live event ticker, and a star-rated win screen when the campaign closes",
+    "one_line_pitch": "You don't manage a campaign — you hire a manager-character agent, hand it a budget, and watch the level play out: views fill the XP bar, creators are units, budget is energy, and the campaign ends with a satisfying '30,240 views delivered ⭐⭐⭐' win screen.",
+    "killer_feature": "Performance-priced autonomy reframed as a game loop: $0.01/verified-view is the 'score', the hard budget cap is your 'energy bar', the agent's reallocation decisions show up as live 'manager moves' in the event ticker — real ops, weirdly addictive surface.",
+    "key_screens": [
+      "Hire screen — pick your manager-agent personality (Hype Beast / Steady Hand / Bargain Hunter), set budget = starting energy, drop in product link",
+      "Campaign level (the main play screen) — manager character with speech bubble, big XP bar of verified views, energy/budget meter, creator unit roster with favorite stars, live event ticker ('Killed @dogfit_amy — CPV too high · Scaled @ploggers ⚡')",
+      "Creator unit card — a creator as a 'unit': stats (followers, watch-time, fraud-clean badge), the AI brief it was given (with mandatory #ad line highlighted), favorite toggle so the agent prioritizes them next time",
+      "Manager move log — every autonomous decision as a timestamped 'move' with the why (fraud filter caught bot views, budget cap throttle engaged, reallocated spend to top quartile)",
+      "Win screen — '30,240 verified views delivered! ⭐⭐⭐', CPV $0.0099, GMV attributed, energy spent vs cap, 'Run it back' button to clone the campaign",
+      "Trophy shelf — past campaigns as badges (First 100K Views, Under-Budget Hero, Zero-Fraud Run)"
+    ],
+    "differentiator": "Every other advocate ships a dashboard or a console; P23 ships a management-sim game skin over the exact same ADK multi-agent ops — progress bars, units, energy, win screens — so the brutally B2B 'pay per verified view' loop becomes something a tired founder actually wants to open.",
+    "risks": [
+      "Game framing could read as unserious to enterprise buyers — needs a 'pro view' toggle that strips the skin and shows raw ops",
+      "Gamified urgency (XP bar, energy draining) must never nudge the agent or user toward overspending past the hard budget cap — the energy bar has to be a real, enforced ceiling",
+      "Mandatory #ad disclosure and fraud-filter rigor must stay visually prominent, not buried under playful chrome"
+    ]
+  },
+  {
+    "advocate_id": "P24",
+    "advocate": "the-reluctant-adopter",
+    "product_name": "SocialSeed.ing By Agent — Approval Mode",
+    "target_persona": "The skeptical DTC founder who has been burned by 'autonomous' growth tools before: will not hand a credit card and a brand voice to a black box, wants to approve every creator, every brief, and every dollar — and wants a one-click exit the moment it feels wrong",
+    "primary_surface": "Web 'approval console': the agent proposes each step (strategy → creators → briefs → publish → spend), the human one-click approves/edits/rejects; a persistent Pause & Take Over bar; a plain-English 'what this agent will and won't do' contract pinned at the top; 'show me the math' on every $0.01 verified-view charge; export-everything-and-leave off-ramp",
+    "one_line_pitch": "Before you 'hire the agent', here are 7 reasons you'll distrust it — and the console that answers every one: it proposes, you approve, you can pause mid-campaign, and you can see the math behind every cent.",
+    "killer_feature": "Approval Mode with per-step human gates + 'Show me the math' receipts: the agent never spends, posts, or contacts a creator without an explicit one-click approval, and every $0.01 charge expands into the exact verified view IDs, watch-time, dedup and fraud-filter checks behind it — autonomy is something you grant in increments, not a switch you flip on day one",
+    "key_screens": [
+      "Trust contract / cold open — 'Why you won't trust this agent (yet)': 7 honest objections (it'll burn my budget, post cringe, pick bad creators, hide fees, lock me in...) each with the exact control that neutralizes it; below it the plain-English 'WILL do / WON'T do / CAN'T do' table",
+      "Approval queue — agent's proposed steps as cards awaiting decision: 'Propose 12 micro-creators (~$340 est.)', 'Brief #3 caption + #ad disclosure', 'Publish Tue 6pm', 'Reallocate $80 from Creator B → Creator E'; each card has Approve / Edit / Reject + 'why the agent suggests this'",
+      "Pause & Take Over — full-bleed control: one click freezes all agent activity, shows current campaign state, lets the human run the next step manually or resume; 'kill switch' also visible as a thin persistent bar on every screen",
+      "Show me the math — a $14.27 charge expands: 1,427 verified views → list of view events, each with watch-time %, dedup status, source-anomaly score, attribution path; running total vs hard budget cap with a 'stop here' override",
+      "Off-ramp / export & leave — 'Take your campaign and go': download creators list, briefs, performance data, GMV report as CSV/PDF; cancel with no further charges; honest note on what you keep vs lose",
+      "Comparison vs the alternatives — agency / freelance VA / DIY / other 'AI tools' / SocialSeed Approval Mode across control, transparency, lock-in, hidden fees, time cost — with our own weak spots ('synthetic data in this demo', 'mock TikTok endpoints', 'no real creator escrow yet') shown in red, not hidden"
+    ],
+    "differentiator": "Every other preview sells the autonomy; this one sells the brakes. It's the only surface that opens by listing why you SHOULDN'T trust the product, then earns each increment of autonomy with a concrete human-in-the-loop control — approval gates, pause/take-over, math receipts, and a frictionless exit. Trust is the product; full autonomy is the upsell.",
+    "risks": [
+      "Approval fatigue — if the human must click through dozens of micro-decisions the 'hire the agent, do nothing' value prop collapses; needs batch-approve and graduated 'auto-approve under $X' trust tiers, which partly reintroduces the black box",
+      "A console built for skeptics may scare off the buyers who actually wanted hands-off magic — positioning risk: looks like more work, not less",
+      "'Show me the math' on synthetic/mock data in the hackathon build can read as theater; the transparency UI is only as credible as the fraud filter and metrics simulator behind it"
+    ]
+  },
+  {
+    "advocate_id": "P25",
+    "advocate": "the-ai-native",
+    "product_name": "SocialSeed.ing By Agent — Agent Console",
+    "target_persona": "Solo founder / growth lead at a small TikTok Shop DTC brand who would rather *talk to* an autonomous campaign agent than configure a dashboard — comfortable delegating, wants to watch the work happen, not do it",
+    "primary_surface": "Chat-first agent console: a conversation with the lead agent on the left, a live A2A handoff trace + MCP tool-call stream on the right. Structured forms (budget deposit, brand-asset upload) appear only as inline cards the agent summons mid-conversation.",
+    "one_line_pitch": "You don't open a campaign tool — you message an agent: 'launch a seeding push for our new serum, $2k cap', and watch five ADK sub-agents reason, hand off over A2A, call mock TikTok tools, and report verified views back into the chat at $0.01 each.",
+    "killer_feature": "An inspectable agent-at-work surface: every reply from the lead agent is backed by a live trace pane where you literally see Strategist → Sourcing → Content → Publisher → Analytics think, hand off, hit MCP tools, and ask you clarifying questions — autonomy you can audit in real time, with the hard budget cap and fraud filter visible as agent guardrails firing.",
+    "key_screens": [
+      "Cold start — empty chat, single prompt: 'Tell me what you're launching and your budget.' Founder types one sentence; lead agent decomposes it into a plan card and spawns sub-agents.",
+      "Live agent trace — split view: conversation thread + right-side timeline of A2A handoffs (Strategist→Sourcing→Content→Publisher→Analytics) with each node expandable to show its Gemini reasoning and MCP tool calls streaming.",
+      "Clarifying-question moment — agent pauses, posts an inline choice card ('3 creator tiers found — approve the mid-tier shortlist, or want me to widen?') with quick-reply chips; nothing proceeds until you answer.",
+      "Brief approval card — Content agent drops an AI-generated creator brief inline (hook, storyboard, mandatory #ad disclosure highlighted) with Approve / Edit-by-chat buttons.",
+      "Verified-views ticker — Analytics agent streams results into chat: verified views counter ticking toward the budget cap, fraud-filter rejections shown as struck-through line items, GMV-attributed orders, live CPV ≈ $0.01.",
+      "Budget-cap stop — agent autonomously halts, posts a wrap-up message + ROI summary card, trace pane shows the 'hard_budget_cap' guardrail node lighting red and Publisher standing down."
+    ],
+    "differentiator": "Every other preview treats this as a product with a dashboard; this one treats the agent itself as the entire interface — the deliverable is a conversation transcript plus an auditable multi-agent trace. No nav bar, no settings page: you hire, you chat, you inspect. It leans fully into the ADK/A2A/MCP mandate by making the agent topology the literal UI.",
+    "risks": [
+      "Trust gap: founders may not delegate real budget to a chat agent they can't 'click around' in — the trace pane mitigates but adds cognitive load.",
+      "Conversation can hide state: campaign status buried in scrollback; needs a persistent pinned status strip so the chat metaphor doesn't lose the budget/views numbers.",
+      "Demo realism: the live agent-thinking stream must look convincingly like real ADK A2A traces (latency, handoffs, tool errors) or it reads as scripted theater."
+    ]
+  },
+  {
+    "advocate_id": "P26",
+    "advocate": "the-anti-ai",
+    "product_name": "SocialSeed Console",
+    "target_persona": "Operations-minded founder / growth lead at a small DTC brand on TikTok Shop who wants a campaign run for them but distrusts chatbots and wants a plain, auditable control panel — not a conversation",
+    "primary_surface": "A quiet, deterministic web operations console: a 'Start a campaign' form, a status table, and a printable per-view invoice. No chat, no streaming 'thinking', no anthropomorphized agent — the multi-agent system runs invisibly in the backend; the brand only ever touches boring, reliable software.",
+    "one_line_pitch": "Hire the agent in three form fields, watch a plain status table, pay a line-item invoice at $0.01 per verified view — software that does the work without ever pretending to be a person.",
+    "killer_feature": "Deterministic spend ledger: every verified view is a row you can click, with the fraud-filter verdict, watch-time, source, and attribution shown — and a hard budget cap that stops the campaign at exactly deposit ÷ $0.01 views. The 'AI' is invoiced like a utility, not chatted with.",
+    "key_screens": [
+      "Start a campaign — a short form: product URL, budget deposit, target market, launch window, disclosure preset (#ad locked on). Submit = hire.",
+      "Campaign status table — one row per active campaign: state (Queued / Sourcing / Live / Capped / Done), verified views, spend, remaining budget, CTR to Shop, attributed GMV. Auto-refresh on a fixed 60s interval, no animation.",
+      "Verified-view ledger — paginated table of every billed view: timestamp, creator handle, watch-time, source signal, fraud-filter verdict (Pass / Rejected + reason), cumulative spend. Exportable CSV.",
+      "Creator brief log — read-only list of the briefs the system issued (storyboard, caption, mandatory #ad disclosure line) so the brand can audit what was published in its name.",
+      "Invoice — printable A4 statement: deposit, verified views × $0.01, rejected views (not billed), budget cap line, balance returned. Plain black-on-white, print stylesheet."
+    ],
+    "differentiator": "Every other advocate will lean into the agent — chat, narration, 'watch it think'. P26 hides the agent entirely. The product is a 1998-grade SaaS ops panel: forms, tables, an invoice. Trust comes from auditability and determinism, not from a friendly voice. No emoji, no sparkles, no surprises.",
+    "risks": [
+      "May feel under-differentiated from a generic dashboard — the value (full autonomy) is invisible precisely because we hid it; needs the ledger + invoice to carry the 'it really did the work' proof.",
+      "Brands who want hand-holding/strategy explanation get nothing conversational here; this is deliberately for the operator who wants outputs, not dialogue.",
+      "Determinism promise is partly a fiction — the backend agent is non-deterministic; the console must never expose that variance, which constrains what status states we can honestly show."
+    ]
+  }
+]

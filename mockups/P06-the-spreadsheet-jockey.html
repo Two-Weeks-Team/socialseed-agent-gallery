@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SocialSeed.ing — Campaign Workbench</title>
+<style>
+  :root{
+    --bg:oklch(98% 0.005 250);--panel:oklch(100% 0 0);--ink:oklch(25% 0.02 250);
+    --mut:oklch(55% 0.02 250);--line:oklch(88% 0.01 250);--hdr:oklch(94% 0.01 250);
+    --acc:oklch(55% 0.18 265);--ok:oklch(60% 0.16 150);--warn:oklch(70% 0.17 70);
+    --bad:oklch(58% 0.21 25);--zebra:oklch(97% 0.004 250);--sel:oklch(94% 0.06 265);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:12px/1.35 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--panel);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:30}
+  header h1{font-size:13px;font-weight:700;letter-spacing:-.2px}
+  header .pill{font-size:10px;background:var(--sel);color:var(--acc);padding:2px 7px;border-radius:9px;font-weight:600}
+  header .right{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--mut);font-size:11px}
+  .agentdot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px oklch(60% 0.16 150 / .2);display:inline-block;margin-right:5px}
+  .toolbar{display:flex;gap:6px;align-items:center;padding:6px 14px;background:var(--hdr);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .toolbar input,.toolbar select{font:11px system-ui;border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:3px 6px;color:var(--ink)}
+  .toolbar .grp{display:flex;gap:4px;align-items:center;border-right:1px solid var(--line);padding-right:8px}
+  .toolbar .grp:last-child{border:0}
+  .toolbar label{color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+  .kbd{font:10px ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:1px 4px;color:var(--mut)}
+  .wrap{padding:10px 14px 30px;display:grid;grid-template-columns:1fr 320px;gap:10px}
+  .sec{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .sec h2{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);padding:7px 10px;background:var(--hdr);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .sec h2 .cnt{font-weight:500;color:var(--mut);text-transform:none;letter-spacing:0}
+  .scroll{max-height:340px;overflow:auto}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+  th,td{padding:4px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{position:sticky;top:0;background:var(--hdr);font-size:10px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.3px;cursor:pointer;user-select:none;border-bottom:2px solid var(--line);z-index:5}
+  th .sort{color:var(--acc);font-size:9px}
+  th .rsz{position:absolute;right:0;top:0;bottom:0;width:5px;cursor:col-resize}
+  tbody tr:nth-child(even){background:var(--zebra)}
+  tbody tr:hover{background:var(--sel)}
+  tbody tr.sel{background:var(--sel);box-shadow:inset 2px 0 0 var(--acc)}
+  td.h{text-align:left;font-weight:600}
+  .tag{font-size:9px;padding:1px 5px;border-radius:8px;font-weight:600;display:inline-block}
+  .t-srch{background:oklch(92% 0.03 250);color:var(--mut)}
+  .t-brief{background:oklch(90% 0.06 70);color:oklch(40% 0.12 70)}
+  .t-post{background:oklch(90% 0.06 265);color:var(--acc)}
+  .t-meas{background:oklch(90% 0.06 150);color:oklch(38% 0.12 150)}
+  .ad-ok{color:var(--ok);font-weight:700}.ad-x{color:var(--bad);font-weight:700}
+  .neg{color:var(--bad)}.pos{color:var(--ok)}.mut{color:var(--mut)}
+  .bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;min-width:60px;display:inline-block;vertical-align:middle}
+  .bar>i{display:block;height:100%;background:var(--acc)}
+  .side{display:flex;flex-direction:column;gap:10px}
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+  .kpi div{background:var(--panel);padding:8px 10px}
+  .kpi .lab{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+  .kpi .val{font-size:16px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+  .burnbar{padding:10px}
+  .burnbar .track{height:14px;background:var(--line);border-radius:7px;overflow:hidden;position:relative}
+  .burnbar .track>i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--warn))}
+  .burnbar .lbl{display:flex;justify-content:space-between;font-size:10px;margin-top:4px;color:var(--mut)}
+  .ledger td{font-size:11px;padding:3px 8px}
+  .ev{font-size:9px;padding:1px 4px;border-radius:6px;background:oklch(93% 0.02 250);color:var(--mut)}
+  .ev.kill{background:oklch(92% 0.08 25);color:var(--bad)}
+  .ev.scale{background:oklch(92% 0.08 150);color:oklch(38% 0.12 150)}
+  .ev.verify{background:oklch(92% 0.05 265);color:var(--acc)}
+  footer{padding:6px 14px;font-size:10px;color:var(--mut);border-top:1px solid var(--line);background:var(--panel);display:flex;gap:14px;flex-wrap:wrap;position:sticky;bottom:0}
+  .minih{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);padding:7px 10px;background:var(--hdr);border-bottom:1px solid var(--line);border-top:1px solid var(--line);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>SocialSeed.ing <span style="color:var(--acc)">By Agent</span></h1>
+  <span class="pill">Campaign: GLOW-SERUM-LAUNCH-Q2</span>
+  <span class="pill" style="background:oklch(92% 0.05 150 / .6);color:oklch(38% 0.12 150)">$0.01 / verified view</span>
+  <div class="right">
+    <span><span class="agentdot"></span>ADK agent running · 6 sub-agents · A2A live</span>
+    <span>·</span><span>autorefresh 5s</span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="grp"><label>Filter</label><input placeholder="handle / niche / post id…" style="width:170px"></div>
+  <div class="grp"><label>Niche</label><select><option>all</option><option>skincare</option><option>beauty-hauls</option><option>grwm</option><option>derm-tok</option></select></div>
+  <div class="grp"><label>Status</label><select><option>all</option><option>sourcing</option><option>briefed</option><option>posted</option><option>measured</option></select></div>
+  <div class="grp"><label>#ad</label><select><option>all</option><option>compliant</option><option>flagged</option></select></div>
+  <div class="grp"><label>View</label><select><option>Default</option><option>Top CPV efficiency</option><option>Fraud audit</option><option>GMV leaders</option></select></div>
+  <div class="grp"><span class="kbd">⇧↑↓</span> range select · <span class="kbd">/</span> filter · <span class="kbd">⌘E</span> export CSV · <span class="kbd">G</span> group by niche</div>
+</div>
+
+<div class="wrap">
+  <div style="display:flex;flex-direction:column;gap:10px">
+
+  <!-- CREATOR ROSTER -->
+  <div class="sec">
+    <h2>Creator Roster <span class="cnt">38 sourced · 24 briefed · 19 posted · 11 measured — sorted by Fit ▼</span></h2>
+    <div class="scroll">
+    <table>
+      <thead><tr>
+        <th>Creator <span class="rsz"></span></th><th>Niche</th><th>Followers</th><th>Avg Views</th>
+        <th>Fit <span class="sort">▼</span></th><th>A2A Status</th><th>Posts</th><th>#ad</th><th>$ Alloc</th><th>Verified V</th><th>CPV</th>
+      </tr></thead>
+      <tbody>
+        <tr class="sel"><td class="h">@dewy.dani</td><td>skincare</td><td>48.2k</td><td>31.4k</td><td>0.94 <span class="bar" style="width:48px"><i style="width:94%"></i></span></td><td><span class="tag t-meas">measured</span></td><td>3</td><td class="ad-ok">✓</td><td>$1,840</td><td>261,400</td><td>$0.0070</td></tr>
+        <tr><td class="h">@theglowfiles</td><td>derm-tok</td><td>121k</td><td>74.0k</td><td>0.91 <span class="bar" style="width:48px"><i style="width:91%"></i></span></td><td><span class="tag t-meas">measured</span></td><td>2</td><td class="ad-ok">✓</td><td>$2,200</td><td>318,900</td><td>$0.0069</td></tr>
+        <tr><td class="h">@skincycle.ko</td><td>grwm</td><td>33.7k</td><td>22.1k</td><td>0.88 <span class="bar" style="width:48px"><i style="width:88%"></i></span></td><td><span class="tag t-post">posted</span></td><td>2</td><td class="ad-ok">✓</td><td>$1,100</td><td>140,200</td><td>$0.0078</td></tr>
+        <tr><td class="h">@mattevsmuse</td><td>beauty-hauls</td><td>67.5k</td><td>40.3k</td><td>0.85 <span class="bar" style="width:48px"><i style="width:85%"></i></span></td><td><span class="tag t-post">posted</span></td><td>1</td><td class="ad-x">✗ no #ad</td><td>$900</td><td>0</td><td>—</td></tr>
+        <tr><td class="h">@routine.rae</td><td>skincare</td><td>19.4k</td><td>14.8k</td><td>0.82 <span class="bar" style="width:48px"><i style="width:82%"></i></span></td><td><span class="tag t-brief">briefed</span></td><td>0</td><td class="mut">pending</td><td>$600</td><td>0</td><td>—</td></tr>
+        <tr><td class="h">@clinicalclara</td><td>derm-tok</td><td>208k</td><td>96.2k</td><td>0.79 <span class="bar" style="width:48px"><i style="width:79%"></i></span></td><td><span class="tag t-meas">measured</span></td><td>2</td><td class="ad-ok">✓</td><td>$2,600</td><td>241,000</td><td>$0.0108 ⚠</td></tr>
+        <tr><td class="h">@hauls.by.huni</td><td>beauty-hauls</td><td>54.1k</td><td>29.9k</td><td>0.74 <span class="bar" style="width:48px"><i style="width:74%"></i></span></td><td><span class="tag t-post">posted</span></td><td>1</td><td class="ad-ok">✓</td><td>$700</td><td>61,800</td><td>$0.0113 ⚠</td></tr>
+        <tr><td class="h">@grwm.gemma</td><td>grwm</td><td>27.8k</td><td>17.2k</td><td>0.71 <span class="bar" style="width:48px"><i style="width:71%"></i></span></td><td><span class="tag t-brief">briefed</span></td><td>0</td><td class="mut">pending</td><td>$450</td><td>0</td><td>—</td></tr>
+        <tr><td class="h">@serum.society</td><td>skincare</td><td>15.0k</td><td>9.4k</td><td>0.66 <span class="bar" style="width:48px"><i style="width:66%"></i></span></td><td><span class="tag t-srch">sourcing</span></td><td>0</td><td class="mut">—</td><td>$0</td><td>0</td><td>—</td></tr>
+        <tr><td class="h">@thatdermlife</td><td>derm-tok</td><td>89.3k</td><td>52.7k</td><td>0.63 <span class="bar" style="width:48px"><i style="width:63%"></i></span></td><td><span class="tag t-srch">sourcing</span></td><td>0</td><td class="mut">—</td><td>$0</td><td>0</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- POST METRICS GRID -->
+  <div class="sec">
+    <h2>Post Metrics <span class="cnt">19 published posts — sorted by Verified Views ▼ · hover Fraud-Rej for breakdown</span></h2>
+    <div class="scroll">
+    <table>
+      <thead><tr>
+        <th>Post ID <span class="rsz"></span></th><th>Creator</th><th>Posted</th><th>Raw V</th>
+        <th>Verified V <span class="sort">▼</span></th><th>Fraud-Rej</th><th>WT% ≥6s</th><th>CTR→Shop</th><th>Orders</th><th>GMV</th><th>CPV</th><th>$ Billed</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="h">PST-0142</td><td>@theglowfiles</td><td>05-08</td><td>184,330</td><td>171,200</td><td title="dedup 4.1k · watch-time 6.0k · src-anomaly 2.1k · attribution 0.9k" class="neg">13,130</td><td>71%</td><td>3.8%</td><td>412</td><td>$9,476</td><td>$0.0069</td><td>$1,712</td></tr>
+        <tr><td class="h">PST-0119</td><td>@dewy.dani</td><td>05-06</td><td>168,902</td><td>158,400</td><td title="dedup 3.3k · watch-time 5.1k · src-anomaly 1.4k · attribution 0.7k" class="neg">10,502</td><td>74%</td><td>4.6%</td><td>388</td><td>$8,924</td><td>$0.0070</td><td>$1,584</td></tr>
+        <tr><td class="h">PST-0151</td><td>@clinicalclara</td><td>05-09</td><td>151,440</td><td>129,800</td><td title="dedup 4.9k · watch-time 11.2k · src-anomaly 4.6k · attribution 0.9k" class="neg">21,640</td><td>58%</td><td>2.1%</td><td>119</td><td>$2,737</td><td>$0.0108 ⚠</td><td>$1,298</td></tr>
+        <tr><td class="h">PST-0108</td><td>@dewy.dani</td><td>05-05</td><td>108,221</td><td>103,000</td><td title="dedup 2.1k · watch-time 2.0k · src-anomaly 0.7k · attribution 0.4k" class="neg">5,221</td><td>78%</td><td>5.1%</td><td>301</td><td>$6,923</td><td>$0.0068</td><td>$1,030</td></tr>
+        <tr><td class="h">PST-0137</td><td>@skincycle.ko</td><td>05-07</td><td>92,150</td><td>86,400</td><td title="dedup 2.2k · watch-time 2.4k · src-anomaly 0.8k · attribution 0.3k" class="neg">5,750</td><td>72%</td><td>3.4%</td><td>188</td><td>$4,324</td><td>$0.0079</td><td>$864</td></tr>
+        <tr><td class="h">PST-0124</td><td>@theglowfiles</td><td>05-06</td><td>158,400</td><td>147,700</td><td title="dedup 3.0k · watch-time 4.9k · src-anomaly 2.0k · attribution 0.8k" class="neg">10,700</td><td>70%</td><td>3.5%</td><td>344</td><td>$7,912</td><td>$0.0069</td><td>$1,477</td></tr>
+        <tr><td class="h">PST-0146</td><td>@hauls.by.huni</td><td>05-08</td><td>71,900</td><td>61,800</td><td title="dedup 2.4k · watch-time 5.1k · src-anomaly 2.1k · attribution 0.5k" class="neg">10,100</td><td>55%</td><td>1.9%</td><td>52</td><td>$1,196</td><td>$0.0113 ⚠</td><td>$618</td></tr>
+        <tr><td class="h">PST-0133</td><td>@skincycle.ko</td><td>05-07</td><td>58,200</td><td>53,800</td><td title="dedup 1.6k · watch-time 1.7k · src-anomaly 0.7k · attribution 0.3k" class="neg">4,400</td><td>73%</td><td>3.1%</td><td>104</td><td>$2,392</td><td>$0.0078</td><td>$538</td></tr>
+        <tr><td class="h">PST-0150</td><td>@mattevsmuse</td><td>05-09</td><td>44,100</td><td class="mut">held</td><td class="mut">— #ad missing, billing paused</td><td>—</td><td>—</td><td>0</td><td>$0</td><td>—</td><td>$0</td></tr>
+        <tr><td class="h">PST-0112</td><td>@clinicalclara</td><td>05-05</td><td>122,600</td><td>111,200</td><td title="dedup 3.8k · watch-time 5.6k · src-anomaly 1.5k · attribution 0.5k" class="neg">11,400</td><td>66%</td><td>2.4%</td><td>141</td><td>$3,243</td><td>$0.0096</td><td>$1,112</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  </div>
+
+  <!-- SIDEBAR: BUDGET BURN + LEDGER + REALLOCATION -->
+  <div class="side">
+    <div class="sec">
+      <h2>Budget Burn</h2>
+      <div class="kpi">
+        <div><div class="lab">Deposit (cap)</div><div class="val">$18,000</div></div>
+        <div><div class="lab">Spent · billed</div><div class="val">$13,402</div></div>
+        <div><div class="lab">Verified views</div><div class="val">1.34M</div></div>
+        <div><div class="lab">Blended CPV</div><div class="val">$0.0100</div></div>
+        <div><div class="lab">GMV attributed</div><div class="val pos">$58.6k</div></div>
+        <div><div class="lab">Orders → Shop</div><div class="val">2,549</div></div>
+      </div>
+      <div class="burnbar">
+        <div class="track"><i style="width:74.5%"></i></div>
+        <div class="lbl"><span>74.5% of cap</span><span>proj. hard-stop: 05-15 ~14:00</span></div>
+      </div>
+      <div class="minih">Fraud filter (auto)</div>
+      <table>
+        <tbody>
+          <tr><td class="h">Dedup removed</td><td class="neg">−31.4k v</td></tr>
+          <tr><td class="h">Watch-time &lt;6s</td><td class="neg">−49.7k v</td></tr>
+          <tr><td class="h">Source anomaly</td><td class="neg">−18.9k v</td></tr>
+          <tr><td class="h">Attribution fail</td><td class="neg">−6.1k v</td></tr>
+          <tr><td class="h">Total not billed</td><td class="neg">−106.1k v ($1,061)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h2>Burn Ledger <span class="cnt">live</span></h2>
+      <div class="scroll" style="max-height:170px">
+      <table class="ledger">
+        <thead><tr><th>Time</th><th>Event</th><th>Δ $</th><th>Run total</th></tr></thead>
+        <tbody>
+          <tr><td class="h mut">11:04:22</td><td><span class="ev verify">verified +42.1k v</span></td><td class="neg">−$421</td><td>$13,402</td></tr>
+          <tr><td class="h mut">10:51:08</td><td><span class="ev scale">scale @dewy.dani +$400</span></td><td class="neg">−$400</td><td>$12,981</td></tr>
+          <tr><td class="h mut">10:47:55</td><td><span class="ev kill">kill @hauls.by.huni</span></td><td class="pos">+$82 ret.</td><td>$12,581</td></tr>
+          <tr><td class="h mut">10:33:10</td><td><span class="ev verify">verified +28.4k v</span></td><td class="neg">−$284</td><td>$12,663</td></tr>
+          <tr><td class="h mut">10:20:41</td><td><span class="ev">creator pay (sim) @skincycle.ko</span></td><td class="neg">−$120</td><td>$12,379</td></tr>
+          <tr><td class="h mut">10:08:03</td><td><span class="ev verify">verified +51.0k v</span></td><td class="neg">−$510</td><td>$12,259</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Reallocation Log <span class="cnt">agent kill/scale audit</span></h2>
+      <div class="scroll" style="max-height:150px">
+      <table>
+        <thead><tr><th>Time</th><th>Action</th><th>Trigger</th><th>CPV →</th></tr></thead>
+        <tbody>
+          <tr><td class="h mut">10:51</td><td><span class="ev scale">scale @dewy.dani</span></td><td class="mut">CPV $0.0070</td><td class="pos">→ $0.0070</td></tr>
+          <tr><td class="h mut">10:47</td><td><span class="ev kill">kill @hauls.by.huni</span></td><td class="mut">CPV $0.0113 &gt; $0.011</td><td class="neg">$0.0113</td></tr>
+          <tr><td class="h mut">09:31</td><td><span class="ev scale">scale @theglowfiles</span></td><td class="mut">GMV/v top-2</td><td class="pos">→ $0.0069</td></tr>
+          <tr><td class="h mut">08:55</td><td><span class="ev kill">pause @mattevsmuse</span></td><td class="bad">#ad disclosure missing</td><td class="mut">held</td></tr>
+          <tr><td class="h mut">08:12</td><td><span class="ev">brief sent ×6</span></td><td class="mut">roster fill</td><td class="mut">—</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Rows: 38 creators · 19 posts · 6 sub-agents (Strategy · Sourcing · Brief · Publish · Measure · Reallocate) coordinated via A2A</span>
+  <span>Mock TikTok + metrics simulator · synthetic data</span>
+  <span>Hard cap enforced: agent stops at verified-views × $0.01 = $18,000</span>
+  <span style="margin-left:auto"><span class="kbd">⌘E</span> export grid to CSV · <span class="kbd">S</span> save view</span>
+</footer>
+</body>
+</html>

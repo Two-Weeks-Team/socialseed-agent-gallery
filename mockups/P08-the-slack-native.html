@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialSeed.ing By Agent — Slack</title>
+<style>
+  :root{
+    --bg: oklch(0.18 0.02 285);
+    --sidebar: oklch(0.22 0.025 285);
+    --chan: oklch(0.98 0.005 285);
+    --ink: oklch(0.22 0.02 285);
+    --muted: oklch(0.55 0.02 285);
+    --line: oklch(0.92 0.005 285);
+    --accent: oklch(0.55 0.16 162);
+    --accentink: oklch(0.99 0.01 162);
+    --warn: oklch(0.78 0.15 78);
+    --warnbg: oklch(0.96 0.05 86);
+    --blue: oklch(0.58 0.13 252);
+    --card: oklch(0.99 0.003 285);
+    --pill: oklch(0.95 0.01 285);
+    --green: oklch(0.6 0.13 152);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);display:flex;height:100vh;overflow:hidden;font-size:14px;line-height:1.45}
+  /* sidebar */
+  .side{width:230px;background:var(--sidebar);color:oklch(0.85 0.02 285);flex-shrink:0;padding:14px 10px;overflow:auto}
+  .ws{font-weight:700;color:#fff;font-size:15px;padding:6px 8px;border-bottom:1px solid oklch(0.3 0.02 285);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .ws .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .sgrp{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:oklch(0.6 0.02 285);margin:14px 8px 4px}
+  .sitem{padding:4px 8px;border-radius:6px;color:oklch(0.82 0.02 285);cursor:pointer}
+  .sitem.active{background:var(--accent);color:#fff;font-weight:600}
+  .sitem:hover:not(.active){background:oklch(0.27 0.02 285)}
+  /* main */
+  .main{flex:1;background:var(--chan);display:flex;flex-direction:column;min-width:0}
+  .hdr{border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:10px}
+  .hdr h1{font-size:15px}
+  .hdr .topic{color:var(--muted);font-size:12px;border-left:1px solid var(--line);padding-left:10px}
+  .feed{flex:1;overflow:auto;padding:14px 18px}
+  .msg{display:flex;gap:10px;padding:9px 0}
+  .av{width:36px;height:36px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px}
+  .av.bot{background:linear-gradient(135deg,oklch(0.6 0.16 162),oklch(0.5 0.18 200))}
+  .av.user{background:oklch(0.55 0.13 30)}
+  .av.sys{background:oklch(0.5 0.02 285)}
+  .who{font-weight:700;font-size:13px}
+  .who .tag{background:var(--pill);color:var(--muted);font-size:10px;font-weight:600;padding:1px 5px;border-radius:3px;margin-left:5px;text-transform:uppercase;letter-spacing:.3px}
+  .ts{color:var(--muted);font-size:11px;margin-left:6px;font-weight:400}
+  .body{font-size:14px;margin-top:2px}
+  .body code{background:var(--pill);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+  .slashprev{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;max-width:420px;box-shadow:0 4px 14px oklch(0.2 0.02 285 / .12)}
+  .slashprev .cmd{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:var(--accent)}
+  .slashprev .arg{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);margin-top:3px}
+  .slashprev .arg b{color:var(--ink)}
+  /* card */
+  .card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-top:8px;max-width:560px}
+  .card.warn{border-left-color:var(--warn);background:var(--warnbg)}
+  .card.report{border-left-color:var(--blue)}
+  .card h3{font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .card p{font-size:13px;color:oklch(0.35 0.02 285);margin:3px 0}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px;margin:6px 0}
+  .kv .k{color:var(--muted)}
+  .kv .v{font-weight:600}
+  .pills{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+  .pill{background:var(--pill);border-radius:12px;padding:2px 9px;font-size:12px;color:oklch(0.4 0.02 285)}
+  .pill.ad{background:oklch(0.93 0.03 86);color:oklch(0.4 0.1 70);font-weight:600}
+  .creator{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+  .creator:first-of-type{border-top:none}
+  .creator .ph{width:28px;height:28px;border-radius:50%;background:oklch(0.85 0.04 200);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:oklch(0.4 0.06 200)}
+  .creator .nm{font-weight:600;flex:1}
+  .creator .meta{color:var(--muted);font-size:11.5px}
+  .creator .score{background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:10px}
+  .btns{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+  .btn{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:5px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.danger{color:oklch(0.5 0.16 25);border-color:oklch(0.85 0.08 25)}
+  .bar{height:9px;border-radius:5px;background:var(--pill);overflow:hidden;margin:6px 0 3px}
+  .bar > i{display:block;height:100%;background:var(--accent)}
+  .bar.hot > i{background:var(--warn)}
+  .barlbl{font-size:11.5px;color:var(--muted)}
+  .stat3{display:flex;gap:18px;margin:8px 0 4px}
+  .stat3 div b{display:block;font-size:18px}
+  .stat3 div span{font-size:11px;color:var(--muted)}
+  .react{display:flex;gap:5px;margin-top:7px}
+  .react span{background:var(--pill);border:1px solid var(--line);border-radius:11px;font-size:11.5px;padding:1px 7px}
+  .day{text-align:center;font-size:11px;color:var(--muted);margin:14px 0;position:relative}
+  .day:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--line);z-index:0}
+  .day span{background:var(--chan);padding:0 10px;position:relative;z-index:1;font-weight:600}
+  .compose{border:1px solid var(--line);border-radius:8px;margin:8px 18px 14px;padding:9px 12px;color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px}
+  .compose .plus{width:20px;height:20px;border-radius:4px;background:var(--pill);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+  a.link{color:var(--blue);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+  <nav class="side">
+    <div class="ws"><span class="dot"></span>Lumi Skin HQ</div>
+    <div class="sgrp">Channels</div>
+    <div class="sitem">#general</div>
+    <div class="sitem">#launches</div>
+    <div class="sitem active"># tiktok-seeding</div>
+    <div class="sitem">#orders</div>
+    <div class="sgrp">Apps</div>
+    <div class="sitem">SocialSeed Agent</div>
+    <div class="sgrp">Direct messages</div>
+    <div class="sitem">Maya (you)</div>
+  </nav>
+
+  <main class="main">
+    <header class="hdr">
+      <h1># tiktok-seeding</h1>
+      <span class="topic">Hire the agent · pay $0.01 / verified view · hard budget cap on</span>
+    </header>
+
+    <div class="feed">
+      <div class="day"><span>Today</span></div>
+
+      <!-- user slash command -->
+      <div class="msg">
+        <div class="av user">M</div>
+        <div>
+          <div><span class="who">Maya</span><span class="ts">9:02 AM</span></div>
+          <div class="body">launching the new Barrier Serum this week — let's get the agent on it</div>
+          <div class="slashprev">
+            <div class="cmd">/seed hire</div>
+            <div class="arg">brand <b>@lumiskin</b> &nbsp; deposit <b>$300</b> &nbsp; product <b>lumiskin.co/barrier-serum</b></div>
+            <div class="arg">↳ 30,000 verified-view cap · pauses at 100% spend · #ad disclosure enforced</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- system confirm -->
+      <div class="msg">
+        <div class="av sys">i</div>
+        <div>
+          <div><span class="who">SocialSeed Agent</span><span class="tag">app</span><span class="ts">9:02 AM</span></div>
+          <div class="body">✅ <b>Hired.</b> Deposit <code>$300</code> escrowed → <b>30,000 verified views</b> max. I'll post strategy, creator picks and a daily update right here. Veto anything with a button.</div>
+        </div>
+      </div>
+
+      <!-- strategy card -->
+      <div class="msg">
+        <div class="av bot">A</div>
+        <div>
+          <div><span class="who">SocialSeed Agent</span><span class="tag">app</span><span class="ts">9:04 AM</span></div>
+          <div class="body">Here's the campaign strategy I drafted (Gemini on Vertex · strategy sub-agent):</div>
+          <div class="card">
+            <h3>🎯 Strategy — Barrier Serum seeding</h3>
+            <p><b>Audience:</b> 22–34, sensitive-skin / "skin barrier" searchers, US + UK, FYP behavior: skincare routines, dupe content.</p>
+            <p><b>Hooks to test:</b> "POV: your skin barrier finally chilled out" · "I stopped over-exfoliating, here's day 14" · TikTok Shop link-in-video.</p>
+            <div class="pills">
+              <span class="pill">12 micro-creators</span><span class="pill">3 hook variants</span><span class="pill">14-day flight</span><span class="pill ad">#ad disclosure required on every post</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted)">Not paid-ads/legal advice — organic creator seeding under TikTok Branded Content rules.</p>
+            <div class="btns">
+              <button class="btn primary">Approve strategy</button>
+              <button class="btn">Tweak audience</button>
+              <button class="btn danger">Reject</button>
+            </div>
+          </div>
+          <div class="react"><span>👍 1</span><span>🚀 1</span></div>
+        </div>
+      </div>
+
+      <!-- creator sourcing card -->
+      <div class="msg">
+        <div class="av bot">A</div>
+        <div>
+          <div><span class="who">SocialSeed Agent</span><span class="tag">app</span><span class="ts">9:11 AM</span></div>
+          <div class="body">Sourced 5 creators from the (mock) creator graph — ranked by fit × est. CPV. AI briefs auto-generated, each with the #ad clause baked in.</div>
+          <div class="card">
+            <h3>🤝 Creator picks (5 of 12)</h3>
+            <div class="creator"><div class="ph">JK</div><div class="nm">@jadeskincare<div class="meta">42k · sensitive-skin niche · est. CPV $0.008</div></div><span class="score">94</span></div>
+            <div class="creator"><div class="ph">RP</div><div class="nm">@routineswithpia<div class="meta">28k · "what's in my routine" · est. CPV $0.009</div></div><span class="score">90</span></div>
+            <div class="creator"><div class="ph">DM</div><div class="nm">@derm.mara<div class="meta">61k · esthetician POV · est. CPV $0.011</div></div><span class="score">87</span></div>
+            <div class="creator"><div class="ph">SL</div><div class="nm">@softlitskin<div class="meta">19k · GRWM micro · est. CPV $0.007</div></div><span class="score">85</span></div>
+            <div class="creator"><div class="ph">TT</div><div class="nm">@thrifty.glow<div class="meta">33k · dupe/value content · est. CPV $0.010</div></div><span class="score">81</span></div>
+            <div class="btns">
+              <button class="btn primary">Approve all 5</button>
+              <button class="btn">Swap one</button>
+              <button class="btn danger">Reject &amp; resource</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day"><span>Day 6 of flight</span></div>
+
+      <!-- daily update -->
+      <div class="msg">
+        <div class="av bot">A</div>
+        <div>
+          <div><span class="who">SocialSeed Agent</span><span class="tag">app</span><span class="ts">8:00 AM</span></div>
+          <div class="body">Daily campaign update — measurement sub-agent (metrics simulator):</div>
+          <div class="card">
+            <h3>📈 Day 6 — Barrier Serum</h3>
+            <div class="stat3">
+              <div><b>21,480</b><span>verified views</span></div>
+              <div><b>96.2%</b><span>passed fraud filter</span></div>
+              <div><b>1,034</b><span>TikTok Shop clicks</span></div>
+            </div>
+            <div class="kv">
+              <span class="k">Filtered out</span><span class="v">847 views (dedup + watch-time + source anomaly)</span>
+              <span class="k">Attributed orders</span><span class="v">63 · GMV $2,141</span>
+              <span class="k">Top performer</span><span class="v">@jadeskincare — scaling budget +30%, killing 1 underperformer</span>
+            </div>
+            <div class="bar"><i style="width:71.6%"></i></div>
+            <div class="barlbl">Spend: $214.80 of $300 deposit (71.6%) · 21,480 verified views × $0.01</div>
+            <div class="btns"><button class="btn">See full report</button><button class="btn">Pause campaign</button></div>
+          </div>
+          <div class="react"><span>🔥 2</span><span>👀 1</span></div>
+        </div>
+      </div>
+
+      <div class="day"><span>Day 9 of flight</span></div>
+
+      <!-- budget cap warning -->
+      <div class="msg">
+        <div class="av bot">A</div>
+        <div>
+          <div><span class="who">SocialSeed Agent</span><span class="tag">app</span><span class="ts">2:18 PM</span></div>
+          <div class="body"><b>@Maya</b> heads up — budget cap is close.</div>
+          <div class="card warn">
+            <h3>⚠️ 92% of $300 deposit consumed</h3>
+            <p>27,600 verified views delivered. I will <b>auto-pause all posting at 30,000 views ($300)</b> — that's the hard cap you set. No spend will exceed your deposit.</p>
+            <div class="bar hot"><i style="width:92%"></i></div>
+            <div class="barlbl">$276.00 / $300.00 · ETA to cap: ~14 hours at current view velocity</div>
+            <div class="btns">
+              <button class="btn primary">Top up +$100</button>
+              <button class="btn">Let it pause at cap</button>
+              <button class="btn">Lower view velocity</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- user reply -->
+      <div class="msg">
+        <div class="av user">M</div>
+        <div>
+          <div><span class="who">Maya</span><span class="ts">2:21 PM</span></div>
+          <div class="body">let it pause at the cap — wrap it up and send me the receipt 🙏</div>
+        </div>
+      </div>
+
+      <div class="day"><span>Campaign closed · Day 10</span></div>
+
+      <!-- final report card -->
+      <div class="msg">
+        <div class="av bot">A</div>
+        <div>
+          <div><span class="who">SocialSeed Agent</span><span class="tag">app</span><span class="ts">9:40 AM</span></div>
+          <div class="body">Campaign complete — auto-paused at the cap. Final receipt:</div>
+          <div class="card report">
+            <h3>🧾 Final report — Barrier Serum seeding</h3>
+            <div class="stat3">
+              <div><b>30,000</b><span>verified views billed</span></div>
+              <div><b>$0.0096</b><span>actual CPV</span></div>
+              <div><b>$300.00</b><span>charged (= cap)</span></div>
+            </div>
+            <div class="kv">
+              <span class="k">Raw views delivered</span><span class="v">31,204 — 1,204 fraud-filtered, not billed</span>
+              <span class="k">TikTok Shop clicks</span><span class="v">1,488 (4.96% of verified views)</span>
+              <span class="k">Attributed orders / GMV</span><span class="v">94 orders · $3,162 GMV · ~10.5× return on seeding spend</span>
+              <span class="k">Creators run</span><span class="v">12 onboarded · 11 active · 1 killed day 4 · all posts carried #ad</span>
+              <span class="k">Setup → first post</span><span class="v">11 minutes (vs ~4 days with a human team)</span>
+            </div>
+            <p><a class="link" href="#">↗ Open full web report (charts, per-creator breakdown, fraud log)</a></p>
+            <div class="btns"><button class="btn primary">Hire again for next launch</button><button class="btn">Download CSV</button></div>
+          </div>
+          <div class="react"><span>🎉 3</span><span>💸 2</span><span>🙏 1</span></div>
+        </div>
+      </div>
+
+      <div style="height:8px"></div>
+    </div>
+
+    <div class="compose"><span class="plus">+</span> Message # tiktok-seeding &nbsp;·&nbsp; try <code style="background:var(--pill);padding:1px 5px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px">/seed status</code> or <code style="background:var(--pill);padding:1px 5px;border-radius:4px;font-family:ui-monospace,monospace;font-size:12px">/seed hire</code></div>
+  </main>
+</body>
+</html>

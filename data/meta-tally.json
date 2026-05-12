@@ -1,0 +1,335 @@
+{
+  "run_id": "r-20260512T105627",
+  "panel_winners": {
+    "TP": "P09",
+    "BP": "P21",
+    "UP": "P05",
+    "RP": "P24"
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "preview": "P02",
+      "advocate": "the-ops-veteran",
+      "product_name": "SocialSeed.ing — Mission Control",
+      "meta_composite": 40.088,
+      "winner_pts": 0,
+      "top5_count": 4,
+      "panel_breakdown": {
+        "tp": 39,
+        "bp": 40,
+        "up": 34,
+        "rp": 37
+      }
+    },
+    {
+      "rank": 2,
+      "preview": "P24",
+      "advocate": "the-reluctant-adopter",
+      "product_name": "SocialSeed.ing By Agent — Approval Mode",
+      "meta_composite": 24.318,
+      "winner_pts": 3,
+      "top5_count": 2,
+      "panel_breakdown": {
+        "up": 41,
+        "rp": 43
+      }
+    },
+    {
+      "rank": 3,
+      "preview": "P05",
+      "advocate": "the-design-forward",
+      "product_name": "SocialSeed.ing By Agent",
+      "meta_composite": 24.024,
+      "winner_pts": 3,
+      "top5_count": 2,
+      "panel_breakdown": {
+        "bp": 37,
+        "up": 44
+      }
+    },
+    {
+      "rank": 4,
+      "preview": "P11",
+      "advocate": "the-pragmatist",
+      "product_name": "SocialSeed.ing By Agent",
+      "meta_composite": 18.702,
+      "winner_pts": 0,
+      "top5_count": 2,
+      "panel_breakdown": {
+        "bp": 34,
+        "up": 37
+      }
+    },
+    {
+      "rank": 5,
+      "preview": "P09",
+      "advocate": "the-cli-devotee",
+      "product_name": "socialseed — the agentic seeding CLI",
+      "meta_composite": 14.0,
+      "winner_pts": 3,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "tp": 39
+      }
+    },
+    {
+      "rank": 6,
+      "preview": "P21",
+      "advocate": "the-indie-hacker",
+      "product_name": "SeedBot — a TikTok growth agent you pay 1¢ per view",
+      "meta_composite": 14.0,
+      "winner_pts": 3,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "bp": 41
+      }
+    },
+    {
+      "rank": 7,
+      "preview": "P19",
+      "advocate": "the-embedded",
+      "product_name": "SocialSeed.ing — Agent SDK",
+      "meta_composite": 10.744,
+      "winner_pts": 0,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "tp": 38
+      }
+    },
+    {
+      "rank": 8,
+      "preview": "P12",
+      "advocate": "the-privacy-hawk",
+      "product_name": "SocialSeed.ing — Sealed Run",
+      "meta_composite": 10.535,
+      "winner_pts": 0,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "rp": 41
+      }
+    },
+    {
+      "rank": 9,
+      "preview": "P25",
+      "advocate": "the-ai-native",
+      "product_name": "SocialSeed.ing By Agent — Agent Console",
+      "meta_composite": 10.231,
+      "winner_pts": 0,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "tp": 36
+      }
+    },
+    {
+      "rank": 10,
+      "preview": "P14",
+      "advocate": "the-educator",
+      "product_name": "SocialSeed.ing By Agent — Operator Mode",
+      "meta_composite": 10.091,
+      "winner_pts": 0,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "up": 40
+      }
+    },
+    {
+      "rank": 11,
+      "preview": "P17",
+      "advocate": "the-enterprise-buyer",
+      "product_name": "SocialSeed.ing By Agent — Enterprise",
+      "meta_composite": 10.07,
+      "winner_pts": 0,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "rp": 39
+      }
+    },
+    {
+      "rank": 12,
+      "preview": "P13",
+      "advocate": "the-data-nerd",
+      "product_name": "SocialSeed.ing By Agent — Campaign Cockpit",
+      "meta_composite": 9.718,
+      "winner_pts": 0,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "tp": 34
+      }
+    },
+    {
+      "rank": 13,
+      "preview": "P26",
+      "advocate": "the-anti-ai",
+      "product_name": "SocialSeed Console",
+      "meta_composite": 9.605,
+      "winner_pts": 0,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "rp": 37
+      }
+    },
+    {
+      "rank": 14,
+      "preview": "P16",
+      "advocate": "the-solo-founder",
+      "product_name": "SocialSeed.ing By Agent",
+      "meta_composite": 9.537,
+      "winner_pts": 0,
+      "top5_count": 1,
+      "panel_breakdown": {
+        "bp": 35
+      }
+    },
+    {
+      "rank": 15,
+      "preview": "P01",
+      "advocate": "the-contrarian",
+      "product_name": "seedctl — the agent you run from a terminal",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 16,
+      "preview": "P03",
+      "advocate": "the-speed-obsessed",
+      "product_name": "SocialSeed.ing By Agent — Hire-in-60s",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 17,
+      "preview": "P04",
+      "advocate": "the-cost-conscious",
+      "product_name": "PennyLedger — the $0/mo seeding agent",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 18,
+      "preview": "P06",
+      "advocate": "the-spreadsheet-jockey",
+      "product_name": "SocialSeed.ing By Agent — Campaign Workbench",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 19,
+      "preview": "P07",
+      "advocate": "the-mobile-first",
+      "product_name": "SocialSeed.ing By Agent",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 20,
+      "preview": "P08",
+      "advocate": "the-slack-native",
+      "product_name": "SocialSeed.ing By Agent — Slack Edition",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 21,
+      "preview": "P10",
+      "advocate": "the-dreamer",
+      "product_name": "SocialSeed Exchange — the agent labor market for TikTok growth",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 22,
+      "preview": "P15",
+      "advocate": "the-community-builder",
+      "product_name": "SeedHive — the agent-run creator network",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 23,
+      "preview": "P18",
+      "advocate": "the-designer",
+      "product_name": "SocialSeed.ing By Agent — Campaign Story",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 24,
+      "preview": "P20",
+      "advocate": "the-oss-maintainer",
+      "product_name": "seed-agent",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 25,
+      "preview": "P22",
+      "advocate": "the-researcher",
+      "product_name": "SocialSeed.ing — Experiment Console",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    },
+    {
+      "rank": 26,
+      "preview": "P23",
+      "advocate": "the-game-designer",
+      "product_name": "SeedRunner — your TikTok growth manager, on a quest",
+      "meta_composite": 0.0,
+      "winner_pts": 0,
+      "top5_count": 0,
+      "panel_breakdown": {}
+    }
+  ],
+  "recommended": {
+    "preview": "P02",
+    "advocate": "the-ops-veteran",
+    "product_name": "SocialSeed.ing — Mission Control",
+    "one_line_pitch": "Hire the agent, but watch it like a SRE watches prod: live health board, spend ledger to the cent, paging alerts, and a runbook for every failure mode.",
+    "why": "highest cross-panel meta-composite (normalized panel scores + winner bonus + top-5 appearances)"
+  },
+  "alternatives": [
+    {
+      "preview": "P05",
+      "champion_panel": "UP (also BP top-5)",
+      "advocate": "the-design-forward",
+      "product_name": "SocialSeed.ing By Agent",
+      "one_line_pitch": "You don't open a dashboard — you hire a teammate. Set a budget, meet your agent, and watch verified views roll in at exactly one cent each.",
+      "rationale": "UP panel winner — most complete, polished end-user 'hire the agent' journey; trust guardrails visible above the fold; meta-rank #3."
+    },
+    {
+      "preview": "P24",
+      "champion_panel": "RP + UP runner-up",
+      "advocate": "the-reluctant-adopter",
+      "product_name": "SocialSeed.ing By Agent — Approval Mode",
+      "one_line_pitch": "Before you 'hire the agent', here are 7 reasons you'll distrust it — and the console that answers every one: it proposes, you approve, you can pause mid-campaign, and you can see the math behind every cent.",
+      "rationale": "RP panel winner — best spend-authority containment & incident recoverability (per-step approval, kill switch, 'show me the math' receipts, export-and-leave); meta-rank #2. The trust-first counter-philosophy to P02."
+    }
+  ],
+  "diversity": "pass",
+  "other_single_panel_winners_for_reference": {
+    "TP": "P09 (CLI / campaigns-as-code)",
+    "BP": "P21 (SeedBot landing/checkout)"
+  }
+}
